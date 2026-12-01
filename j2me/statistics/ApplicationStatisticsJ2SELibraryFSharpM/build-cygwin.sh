@@ -59,7 +59,8 @@ trap 'rm -rf "$short_tree"' EXIT
     # 20 an ignored value, 64 a less generic type, 1182 an unused variable, 3370 the old array index syntax,
     # 864 a member that hides a base member, 3536 a recursive object reference
     echo "--nowarn:20,64,1182,3370,864,3536,1183,3388,3389,3390,0026,0049,0346,0040,0193,3391"
-    for reference in "$reference_dir"/*.dll; do echo "-r:$(cygpath -m "$reference")"; done
+    # One cygpath for all the reference assemblies (a fork per assembly was slow on Windows); the order is kept
+    cygpath -m "$reference_dir"/*.dll | sed 's/^/-r:/'
     echo "-r:$(cygpath -m "$fsharp_core")"
 } > "$short_tree/references.rsp"
 
@@ -145,15 +146,20 @@ mkdir -p "$dep_libs"
 # build (a marker of the dependency plugin for its artifactId), else a closure/ copy is used.
 markers_dir="$(cd "$dependency_dir/../../.." 2>/dev/null && pwd)/dependency-maven-plugin-markers"
 if [ -d "$dependency_dir/lib" ]; then
+    # The marker names are listed once and the chosen libraries copied with one cp (a fork per library was slow)
+    markers=""
+    [ -d "$markers_dir" ] && markers="$(ls "$markers_dir")"
+    chosen_libraries=()
     for library in "$dependency_dir"/lib/*.dll; do
         [ -f "$library" ] || continue
-        name="$(basename "$library" .dll)"
-        if [ "$name" = "AllBinaryJava" ] || [ ! -d "$markers_dir" ] || ls "$markers_dir" | grep -q -- "-$name-jar-"; then
-            cp "$library" "$dep_libs/"
+        name="${library##*/}"
+        name="${name%.dll}"
+        if [ "$name" = "AllBinaryJava" ] || [ ! -d "$markers_dir" ] || [[ "$markers" == *"-$name-jar-"* ]]; then
+            chosen_libraries+=("$library")
         fi
     done
+    [ "${#chosen_libraries[@]}" -gt 0 ] && cp "${chosen_libraries[@]}" "$dep_libs/"
 fi
-
 own_count="$(find "$source_dir" -type f -name '*.fs' | wc -l)"
 echo "F# files: $own_count"
 if [ "$own_count" = "0" ]; then
@@ -168,24 +174,39 @@ fi
 # Java uses the one on the class path. In .NET a class is its assembly name plus its name, so every project of a variant
 # group is compiled to one assembly name (the group) and a project references only one library of a group: its direct
 # dependency when it has one. The library file keeps the artifactId name.
+# Sets group (no subshell: a fork per call was slow on Windows)
 variant_group() {
     case "$1" in
-        LogJ2MEJavaLibraryFSharp|LogJ2SEJavaLibraryFSharp|LogNoPlatformJavaLibraryFSharp|LogAndroidJavaLibraryFSharp|LogiOSJavaLibraryFSharp|LogPlayNJavaLibraryFSharp|LogPlayN2JavaLibraryFSharp) echo "AllBinaryVariantLog" ;;
-        J2MEForJ2MEJavaLibraryFSharp|J2SEForJ2MEJavaLibraryFSharp) echo "AllBinaryVariantForJ2ME" ;;
-        OpenGLESBaseJ2MEJavaLibraryFSharp|OpenGLESBaseJavaLibraryFSharp|OpenGLNoneOther2JavaLibraryFSharp) echo "AllBinaryVariantOpenGLESBase" ;;
-        OpenGLJ2MENoneJavaLibraryFSharp|OpenGLNoneJavaLibraryFSharp) echo "AllBinaryVariantOpenGLNone" ;;
-        OpenGLESNullImageJ2MEJavaLibraryFSharp|OpenGLESNullImageJavaLibraryFSharp) echo "AllBinaryVariantOpenGLESNullImage" ;;
-        NoTouchButtonJavaLibraryFSharp|TouchButtonJavaLibraryFSharp) echo "AllBinaryVariantTouchButton" ;;
-        JSEGyroSensorJavaLibraryFSharp|NoSensorJavaLibraryFSharp) echo "AllBinaryVariantSensor" ;;
-        BasicPlayerJavaLibraryFSharp|BasicPlayerMIDP2JavaLibraryFSharp) echo "AllBinaryVariantBasicPlayer" ;;
-        GameInputPCKeyOnlyJavaLibraryFSharp|GameInputPCMotionJavaLibraryFSharp|GameInputMEKeyOnlyJavaLibraryFSharp|GameInputMEMotionJavaLibraryFSharp) echo "AllBinaryVariantGameInput" ;;
-        FileLicenseInitInfoJavaLibraryFSharp|HardCodedLicenseInitInfoJavaLibraryFSharp) echo "AllBinaryVariantLicenseInitInfo" ;;
-        *) echo "$1" ;;
+        LogJ2MEJavaLibraryFSharp|LogJ2SEJavaLibraryFSharp|LogNoPlatformJavaLibraryFSharp|LogAndroidJavaLibraryFSharp|LogiOSJavaLibraryFSharp|LogPlayNJavaLibraryFSharp|LogPlayN2JavaLibraryFSharp) group="AllBinaryVariantLog" ;;
+        J2MEForJ2MEJavaLibraryFSharp|J2SEForJ2MEJavaLibraryFSharp) group="AllBinaryVariantForJ2ME" ;;
+        OpenGLESBaseJ2MEJavaLibraryFSharp|OpenGLESBaseJavaLibraryFSharp|OpenGLNoneOther2JavaLibraryFSharp) group="AllBinaryVariantOpenGLESBase" ;;
+        OpenGLJ2MENoneJavaLibraryFSharp|OpenGLNoneJavaLibraryFSharp) group="AllBinaryVariantOpenGLNone" ;;
+        OpenGLESNullImageJ2MEJavaLibraryFSharp|OpenGLESNullImageJavaLibraryFSharp) group="AllBinaryVariantOpenGLESNullImage" ;;
+        NoTouchButtonJavaLibraryFSharp|TouchButtonJavaLibraryFSharp) group="AllBinaryVariantTouchButton" ;;
+        JSEGyroSensorJavaLibraryFSharp|NoSensorJavaLibraryFSharp) group="AllBinaryVariantSensor" ;;
+        BasicPlayerJavaLibraryFSharp|BasicPlayerMIDP2JavaLibraryFSharp) group="AllBinaryVariantBasicPlayer" ;;
+        GameInputPCKeyOnlyJavaLibraryFSharp|GameInputPCMotionJavaLibraryFSharp|GameInputMEKeyOnlyJavaLibraryFSharp|GameInputMEMotionJavaLibraryFSharp) group="AllBinaryVariantGameInput" ;;
+        FileLicenseInitInfoJavaLibraryFSharp|HardCodedLicenseInitInfoJavaLibraryFSharp) group="AllBinaryVariantLicenseInitInfo" ;;
+        *) group="$1" ;;
     esac
 }
 
+# The text tests below are bash patterns instead of echo | grep and sed (a fork each was slow on Windows); same results.
+# Removes the first choice " <group>=<library> " of a group from chosen, like the sed s/ group=[^ ]* / / did
+unchoose() {
+    if [[ "$chosen" == *" $1="* ]]; then
+        local after="${chosen#*" $1="}"
+        chosen="${chosen%%" $1="*} ${after#* }"
+    fi
+}
+# true when the name is a line of direct
+is_direct() {
+    [[ $'\n'"$direct"$'\n' == *$'\n'"$1"$'\n'* ]]
+}
+dep_libs_windows="$(cygpath -m "$dep_libs")"
 references=("-r:$(cygpath -m "$runtime_dll")")
-own_group="$(variant_group "$artifact")"
+variant_group "$artifact"
+own_group="$group"
 if [ -d "$dep_libs" ]; then
     pom="$(cd "$source_dir/../../.." 2>/dev/null && pwd)/pom.xml"
     direct=""
@@ -197,41 +218,45 @@ if [ -d "$dep_libs" ]; then
     chosen=" "
     for name in $direct; do
         [ -f "$dep_libs/$name.dll" ] || continue
-        group="$(variant_group "$name")"
+        variant_group "$name"
         [ "$group" = "$name" ] && continue
-        chosen="$(echo "$chosen" | sed "s/ $group=[^ ]* / /") $group=$name "
+        unchoose "$group"
+        chosen="$chosen $group=$name "
     done
     for library in "$dep_libs"/*.dll; do
         [ -f "$library" ] || continue
-        name="$(basename "$library" .dll)"
-        group="$(variant_group "$name")"
+        name="${library##*/}"
+        name="${name%.dll}"
+        variant_group "$name"
         [ "$group" = "$name" ] && continue
-        echo "$chosen" | grep -q " $group=" || chosen="$chosen$group=$name "
+        [[ "$chosen" == *" $group="* ]] || chosen="$chosen$group=$name "
     done
     # J2SEForJ2ME has every class of ForJ2ME a library of another project uses (TsUtil.gc of the J2SE TsUtil); the
     # libraries of the J2ME only classes (ChoiceGroupImageFactory, RatioProcessor) are not part of a public signature
     if [ -f "$dep_libs/J2SEForJ2MEJavaLibraryFSharp.dll" ]; then
-        chosen="$(echo "$chosen" | sed "s/ AllBinaryVariantForJ2ME=[^ ]* / /") AllBinaryVariantForJ2ME=J2SEForJ2MEJavaLibraryFSharp "
+        unchoose "AllBinaryVariantForJ2ME"
+        chosen="$chosen AllBinaryVariantForJ2ME=J2SEForJ2MEJavaLibraryFSharp "
     fi
     # A No* project (NoGyroSensor) has stub copies of classes of a full project (MotionGestureBase): it is referenced
     # first, so the full project's class is used when both are dependencies
     for library in "$dep_libs"/No*.dll $(ls "$dep_libs"/*.dll | grep -v '/No[^/]*\.dll$'); do
         [ -f "$library" ] || continue
-        name="$(basename "$library" .dll)"
+        name="${library##*/}"
+        name="${name%.dll}"
         [ "$name" = "AllBinaryJava" ] && continue
         [ "$name" = "$artifact" ] && continue
-        group="$(variant_group "$name")"
+        variant_group "$name"
         [ "$group" = "$own_group" ] && continue
-        [ "$group" != "$name" ] && ! echo "$chosen" | grep -q " $group=$name " && continue
-        echo "$direct" | grep -qx "$name" && continue
-        references+=("-r:$(cygpath -m "$library")")
+        [ "$group" != "$name" ] && [[ "$chosen" != *" $group=$name "* ]] && continue
+        is_direct "$name" && continue
+        references+=("-r:$dep_libs_windows/${library##*/}")
     done
     for name in $direct; do
         [ -f "$dep_libs/$name.dll" ] && [ "$name" != "$artifact" ] || continue
-        group="$(variant_group "$name")"
+        variant_group "$name"
         [ "$group" = "$own_group" ] && continue
-        [ "$group" != "$name" ] && ! echo "$chosen" | grep -q " $group=$name " && continue
-        references+=("-r:$(cygpath -m "$dep_libs/$name.dll")")
+        [ "$group" != "$name" ] && [[ "$chosen" != *" $group=$name "* ]] && continue
+        references+=("-r:$dep_libs_windows/$name.dll")
     done
 fi
 
