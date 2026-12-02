@@ -52,22 +52,26 @@ type PickupLayer =
         this.pickedUpLayerInterfaceFactoryInterface <- pickedUpLayerInterfaceFactoryInterface
         this.animationInterface <- animationInterface
         this.setDestroyed(false)
+        ()
     
     abstract initXYZ : x: int * y: int * z: int -> unit
     default this.initXYZ(x: int, y: int, z: int) : unit =
         this.setPosition(x, y, z)
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         let mutable viewPosition : ViewPositionBase = this.getViewPosition()
         let mutable viewX : int = viewPosition.getX()
         let mutable viewY : int = viewPosition.getY()
         this.animationInterface.paintXY(graphics, viewX, viewY)
+        ()
     
     override this.paintThreed(graphics: Graphics) : unit =
         let mutable viewPosition : ViewPositionBase = this.getViewPosition()
         let mutable viewX : int = viewPosition.getX()
         let mutable viewY : int = viewPosition.getY()
         this.animationInterface.paintThreedXYZ(graphics, viewX, viewY, 3)
+        ()
     
     abstract getPickedUpLayerInterfaceFactoryInterface : unit -> PickedUpLayerInterfaceFactoryInterface
     default this.getPickedUpLayerInterfaceFactoryInterface() : PickedUpLayerInterfaceFactoryInterface =
@@ -76,6 +80,7 @@ type PickupLayer =
     abstract setPickedUp : unit -> unit
     default this.setPickedUp() : unit =
         this.setDestroyed(true)
+        ()
     
     override this.isDestroyed() : bool =
         this.destroyed
@@ -95,6 +100,7 @@ type PickupLayer =
     override this.set(gl: GL) : unit =
         let mutable openGLSurfaceChangedInterface : OpenGLSurfaceChangedInterface = (box (this.animationInterface) :?> OpenGLSurfaceChangedInterface)
         openGLSurfaceChangedInterface.set(gl)
+        ()
     interface PickedUpLayerInterface with
         member this.getPickedUpLayerInterfaceFactoryInterface() : PickedUpLayerInterfaceFactoryInterface = this.getPickedUpLayerInterfaceFactoryInterface()
         member this.setPickedUp() : unit = this.setPickedUp()

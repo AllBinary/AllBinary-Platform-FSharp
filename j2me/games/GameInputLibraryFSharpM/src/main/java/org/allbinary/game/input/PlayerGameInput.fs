@@ -46,23 +46,28 @@ type PlayerGameInput =
     default this.onPressGameKeyEvent(gameKeyEvent: GameKeyEvent) : unit =
         ignore (this.add(gameKeyEvent))
         this.addForRemoval(gameKeyEvent)
+        ()
     
     abstract onDownGameKeyEvent : gameKeyEvent: GameKeyEvent -> unit
     default this.onDownGameKeyEvent(gameKeyEvent: GameKeyEvent) : unit =
         ignore (this.add(gameKeyEvent))
+        ()
     
     abstract onDownKeyEvent : gameKeyEvent: GameKeyEvent -> unit
     default this.onDownKeyEvent(gameKeyEvent: GameKeyEvent) : unit =
         ignore (this.add(gameKeyEvent))
         this.addForRemoval(gameKeyEvent)
+        ()
     
     abstract onDownKey : gameKeyEvent: Integer -> unit
     default this.onDownKey(gameKeyEvent: Integer) : unit =
         PreLogUtil.put((new StringMaker()).append(CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.ToString()).ToString(), this, this.gameInputStrings.ON_DOWN_GAME_KEY)
+        ()
     
     abstract onUpGameKeyEvent : gameKeyEvent: GameKeyEvent -> unit
     default this.onUpGameKeyEvent(gameKeyEvent: GameKeyEvent) : unit =
         this.addForRemoval(gameKeyEvent)
+        ()
     
     abstract onUpKeyEvent : gameKeyEvent: Integer -> unit
     default this.onUpKeyEvent(gameKeyEvent: Integer) : unit =
@@ -71,6 +76,7 @@ type PlayerGameInput =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract getPlayerInputId : unit -> int
     default this.getPlayerInputId() : int =

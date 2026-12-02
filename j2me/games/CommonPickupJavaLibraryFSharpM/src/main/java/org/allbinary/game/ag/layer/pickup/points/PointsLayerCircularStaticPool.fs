@@ -40,5 +40,6 @@ type PointsLayerCircularStaticPool =
         let mutable pointsLayer : PointsLayer = (box (this.getNextInstance()) :?> PointsLayer)
         let mutable scoreableInterface : ScoreableInterface = (box (sourceLayerInterface) :?> ScoreableInterface)
         pointsLayer.visit(scoreableInterface)
+        ()
 
 

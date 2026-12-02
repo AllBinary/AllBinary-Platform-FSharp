@@ -69,9 +69,11 @@ type MyCanvas =
     override this.setFullScreenMode(mode: bool) : unit =
         base.setFullScreenMode(mode)
         this.displayInfo.update(this, this.canvasStrings.SET_FULL_SCREEN_MODE)
+        ()
     
     override this.sizeChanged(w: int, h: int) : unit =
         this.displayInfo.update(this, this.canvasStrings.SIZE_CHANGED)
+        ()
     
     abstract getCommandStack : unit -> ABStack
     default this.getCommandStack() : ABStack =
@@ -89,6 +91,7 @@ type MyCanvas =
     override this.removeCommand(command: Command) : unit =
         ignore (this.commandStack.removeElement(command))
         base.removeCommand(command)
+        ()
     
     abstract removeAllCommands : unit -> unit
     default this.removeAllCommands() : unit =
@@ -113,6 +116,7 @@ type MyCanvas =
     abstract removePauseCommand : unit -> unit
     default this.removePauseCommand() : unit =
         this.removeCommand(MyCommandsFactory.getInstance().PAUSE_COMMAND)
+        ()
     
     abstract pause : unit -> unit
     default this.pause() : unit =
@@ -120,6 +124,7 @@ type MyCanvas =
         this.removePauseCommand()
         this.addCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
         this.setPaused(true)
+        ()
     
     abstract unPause : unit -> unit
     default this.unPause() : unit =
@@ -127,10 +132,12 @@ type MyCanvas =
         this.removeCommand(MyCommandsFactory.getInstance().RESUME_COMMAND)
         this.addCommand(MyCommandsFactory.getInstance().PAUSE_COMMAND)
         this.setPaused(false)
+        ()
     
     abstract process_ : unit -> unit
     default this.process_() : unit =
         this.displayInfo.process_()
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         ()
@@ -146,6 +153,7 @@ type MyCanvas =
     abstract destroy : unit -> unit
     default this.destroy() : unit =
         this.logUtil.putF("Destroyed MyCanvas", this, "destroy")
+        ()
     
     abstract setPaused : isPaused: bool -> unit
     default this.setPaused(isPaused: bool) : unit =
@@ -165,12 +173,15 @@ type MyCanvas =
     
     override this.pointerDragged(x: int, y: int) : unit =
         this.touchME.pointerDragged(x, y)
+        ()
     
     override this.pointerPressed(x: int, y: int) : unit =
         this.touchME.pointerPressed(x, y)
+        ()
     
     override this.pointerReleased(x: int, y: int) : unit =
         this.touchME.pointerReleased(x, y)
+        ()
     
     abstract nextSong : nextSongSound: Sound * leftVolume: int * rightVolume: int -> unit
     default this.nextSong(nextSongSound: Sound, leftVolume: int, rightVolume: int) : unit =

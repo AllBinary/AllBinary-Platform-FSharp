@@ -38,5 +38,6 @@ type UpdateMyFontProcessor =
     
     override this.process_(graphics: Graphics) : unit =
         this.updateMeasurementProcessor.updateMeasurement(graphics)
+        ()
 
 

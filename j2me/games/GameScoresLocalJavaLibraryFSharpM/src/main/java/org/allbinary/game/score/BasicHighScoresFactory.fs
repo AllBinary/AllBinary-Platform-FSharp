@@ -40,6 +40,7 @@ type BasicHighScoresFactory =
     override this.fetchHighScores(gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener) : unit =
         this.logUtil.putF("Getting Local HighScores", this, this.FETCH)
         this.fetchHighScoresPreload(gameInfo, highScoresResultsListener, true)
+        ()
     
     override this.fetchHighScoresPreload(gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener, preload: bool) : unit =
         try

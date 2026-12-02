@@ -38,5 +38,6 @@ type GameCanvasNonBotPaintable =
     
     override this.paint(graphics: Graphics) : unit =
         this.gameCanvas.nonBotPaint(graphics)
+        ()
 
 

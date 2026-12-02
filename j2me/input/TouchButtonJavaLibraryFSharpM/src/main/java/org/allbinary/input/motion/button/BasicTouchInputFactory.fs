@@ -99,6 +99,7 @@ type BasicTouchInputFactory =
     abstract updateAll : inputToGameKeyMapping: InputToGameKeyMapping -> unit
     default this.updateAll(inputToGameKeyMapping: InputToGameKeyMapping) : unit =
         this.updateAllFromList(this.list, inputToGameKeyMapping)
+        ()
     
     abstract updateAllFromList : list_: BasicArrayList * inputToGameKeyMapping: InputToGameKeyMapping -> unit
     default this.updateAllFromList(list_: BasicArrayList, inputToGameKeyMapping: InputToGameKeyMapping) : unit =

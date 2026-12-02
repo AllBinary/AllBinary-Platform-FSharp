@@ -44,11 +44,13 @@ type LockedFeatureNotificationUtil =
     default this.fire() : unit =
         ignore (PrimaryPlayerQueueFactory.getInstance().add(ErrorSound.getInstance()))
         GameNotificationEventHandler.getInstance().fireEvent(this.gameNotificationEvent)
+        ()
     
     abstract fireWithColor : basicColor: BasicColor -> unit
     default this.fireWithColor(basicColor: BasicColor) : unit =
         ignore (PrimaryPlayerQueueFactory.getInstance().add(ErrorSound.getInstance()))
         this.gameNotificationEvent.setBasicColorP(basicColor)
         GameNotificationEventHandler.getInstance().fireEvent(this.gameNotificationEvent)
+        ()
 
 

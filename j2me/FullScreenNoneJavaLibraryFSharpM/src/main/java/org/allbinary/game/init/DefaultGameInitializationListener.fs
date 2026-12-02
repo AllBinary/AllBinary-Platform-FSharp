@@ -48,6 +48,7 @@ type DefaultGameInitializationListener =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onGameInitialized : gameInitializedEvent: GameInitializedEvent -> unit
     default this.onGameInitialized(gameInitializedEvent: GameInitializedEvent) : unit =

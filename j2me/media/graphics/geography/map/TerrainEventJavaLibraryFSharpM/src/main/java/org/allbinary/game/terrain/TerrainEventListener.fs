@@ -23,11 +23,13 @@ type TerrainEventListener =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onTerrainEvent : terrainEvent: TerrainEvent -> unit
     default this.onTerrainEvent(terrainEvent: TerrainEvent) : unit =
         this.list.clear()
         ignore (this.list.add(terrainEvent))
+        ()
     
     abstract getList : unit -> BasicArrayList
     default this.getList() : BasicArrayList =

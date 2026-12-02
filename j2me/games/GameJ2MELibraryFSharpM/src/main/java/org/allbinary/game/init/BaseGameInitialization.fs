@@ -125,6 +125,7 @@ type BaseGameInitialization =
         let mutable featuredAnimationInterfaceFactoryInterfaceFactory : FeaturedAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
         featuredAnimationInterfaceFactoryInterfaceFactory.clear()
         FeaturedResourceRelativeRelationshipFactory.getInstance().clear()
+        ()
     
     abstract setGameInitialized : gameInitialized: bool -> unit
     default this.setGameInitialized(gameInitialized: bool) : unit =

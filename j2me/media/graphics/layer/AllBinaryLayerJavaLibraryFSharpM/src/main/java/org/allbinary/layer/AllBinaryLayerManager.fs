@@ -87,6 +87,7 @@ type AllBinaryLayerManager =
             layerProcessorInterface <- this.basicLayerProcessorArray.[index]
             ignore (layerProcessorInterface.getLayerManager().remove(layerInterface))
         base.remove(layerInterface)
+        ()
     
     abstract process_ : unit -> unit
     default this.process_() : unit =
@@ -107,5 +108,6 @@ type AllBinaryLayerManager =
             layerProcessorInterface.getLayerManager().cleanup()
             index <- index + 1
         base.cleanup()
+        ()
 
 

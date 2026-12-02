@@ -52,7 +52,7 @@ type Log =
     
     abstract getObject : unit -> obj
     default this.getObject() : obj =
-        this.anyType
+        box (this.anyType)
     
     abstract getFunctionName : unit -> string
     default this.getFunctionName() : string =
@@ -60,7 +60,7 @@ type Log =
     
     abstract getThrowable : unit -> obj
     default this.getThrowable() : obj =
-        this.exception_
+        box (this.exception_)
     
     override this.ToString() : string =
         let mutable className : string = CommonStrings.getInstance().EMPTY

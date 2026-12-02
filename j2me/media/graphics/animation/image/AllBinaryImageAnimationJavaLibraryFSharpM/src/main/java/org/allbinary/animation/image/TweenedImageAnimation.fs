@@ -55,12 +55,15 @@ type TweenedImageAnimation =
     
     override this.nextFrame() : unit =
         ignore (this.circularIndexUtil.next())
+        ()
     
     override this.previousFrame() : unit =
         ignore (this.circularIndexUtil.previous())
+        ()
     
     override this.setFrame(index: int) : unit =
         this.circularIndexUtil.setIndex(index)
+        ()
     
     override this.getFrame() : int =
         this.circularIndexUtil.getIndex()
@@ -79,13 +82,16 @@ type TweenedImageAnimation =
         let mutable currentX : int = this.dx * frame
         let mutable currentY : int = this.dy * frame
         graphics.drawImage(this.image, (x + currentX), (y + currentY), this.anchor)
+        ()
     
     abstract close : unit -> unit
     default this.close() : unit =
         DisposalUtil.getInstance().disposeImage(this.image)
+        ()
     
     abstract finalize : unit -> unit
     default this.finalize() : unit =
         DisposalUtil.getInstance().disposeImage(this.image)
+        ()
 
 

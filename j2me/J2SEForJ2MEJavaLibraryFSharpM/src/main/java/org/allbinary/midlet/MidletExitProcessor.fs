@@ -38,5 +38,6 @@ type MidletExitProcessor =
     
     override this.process_() : unit =
         ignore (JSystem.exit(0))
+        ()
 
 

@@ -99,11 +99,13 @@ type PacePatrolAI =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onMovement : trackingEvent: TrackingEvent -> unit
     default this.onMovement(trackingEvent: TrackingEvent) : unit =
         this.trackingList.clear()
         ignore (this.trackingList.add(trackingEvent))
+        ()
     
     abstract getFiringDistance : unit -> int
     default this.getFiringDistance() : int =

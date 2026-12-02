@@ -76,16 +76,19 @@ type LayerManager =
         if jflow = 100002 then jflow <- 0
         if jflow = 0 then
             this.append(layerInterface)
+        ()
     
     abstract append : layerInterface: AllBinaryLayer -> unit
     default this.append(layerInterface: AllBinaryLayer) : unit =
-        this.layerManagerLogging.append(layerInterface)
+        ignore (this.layerManagerLogging.append(layerInterface))
         ignore (this.list.add(layerInterface))
+        ()
     
     abstract appendAt : layerInterface: AllBinaryLayer * index: int -> unit
     default this.appendAt(layerInterface: AllBinaryLayer, index: int) : unit =
         this.layerManagerLogging.appendAt(layerInterface, index)
         this.list.addAt(index, layerInterface)
+        ()
     
     abstract remove : layerInterface: AllBinaryLayer -> unit
     default this.remove(layerInterface: AllBinaryLayer) : unit =

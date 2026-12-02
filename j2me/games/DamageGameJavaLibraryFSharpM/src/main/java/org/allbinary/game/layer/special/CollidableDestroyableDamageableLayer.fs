@@ -72,6 +72,7 @@ type CollidableDestroyableDamageableLayer =
     abstract initPosition : unit -> unit
     default this.initPosition() : unit =
         this.setPosition(this.initX, this.initY, this.initZ)
+        ()
     
     abstract initPositionXYZ : x: int * y: int * z: int -> unit
     default this.initPositionXYZ(x: int, y: int, z: int) : unit =
@@ -81,6 +82,7 @@ type CollidableDestroyableDamageableLayer =
     
     override this.paint(graphics: Graphics) : unit =
         base.paint(graphics)
+        ()
     
     abstract damage : damage: int * damageType: int -> unit
     default this.damage(damage: int, damageType: int) : unit =
@@ -253,6 +255,7 @@ type CollidableDestroyableDamageableLayer =
         ignore (stringBuffer.appendint(this.initX))
         ignore (stringBuffer.append(positionStrings.Z_LABEL))
         ignore (stringBuffer.appendint(this.initZ))
+        ()
     
     override this.ToString() : string =
         let mutable stringBuffer : StringMaker = (new StringMaker())

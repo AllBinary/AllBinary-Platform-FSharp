@@ -32,5 +32,6 @@ type SpecialAnalogLeftGameInputProcessor =
     
     override this.processAnalog(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent, xAnalogValue: int) : unit =
         this.collidableDestroyableDamageableLayer.leftAnalog(xAnalogValue)
+        ()
 
 

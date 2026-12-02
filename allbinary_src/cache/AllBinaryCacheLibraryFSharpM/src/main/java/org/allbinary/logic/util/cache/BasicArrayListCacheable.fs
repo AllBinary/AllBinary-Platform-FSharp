@@ -31,7 +31,7 @@ type BasicArrayListCacheable =
     
     abstract getKey : unit -> obj
     default this.getKey() : obj =
-        StringUtil.getInstance().EMPTY_STRING
+        box (StringUtil.getInstance().EMPTY_STRING)
     interface CacheableInterface with
         member this.getKey() : obj = this.getKey()
 

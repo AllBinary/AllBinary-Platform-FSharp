@@ -49,32 +49,38 @@ type GameDifficultyOptions =
     
     override this.open_() : unit =
         base.open_()
+        ()
     
     override this.close() : unit =
         base.close()
         this.save()
+        ()
     
     abstract save : unit -> unit
     default this.save() : unit =
         let mutable gameDifficultyFactory : GameDifficultyFactory = GameDifficultyFactory.getInstance()
         gameDifficultyFactory.setLevel(this.getSelectedId())
+        ()
     
     override this.initCommands(cmdListener: CommandListener) : unit =
         let mutable gameCommandsFactory : GameCommandsFactory = GameCommandsFactory.getInstance()
         this.removeAllCommands()
         this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
         this.setCommandListener(cmdListener)
+        ()
     
     override this.update() : unit =
         this.deleteAll()
         this.add(this.list, "Difficulty", Choice.EXCLUSIVE)
         base.update()
+        ()
     
     member this.add(list_: BasicArrayList, name: string, option_: int) : unit =
         let mutable choiceGroup : ChoiceGroup = this.getChoiceGroup(list_, name, option_)
         if list_.size() > 0 then
             choiceGroup.setSelectedIndex(0, true)
         ignore (this.meUtil.appendItem(this, choiceGroup))
+        ()
     
     member this.getChoiceGroup(list_: BasicArrayList, name: string, option_: int) : ChoiceGroup =
         let mutable METHOD_NAME : string = "addChoiceGroup"
@@ -94,6 +100,7 @@ type GameDifficultyOptions =
     default this.setSelectedId(id_: int) : unit =
         let mutable choiceGroup : ChoiceGroup = (box (this.get(0)) :?> ChoiceGroup)
         choiceGroup.setSelectedIndex(id_, true)
+        ()
     
     abstract getSelectedId : unit -> int
     default this.getSelectedId() : int =

@@ -34,5 +34,6 @@ type TempExplosionWeaponLayer =
             this.getCollidableInferface().collide(this, this)
             this.totalDamage <- this.getInitDamage() + 1
         base.processTick(allBinaryLayerManager)
+        ()
 
 

@@ -74,6 +74,7 @@ type MyRandomFactory =
     abstract shuffle : intArray: int[] -> unit
     default this.shuffle(intArray: int[]) : unit =
         this.shuffleTotal(intArray, (intArray.Length * 7))
+        ()
     
     abstract shuffleTotal : intArray: int[] * shuffleTotal: int -> unit
     default this.shuffleTotal(intArray: int[], shuffleTotal: int) : unit =
@@ -93,6 +94,7 @@ type MyRandomFactory =
     abstract shuffle2 : intArray: int[] * intArray2: int[] -> unit
     default this.shuffle2(intArray: int[], intArray2: int[]) : unit =
         this.shuffle2Total(intArray, intArray2, (intArray.Length * 7))
+        ()
     
     abstract shuffle2Total : intArray: int[] * intArray2: int[] * shuffleTotal: int -> unit
     default this.shuffle2Total(intArray: int[], intArray2: int[], shuffleTotal: int) : unit =

@@ -64,6 +64,7 @@ type BufferedWriterUtil =
                 ignore (stringBuilder.delete(0, stringBuilder.length()))
                 this.logUtil.putF(stringBuilder.append(this.commonLabels.RESULT_).appendboolean(result).ToString(), this, this.commonStrings.CREATE)
         this.write(abFile, data)
+        ()
     
     abstract overwrite : abFile: AbFile * data: string -> unit
     default this.overwrite(abFile: AbFile, data: string) : unit =
@@ -82,6 +83,7 @@ type BufferedWriterUtil =
                 ignore (stringBuilder.delete(0, stringBuilder.length()))
                 this.logUtil.putF(stringBuilder.append(this.commonLabels.RESULT_).appendboolean(result).ToString(), this, this.commonStrings.CREATE)
         this.write(abFile, data)
+        ()
     
     abstract write : abFile: AbFile * data: string -> unit
     default this.write(abFile: AbFile, data: string) : unit =
@@ -89,5 +91,6 @@ type BufferedWriterUtil =
         ignore (fileOut.write(data, 0, JString.length(data)))
         ignore (fileOut.newLine())
         ignore (fileOut.flush())
+        ()
 
 

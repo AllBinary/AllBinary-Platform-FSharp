@@ -62,5 +62,6 @@ type SensorGameUpdateProcessor =
         GyroSensorFactory.getInstance().setCompleteMotionGestureInputEventListener(NoCompleteMotionGestureInputEventListener.getInstance())
         AccelerometerSensorFactory.getInstance().setCompleteMotionGestureInputEventListener(NoCompleteMotionGestureInputEventListener.getInstance())
         this.setInputSensor(NoAllBinarySensor.getInstance())
+        ()
 
 

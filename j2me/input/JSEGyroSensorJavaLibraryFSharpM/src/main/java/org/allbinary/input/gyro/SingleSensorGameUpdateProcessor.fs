@@ -39,6 +39,7 @@ type SingleSensorGameUpdateProcessor =
     
     override this.process_(anyType: obj) : unit =
         this.setNoSensors()
+        ()
     
     override this.sendNotifications(anyType: obj) : unit =
         ()

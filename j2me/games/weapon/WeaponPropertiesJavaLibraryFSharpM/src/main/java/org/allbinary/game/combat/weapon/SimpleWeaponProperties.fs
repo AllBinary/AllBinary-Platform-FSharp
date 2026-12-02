@@ -36,6 +36,7 @@ type SimpleWeaponProperties =
         this.setDamage(simpleWeaponProperties.getDamage())
         this.setDissipation(simpleWeaponProperties.getDissipation())
         this.setRange(simpleWeaponProperties.getRange())
+        ()
     
     abstract setDamage : damage: int -> unit
     default this.setDamage(damage: int) : unit =

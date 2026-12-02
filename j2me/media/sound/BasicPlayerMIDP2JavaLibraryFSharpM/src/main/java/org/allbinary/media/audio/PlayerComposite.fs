@@ -50,18 +50,22 @@ type PlayerComposite =
     abstract addPlayerListener : playerListener: PlayerListener -> unit
     default this.addPlayerListener(playerListener: PlayerListener) : unit =
         this.player.addPlayerListener(playerListener)
+        ()
     
     abstract removePlayerListener : playerListener: PlayerListener -> unit
     default this.removePlayerListener(playerListener: PlayerListener) : unit =
         this.player.removePlayerListener(playerListener)
+        ()
     
     abstract close : unit -> unit
     default this.close() : unit =
         this.player.close()
+        ()
     
     abstract deallocate : unit -> unit
     default this.deallocate() : unit =
         this.player.deallocate()
+        ()
     
     abstract getContentType : unit -> string
     default this.getContentType() : string =
@@ -82,6 +86,7 @@ type PlayerComposite =
     abstract setTimeBase : timeBase: TimeBase -> unit
     default this.setTimeBase(timeBase: TimeBase) : unit =
         ((box (this.player) :?> TimeBaseInterface)).setTimeBase(timeBase)
+        ()
     
     abstract prefetch : unit -> unit
     default this.prefetch() : unit =
@@ -110,6 +115,7 @@ type PlayerComposite =
     abstract setLoopCount : count: int -> unit
     default this.setLoopCount(count: int) : unit =
         this.player.setLoopCount(count)
+        ()
     
     abstract setMediaTime : now: int64 -> int64
     default this.setMediaTime(now: int64) : int64 =
@@ -160,6 +166,7 @@ type PlayerComposite =
     default this.setVolume(leftVolume: int, rightVolume: int) : unit =
         let mutable controllable2 : Controllable2 = ((box (this.player) :?> Controllable2))
         controllable2.setVolume(leftVolume, rightVolume)
+        ()
     
     abstract getPlayerP : unit -> Player
     default this.getPlayerP() : Player =

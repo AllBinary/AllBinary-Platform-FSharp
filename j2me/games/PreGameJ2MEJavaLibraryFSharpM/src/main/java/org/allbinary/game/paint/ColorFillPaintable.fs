@@ -39,5 +39,6 @@ type ColorFillPaintable =
     override this.paint(graphics: Graphics) : unit =
         graphics.setColor(this.colorP)
         graphics.fillRect(0, 0, this.displayInfoSingleton.getLastWidth(), this.displayInfoSingleton.getLastHeight())
+        ()
 
 

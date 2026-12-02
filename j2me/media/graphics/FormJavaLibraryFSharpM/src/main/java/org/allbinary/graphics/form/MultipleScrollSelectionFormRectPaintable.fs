@@ -38,5 +38,6 @@ type MultipleScrollSelectionFormRectPaintable =
     
     override this.paint(graphics: Graphics) : unit =
         this.multipleScrollSelectionForm.fillRect(graphics)
+        ()
 
 

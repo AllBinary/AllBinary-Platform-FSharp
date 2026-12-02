@@ -46,6 +46,7 @@ type RectangleFilledAdjustedAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
         base.paintXY(graphics, (x + this.offsetX), (y + this.offsetY))
+        ()
     
     abstract setOffsetX : offsetX: int -> unit
     default this.setOffsetX(offsetX: int) : unit =
@@ -60,6 +61,7 @@ type RectangleFilledAdjustedAnimation =
     
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         base.setBasicColorP(basicColor)
+        ()
     interface ColorCompositeInterface with
         member this.getBasicColorP() : BasicColor = this.getBasicColorP()
     interface BasicColorCompositeSetterInterface with

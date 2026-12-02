@@ -56,6 +56,7 @@ type BasicGameDemoPaintable =
     
     override this.paint(graphics: Graphics) : unit =
         this.getCurrentStatePaintable().paint(graphics)
+        ()
     
     abstract getHelpPaintableInterface : unit -> Paintable
     default this.getHelpPaintableInterface() : Paintable =

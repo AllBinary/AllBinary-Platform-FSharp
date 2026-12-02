@@ -91,12 +91,14 @@ type PickupBehavior =
     default this.add(countedPickedUpLayerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactoryInterface) : unit =
         let mutable partIndex : int = countedPickedUpLayerInterfaceFactoryInterface.getId() + this.countedIndex
         this.addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex)
+        ()
     
     abstract addAt : countedPickedUpLayerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactoryInterface * partIndex: int -> unit
     default this.addAt(countedPickedUpLayerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactoryInterface, partIndex: int) : unit =
         let mutable collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer = (box (this.ownerLayerInterface) :?> CollidableDestroyableDamageableLayer)
         let mutable countedLayerInterfaceFactory : CountedLayerInterfaceFactoryPart = (box (collidableDestroyableDamageableLayer.getPartInterfaceArray().[partIndex]) :?> CountedLayerInterfaceFactoryPart)
         countedLayerInterfaceFactory.setTotal((countedLayerInterfaceFactory.getTotal() + countedPickedUpLayerInterfaceFactoryInterface.getTotal()))
+        ()
     
     abstract getFirstAvailableCountedLayerInterfaceFactory : pickedUpLayerTypeArray: PickedUpLayerType[] -> CountedLayerInterfaceFactoryPart
     default this.getFirstAvailableCountedLayerInterfaceFactory(pickedUpLayerTypeArray: PickedUpLayerType[]) : CountedLayerInterfaceFactoryPart =

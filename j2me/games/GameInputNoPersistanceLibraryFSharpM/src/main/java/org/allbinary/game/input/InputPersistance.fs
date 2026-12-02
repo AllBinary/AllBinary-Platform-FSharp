@@ -52,6 +52,7 @@ type InputPersistance =
             ignore (this.valueList.add(hashtable))
             ignore (this.idList.add(smallIntegerSingletonFactory.getAt(id_)))
         recordStore.closeRecordStore()
+        ()
     
     abstract save : abeClientInformation: AbeClientInformationInterface * hashtable: ABHashtable -> unit
     default this.save(abeClientInformation: AbeClientInformationInterface, hashtable: ABHashtable) : unit =
@@ -72,5 +73,6 @@ type InputPersistance =
                 index2 <- index2 + 1
             index <- index + 1
         recordStore.closeRecordStore()
+        ()
 
 

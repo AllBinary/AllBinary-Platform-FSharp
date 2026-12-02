@@ -63,7 +63,7 @@ type BasicArrayList =
         if numMoved > 0 then
             ignore (JSystem.arraycopy(this.objectArray, (index + 1), this.objectArray, index, numMoved))
         this.objectArray.[(this.currentIndex <- this.currentIndex - 1; this.currentIndex)] <- null
-        oldValue
+        box (oldValue)
     
     abstract remove : anyType: obj -> bool
     default this.remove(anyType: obj) : bool =
@@ -214,7 +214,7 @@ type BasicArrayList =
             ignore (stringBuffer.append(BasicArrayList.SIZE))
             ignore (stringBuffer.appendint(this.currentIndex))
             raise ((new JIndexOutOfBoundsException(stringBuffer.ToString())))
-        this.objectArray.[index]
+        box (this.objectArray.[index])
     
     abstract set : index: int * element: obj -> obj
     default this.set(index: int, element: obj) : obj =
@@ -227,7 +227,7 @@ type BasicArrayList =
             raise ((new JIndexOutOfBoundsException(stringBuffer.ToString())))
         let mutable oldValue : obj = this.objectArray.[index]
         this.objectArray.[index] <- element
-        oldValue
+        box (oldValue)
     
     abstract clear : unit -> unit
     default this.clear() : unit =
@@ -278,7 +278,7 @@ type BasicArrayList =
             anyType <- this.objectArray.[index]
             ignore (list_.add(anyType))
             index <- index + 1
-        list_
+        box (list_)
     
     override this.ToString() : string =
         let mutable COMMA_SEP : string = CommonSeps.getInstance().COMMA_SEP

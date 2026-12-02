@@ -51,6 +51,7 @@ type LoadGameForm =
         this.addCommand(gameCommandsFactory.DELETE_FILE)
         this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
         this.setCommandListener(cmdListener)
+        ()
     
     override this.update() : unit =
         let mutable list_ : BasicArrayList = GamePersistanceSingleton.getInstance().getIds()
@@ -62,12 +63,14 @@ type LoadGameForm =
             ignore (this.meUtil.appendItem(this, (new StringItem("No Saved Games", StringUtil.getInstance().EMPTY_STRING, LcduiItem.PLAIN))))
             this.areChoices <- false
         base.update()
+        ()
     
     member this.add(list_: BasicArrayList, name: string, option_: int) : unit =
         let mutable choiceGroup : ChoiceGroup = this.getChoiceGroup(list_, name, option_)
         if list_.size() > 0 then
             choiceGroup.setSelectedIndex(0, true)
         ignore (this.meUtil.appendItem(this, choiceGroup))
+        ()
     
     member this.getChoiceGroup(list_: BasicArrayList, name: string, option_: int) : ChoiceGroup =
         let mutable METHOD_NAME : string = "getChoiceGroup"

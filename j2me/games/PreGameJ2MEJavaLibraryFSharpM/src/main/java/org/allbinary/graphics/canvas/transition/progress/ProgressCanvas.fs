@@ -126,6 +126,7 @@ type ProgressCanvas =
         this.allbinaryMidlet.commandAction(GameCommandsFactory.getInstance().SHOW_GAME_CANVAS, NullCanvas.NULL_CANVAS)
         this.inProgress <- false
         this.inGame()
+        ()
     
     abstract inGame : unit -> unit
     default this.inGame() : unit =
@@ -164,28 +165,33 @@ type ProgressCanvas =
     abstract addEarlyPortion : value: int * text: string * index: int -> unit
     default this.addEarlyPortion(value: int, text: string, index: int) : unit =
         this.setText((new StringMaker()).append(text).append(SmallIntegerSingletonFactory.getInstance().getAt(index).ToString()).ToString())
-        this.gauge.setValue((float32 (this.gauge.getValue()) + (this.getMaxValue() / float32 (value))))
+        this.gauge.setValue((float32 (this.gauge.getValue()) + (this.getMaxValue() / float32 (float32 (value)))))
+        ()
     
     abstract addPortion : value: int * text: string * index: int -> unit
     default this.addPortion(value: int, text: string, index: int) : unit =
         this.setText((new StringMaker()).append(text).append(SmallIntegerSingletonFactory.getInstance().getAt(index).ToString()).ToString())
         PreLogUtil.put(this.text, this, this.ADD_PORTION)
-        this.gauge.setValue((float32 (this.gauge.getValue()) + (this.getMaxValue() / float32 (value))))
+        this.gauge.setValue((float32 (this.gauge.getValue()) + (this.getMaxValue() / float32 (float32 (value)))))
+        ()
     
     abstract addNormalPortion : value: int * text: string -> unit
     default this.addNormalPortion(value: int, text: string) : unit =
         if not (JR.sameString(this.text, text)) then
             PreLogUtil.put(text, this, this.ADD_PORTION)
         this.setText(text)
-        this.gauge.setValue((float32 (this.gauge.getValue()) + (this.getMaxValue() / float32 (value))))
+        this.gauge.setValue((float32 (this.gauge.getValue()) + (this.getMaxValue() / float32 (float32 (value)))))
+        ()
     
     abstract setValue : value: int -> unit
     default this.setValue(value: int) : unit =
         this.value <- float32 (value)
         this.gauge.setValue(float32 (value))
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.paintable.paint(graphics)
+        ()
     
     abstract paint2 : graphics: Graphics -> unit
     default this.paint2(graphics: Graphics) : unit =
@@ -195,8 +201,7 @@ type ProgressCanvas =
         this.gauge.paintXY(graphics, 0, 0)
         this.hasPainted <- true
     
-    abstract paintThreed : graphics: Graphics -> unit
-    default this.paintThreed(graphics: Graphics) : unit =
+    override this.paintThreed(graphics: Graphics) : unit =
         ()
     
     abstract getValue : unit -> float32
@@ -238,5 +243,6 @@ type ProgressCanvas_jAnon1 =
             ()
     override this.process_() : unit =
         this.pathFindingThreadPool.runAPriorityTask()
+        ()
 
 

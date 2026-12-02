@@ -49,17 +49,20 @@ type GestureOnlyMotionRecognizer =
         point.setX(x)
         point.setY(y)
         ignore (this.motionGestureRecognizer.processPressedMotionEvent(point, deviceId, modifiers))
+        ()
     
     override this.processEndMotionEvent(x: int, y: int, deviceId: int, modifiers: int) : unit =
         let mutable point : CustomGPoint = (box (GestureOnlyMotionRecognizer.pointCircularPool.getNextInstance()) :?> CustomGPoint)
         point.setX(x)
         point.setY(y)
         ignore (this.motionGestureRecognizer.processReleasedMotionEvent(point, deviceId, modifiers))
+        ()
     
     override this.processDraggedMotionEvent(x: int, y: int, deviceId: int, modifiers: int) : unit =
         let mutable point : CustomGPoint = (box (GestureOnlyMotionRecognizer.pointCircularPool.getNextInstance()) :?> CustomGPoint)
         point.setX(x)
         point.setY(y)
         this.motionGestureRecognizer.processDraggedMotionEvent(point, deviceId, modifiers)
+        ()
 
 

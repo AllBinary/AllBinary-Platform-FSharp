@@ -54,6 +54,7 @@ type GameKeyEvent =
     abstract init : anyType: obj -> unit
     default this.init(anyType: obj) : unit =
         this.setSource(anyType)
+        ()
     
     member this.setRepeatEvents(repeated: bool) : unit =
         this.repeated <- repeated

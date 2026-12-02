@@ -47,6 +47,7 @@ type HighScoresHelper2 =
         base.setHighScoresArray(highScoresArrayP)
         this.circularIndexUtil.setSize(this.highScoresArrayP.Length)
         this.selectHighScores()
+        ()
     
     override this.selectHighScores() : unit =
         let mutable jflow = 0
@@ -61,5 +62,6 @@ type HighScoresHelper2 =
                 highScores <- this.highScoresArrayP.[this.circularIndexUtil.next()]
                 index <- index + 1
             this.setSelectedHighScores(highScores)
+        ()
 
 

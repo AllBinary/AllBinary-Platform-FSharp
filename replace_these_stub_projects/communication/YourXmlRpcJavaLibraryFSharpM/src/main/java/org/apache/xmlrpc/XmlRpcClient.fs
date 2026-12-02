@@ -31,11 +31,11 @@ type XmlRpcClient =
     
     abstract execute : method_: string * params_: BasicArrayList -> obj
     default this.execute(method_: string, params_: BasicArrayList) : obj =
-        NullUtil.getInstance().NULL_OBJECT
+        box (NullUtil.getInstance().NULL_OBJECT)
     
     abstract executeWithCrypt : method_: string * params_: BasicArrayList * cryptInterface: CryptInterface -> obj
     default this.executeWithCrypt(method_: string, params_: BasicArrayList, cryptInterface: CryptInterface) : obj =
-        NullUtil.getInstance().NULL_OBJECT
+        box (NullUtil.getInstance().NULL_OBJECT)
     interface XmlRpcHandler with
         member this.execute(jp0: string, jp1: BasicArrayList) : obj = this.execute(jp0, jp1)
 

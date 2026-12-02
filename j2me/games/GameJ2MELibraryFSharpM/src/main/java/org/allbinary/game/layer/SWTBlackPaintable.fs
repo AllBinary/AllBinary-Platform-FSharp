@@ -39,5 +39,6 @@ type SWTBlackPaintable =
     
     override this.paint(graphics: Graphics) : unit =
         this.basicSetColorUtil.setBasicColorP(graphics, this.BLACK)
+        ()
 
 

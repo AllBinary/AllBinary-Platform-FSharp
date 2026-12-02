@@ -53,5 +53,6 @@ type RunnableCanvasSingleThreadStartRunnable =
     
     override this.processLoopSleep() : unit =
         this.runnableCanvas.processLoopSleep()
+        ()
 
 

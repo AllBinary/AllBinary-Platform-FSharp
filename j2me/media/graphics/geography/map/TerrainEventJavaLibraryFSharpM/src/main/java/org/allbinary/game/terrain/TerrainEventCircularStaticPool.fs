@@ -43,6 +43,7 @@ type TerrainEventCircularStaticPool =
     abstract init : unit -> unit
     default this.init() : unit =
         this.EVENT_POOL.initAllBinaryEventCircularPool((new TerrainEventFactory()))
+        ()
     
     abstract getNext : basicTerrainInfo: BasicTerrainInfo -> TerrainEvent
     default this.getNext(basicTerrainInfo: BasicTerrainInfo) : TerrainEvent =

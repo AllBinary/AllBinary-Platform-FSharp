@@ -63,10 +63,10 @@ type WeaponProperties =
         this.setDissipation(dissipation)
         this.setSpeed((new BasicDecimal(speed)))
         if dissipation <> this.ZERO then
-            let mutable unscaledDamage : int64 = this.speed.getUnscaled() * int64 (damage)
+            let mutable unscaledDamage : int64 = this.speed.getUnscaled() * int64 (int64 (damage))
             let mutable scaledDissipation : int = int (int (dissipation)) * this.speed.getScaledFactorValue()
-            let mutable value : int64 = (unscaledDamage / int64 (scaledDissipation))
-            this.setRange((int ((value * 9L)) / 10))
+            let mutable value : int64 = (unscaledDamage / int64 (int64 (scaledDissipation)))
+            this.setRange((int ((value * int64 (9L))) / 10))
         ()
     
     member this.setReloadTime(reloadTime: int64) : unit =

@@ -39,18 +39,23 @@ type VectorRotationAnimation =
     override this.setFrameByDirection(direction: Direction) : unit =
         let mutable angle : Angle = this.directionUtil.getFrameAngle(direction)
         this.adjustFrameToAngle(angle)
+        ()
     
     override this.setFrameToAngle(angle: Angle) : unit =
         this.adjustFrameToAngle(angle)
+        ()
     
     override this.setFrame(index: int) : unit =
         base.setFrame(index)
         this.angleInfo.adjustAngle(this.getFrame())
+        ()
     
     override this.adjustFrame(newAngle: int16) : unit =
         this.setFrame(this.frameUtil.getFrameForAngle(newAngle, int (this.angleInfo.getAngleIncrementInfo().getAngleIncrement())))
+        ()
     
     override this.adjustFrameToAngle(newAngle: Angle) : unit =
         this.adjustFrame(newAngle.getValue())
+        ()
 
 

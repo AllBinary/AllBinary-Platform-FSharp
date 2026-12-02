@@ -43,6 +43,6 @@ type GameFeatureEvent =
     
     abstract getGameOption : unit -> obj
     default this.getGameOption() : obj =
-        this.getSource()
+        box (this.getSource())
 
 

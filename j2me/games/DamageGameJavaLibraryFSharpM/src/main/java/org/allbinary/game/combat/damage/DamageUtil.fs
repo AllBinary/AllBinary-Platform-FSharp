@@ -46,6 +46,7 @@ type DamageUtil =
     abstract process_ : damageableInterface: DamageableInterface * damageableInterface2: DamageableInterface -> unit
     default this.process_(damageableInterface: DamageableInterface, damageableInterface2: DamageableInterface) : unit =
         damageableInterface.damage(damageableInterface2.getDamage(0), 0)
+        ()
     
     abstract debugDamage : collidableInterfaceCompositeInterface1: CollidableCompositeLayer * collidableInterfaceCompositeInterface: CollidableCompositeLayer -> unit
     default this.debugDamage(collidableInterfaceCompositeInterface1: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) : unit =

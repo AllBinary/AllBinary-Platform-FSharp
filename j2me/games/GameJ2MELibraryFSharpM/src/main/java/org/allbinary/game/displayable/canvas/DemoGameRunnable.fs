@@ -56,5 +56,6 @@ type DemoGameRunnable =
     
     override this.processLoopSleep() : unit =
         this.demoCanvas.processLoopSleep()
+        ()
 
 

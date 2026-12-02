@@ -122,6 +122,7 @@ type GameMidlet =
         this.pauseAppBackground(true)
         let mutable gameAdState : GameAdState = this.gameAdStateFactory.getCurrentInstance()
         gameAdState.getAdvertisements().stopAll()
+        ()
     
     abstract pauseAppBackground : background: bool -> unit
     default this.pauseAppBackground(background: bool) : unit =
@@ -131,12 +132,14 @@ type GameMidlet =
         else
             this.logUtil.putF("<<<<<< Null", this, this.PAUSE_APP_BACKGROUND)
         AllBinarySensorManager.getInstance().shutdown()
+        ()
     
     abstract unPauseApp : unit -> unit
     default this.unPauseApp() : unit =
         this.unPauseAppBackground(true)
         let mutable gameAdState : GameAdState = this.gameAdStateFactory.getCurrentInstance()
         gameAdState.getAdvertisements().startAll()
+        ()
     
     abstract unPauseAppBackground : background: bool -> unit
     default this.unPauseAppBackground(background: bool) : unit =
@@ -177,6 +180,7 @@ type GameMidlet =
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, METHOD_NAME, e)
             | _ -> reraise ()
         this.logUtil.putF(this.commonStrings.END, this, METHOD_NAME)
+        ()
     
     override this.startApp() : unit =
         try
@@ -423,6 +427,7 @@ type GameMidlet =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract getInputMappingInstructionsCanvas : unit -> MyCanvas
     default this.getInputMappingInstructionsCanvas() : MyCanvas =
@@ -451,6 +456,7 @@ type GameMidlet =
         this.logUtil.putF((new StringMaker()).append("Thread Priority: ").appendint(this.thread.getPriority()).ToString(), this, "startGameCanvasRunnableInterface")
         this.allbinaryGameCanvasRunnableInterface.setThread(this.thread)
         threadFactoryUtil.start(this.thread)
+        ()
     
     abstract stopGameCanvasRunnableInterface : unit -> unit
     default this.stopGameCanvasRunnableInterface() : unit =
@@ -471,6 +477,7 @@ type GameMidlet =
         else
             progressCanvas.addNormalPortion(50, "Stopped Main Runnable")
         this.logUtil.putF(this.commonStrings.END, this, this.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
+        ()
     
     abstract getGameCanvasRunnableInterface : unit -> GameCanvasRunnableInterface
     default this.getGameCanvasRunnableInterface() : GameCanvasRunnableInterface =
@@ -495,6 +502,7 @@ type GameMidlet =
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.SAVE)
         let mutable hashtable : ABHashtable = this.getCurrentStateHashtable()
         GamePersistanceSingleton.getInstance().save(this.abeClientInformation, hashtable)
+        ()
     
     override this.getCurrentStateHashtable() : ABHashtable =
         this.logUtil.putF(this.commonStrings.START, this, "getCurrentStateHashtable")
@@ -516,12 +524,10 @@ type GameMidlet =
     default this.getLoadGameForm() : CommandForm =
         this.loadGameForm
     
-    abstract setResized : resized: bool -> unit
-    default this.setResized(resized: bool) : unit =
+    override this.setResized(resized: bool) : unit =
         this.resized <- resized
     
-    abstract isResized : unit -> bool
-    default this.isResized() : bool =
+    override this.isResized() : bool =
         this.resized
     
     abstract isDemoLoading : unit -> bool

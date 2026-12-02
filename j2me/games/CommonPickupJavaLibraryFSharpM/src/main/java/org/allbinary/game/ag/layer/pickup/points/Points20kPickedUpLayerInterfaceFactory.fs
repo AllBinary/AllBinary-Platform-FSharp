@@ -52,6 +52,7 @@ type Points20kPickedUpLayerInterfaceFactory =
     abstract process_ : sourceLayerInterface: AllBinaryLayer -> unit
     default this.process_(sourceLayerInterface: AllBinaryLayer) : unit =
         this.pool.visit(sourceLayerInterface)
+        ()
     interface PickupProcessorInterface with
         member this.process_(jp0: AllBinaryLayer) : unit = this.process_(jp0)
 

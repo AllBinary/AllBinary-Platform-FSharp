@@ -44,6 +44,7 @@ type ResourceUtil =
     abstract setLoadingPaths : path: string * ext: string -> unit
     default this.setLoadingPaths(path: string, ext: string) : unit =
         this.logUtil.putF(CommonStrings.getInstance().NOT_IMPLEMENTED, this, "setLoadingPaths")
+        ()
     
     abstract getResourceAsStream : resource: string -> InputStream
     default this.getResourceAsStream(resource: string) : InputStream =

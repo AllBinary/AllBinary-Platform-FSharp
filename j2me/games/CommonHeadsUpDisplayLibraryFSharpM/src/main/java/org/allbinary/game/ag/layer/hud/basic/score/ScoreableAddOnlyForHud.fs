@@ -44,6 +44,7 @@ type ScoreableAddOnlyForHud =
     override this.addPoints(points: int) : unit =
         base.addPoints(points)
         this.getScoreHudWidget().add(points)
+        ()
     
     abstract getScoreHudWidget : unit -> ScoreHudWidget
     default this.getScoreHudWidget() : ScoreHudWidget =

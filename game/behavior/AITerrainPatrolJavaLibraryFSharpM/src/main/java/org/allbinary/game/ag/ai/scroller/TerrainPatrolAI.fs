@@ -49,6 +49,7 @@ type TerrainPatrolAI =
     override this.update() : unit =
         base.update()
         this.changeDirectionIfCliffReached()
+        ()
     
     member this.changeDirectionIfCliffReached() : unit =
         let mutable list_ : BasicArrayList = this.terrainEventListener.getList()

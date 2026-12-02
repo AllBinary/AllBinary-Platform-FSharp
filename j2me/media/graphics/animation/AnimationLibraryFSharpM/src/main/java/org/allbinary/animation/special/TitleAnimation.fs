@@ -109,11 +109,13 @@ type TitleAnimation =
     
     override this.setLastFrame() : unit =
         this.setFrame((this.getSize() - 1))
+        ()
     
     override this.reset() : unit =
         this.setLastFrame()
         let mutable indexedAnimationBehavior : IndexedAnimationBehavior = ((box (this.getAnimationBehavior()) :?> IndexedAnimationBehavior))
         indexedAnimationBehavior.reset()
+        ()
     
     override this.previousFrame() : unit =
         let mutable index : int = 0
@@ -125,6 +127,7 @@ type TitleAnimation =
     default this.paintFrameXY(graphics: Graphics, frame: int, x: int, y: int) : unit =
         this.setFrame(frame)
         this.paintXY(graphics, x, y)
+        ()
     
     override this.paintXY(graphics: Graphics, ax: int, ay: int) : unit =
         let mutable x : int = 0

@@ -48,6 +48,7 @@ type GameAdStateBase =
     abstract onStart : anyType: obj -> unit
     default this.onStart(anyType: obj) : unit =
         this.init()
+        ()
     
     abstract init : unit -> unit
     default this.init() : unit =
@@ -72,6 +73,7 @@ type GameAdStateBase =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract processAdState : gameState: GameState * gameType: GameType -> unit
     default this.processAdState(gameState: GameState, gameType: GameType) : unit =

@@ -45,6 +45,7 @@ type GameKeyCompleteMotionGestureInputEventFactory =
     abstract add : gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent -> unit
     default this.add(gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent) : unit =
         ignore (this.eventList.add(gameKeyCompleteMotionGestureInputEvent))
+        ()
     
     abstract updateAll : unit -> unit
     default this.updateAll() : unit =

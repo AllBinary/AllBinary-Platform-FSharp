@@ -29,18 +29,22 @@ type ThreadObjectUtil =
     abstract notifyObject : anyType: obj -> unit
     default this.notifyObject(anyType: obj) : unit =
         ignore (JR.notify(anyType))
+        ()
     
     abstract waitObject : anyType: obj -> unit
     default this.waitObject(anyType: obj) : unit =
         ignore (JR.wait(anyType))
+        ()
     
     abstract waitObjectFor : anyType: obj * delay: int64 -> unit
     default this.waitObjectFor(anyType: obj, delay: int64) : unit =
         TsUtil.getInstance().waitFor(anyType, delay)
+        ()
     
     abstract processThread : runnable: Runnable -> unit
     default this.processThread(runnable: Runnable) : unit =
         let mutable thread : Thread = (new Thread(runnable))
         ignore (thread.start())
+        ()
 
 

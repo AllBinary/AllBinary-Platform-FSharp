@@ -56,6 +56,7 @@ type KeyValueDrawString =
         this.myFontProcessor.process_(graphics)
         graphics.drawString(this.LABEL, this.labelX, y, 0)
         graphics.drawString(this.value, this.valueX, y, 0)
+        ()
     
     abstract update : value: string -> unit
     default this.update(value: string) : unit =

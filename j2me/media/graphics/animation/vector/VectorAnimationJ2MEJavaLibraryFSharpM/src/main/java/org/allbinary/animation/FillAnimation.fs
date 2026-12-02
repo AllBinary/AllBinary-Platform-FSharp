@@ -63,5 +63,6 @@ type FillAnimation =
     abstract paint : g: Graphics -> unit
     default this.paint(g: Graphics) : unit =
         g.drawRGB(this.pixelBuffer, 0, this.width, 0, 0, this.width, this.height, true)
+        ()
 
 

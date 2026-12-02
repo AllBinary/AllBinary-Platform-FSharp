@@ -42,6 +42,6 @@ type VectorUtil =
     abstract elementAt : anyType: obj * index: int -> obj
     default this.elementAt(anyType: obj, index: int) : obj =
         let mutable vector : Vector = (box (anyType) :?> Vector)
-        vector.elementAt(index)
+        box (vector.elementAt(index))
 
 

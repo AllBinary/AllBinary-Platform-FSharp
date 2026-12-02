@@ -32,5 +32,6 @@ type SpecialFireGameInputProcessor =
     
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.collidableDestroyableDamageableLayer.fire(allbinaryLayerManager, gameKeyEvent)
+        ()
 
 

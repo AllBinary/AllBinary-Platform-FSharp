@@ -44,6 +44,7 @@ type BasicColorCacheFactory =
     abstract add : basicDefaultColor: BasicColor -> unit
     default this.add(basicDefaultColor: BasicColor) : unit =
         ignore (this.hashtable.put((new Integer(basicDefaultColor.intValue())), basicDefaultColor))
+        ()
     
     abstract getAndOrCreate : integer: Integer -> BasicColor
     default this.getAndOrCreate(integer: Integer) : BasicColor =

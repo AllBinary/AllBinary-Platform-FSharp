@@ -38,5 +38,6 @@ type SetAndRemoveProcessor =
     
     override this.process_() : unit =
         this.updateMeasurementProcessor.setAndRemoveProcess()
+        ()
 
 

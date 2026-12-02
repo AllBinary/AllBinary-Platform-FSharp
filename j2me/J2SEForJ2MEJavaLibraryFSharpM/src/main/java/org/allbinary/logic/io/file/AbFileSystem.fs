@@ -116,5 +116,6 @@ type AbFileSystem =
     static member main(args: string[]) : unit =
         let mutable isDirectory : bool = AbFileSystem.getInstance().isDirectory("c:")
         JSystem.out.println((JR.nn("isDirectory: ") + JR.str(isDirectory)))
+        ()
 
 

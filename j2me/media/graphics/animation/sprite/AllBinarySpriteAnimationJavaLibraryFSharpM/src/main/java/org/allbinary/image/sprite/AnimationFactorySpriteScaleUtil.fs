@@ -61,20 +61,20 @@ type AnimationFactorySpriteScaleUtil =
                 sprite <- spriteFactory.createSprite(scaledImage, width, height)
             else
                 if this.openGLESImageExclusionUtil.isCustomScaling(image) then
-                    let mutable width2 : int = this.j2seMath.round((float32 ((scaleWidth)) - 0.5f))
-                    let mutable height2 : int = this.j2seMath.round((float32 ((scaleHeight)) - 0.5f))
+                    let mutable width2 : int = this.j2seMath.round((float32 (float32 ((scaleWidth))) - 0.5f))
+                    let mutable height2 : int = this.j2seMath.round((float32 (float32 ((scaleHeight))) - 0.5f))
                     let mutable multiplesOf16Width : int = width2 / 16
                     let mutable by16Width : int = multiplesOf16Width * 16
-                    scaleX <- (float32 (by16Width)) / float32 (width)
+                    scaleX <- (float32 (by16Width)) / float32 (float32 (width))
                     let mutable multiplesOf16Height : int = height2 / 16
                     let mutable by16Height : int = multiplesOf16Height * 16
-                    scaleY <- (float32 (by16Height)) / float32 (height)
+                    scaleY <- (float32 (by16Height)) / float32 (float32 (height))
                     if scaleWidth < width then
                         scaleX <- scaleX * 2.35f
                     if scaleHeight < height then
                         scaleY <- scaleY * 2.35f
                 scaledImage <- this.imageScaleUtil.createImage2(this.imageCache, image, scaleX, 1.0f, scaleY, 1.0f, true)
-                sprite <- spriteFactory.createSprite(scaledImage, JR.d2i(float ((float32 (width) * scaleX))), JR.d2i(float ((float32 (height) * scaleY))))
+                sprite <- spriteFactory.createSprite(scaledImage, JR.d2i(float ((float32 (float32 (width)) * scaleX))), JR.d2i(float ((float32 (float32 (height)) * scaleY))))
         else
             scaledImage <- this.openGLUtil.addImage(image)
             sprite <- spriteFactory.createSprite(scaledImage, width, height)

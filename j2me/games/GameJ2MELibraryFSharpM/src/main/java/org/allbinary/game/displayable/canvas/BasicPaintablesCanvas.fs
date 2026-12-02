@@ -47,5 +47,6 @@ type BasicPaintablesCanvas =
             this.paintableArray.[index].paint(graphics)
             index <- index - 1
         base.paint(graphics)
+        ()
 
 

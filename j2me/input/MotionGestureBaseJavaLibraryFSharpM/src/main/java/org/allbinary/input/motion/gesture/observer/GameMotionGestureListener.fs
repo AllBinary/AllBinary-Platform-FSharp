@@ -50,42 +50,52 @@ type GameMotionGestureListener =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)
+        ()
     
     abstract onUpMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onUpMotionGestureEvent(ev: MotionGestureEvent) : unit =
         this.onMotionGestureEvent(ev)
+        ()
     
     abstract onDownMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onDownMotionGestureEvent(ev: MotionGestureEvent) : unit =
         this.onMotionGestureEvent(ev)
+        ()
     
     abstract onLeftMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onLeftMotionGestureEvent(ev: MotionGestureEvent) : unit =
         this.onMotionGestureEvent(ev)
+        ()
     
     abstract onRightMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onRightMotionGestureEvent(ev: MotionGestureEvent) : unit =
         this.onMotionGestureEvent(ev)
+        ()
     
     abstract onDiagonalDownRightMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onDiagonalDownRightMotionGestureEvent(ev: MotionGestureEvent) : unit =
         this.onMotionGestureEvent(ev)
+        ()
     
     abstract onDiagonalDownLeftMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onDiagonalDownLeftMotionGestureEvent(ev: MotionGestureEvent) : unit =
         this.onMotionGestureEvent(ev)
+        ()
     
     abstract onDiagonalUpRightMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onDiagonalUpRightMotionGestureEvent(ev: MotionGestureEvent) : unit =
         this.onMotionGestureEvent(ev)
+        ()
     
     abstract onDiagonalUpLeftMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onDiagonalUpLeftMotionGestureEvent(ev: MotionGestureEvent) : unit =
         this.onMotionGestureEvent(ev)
+        ()
     
     abstract onPressedMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onPressedMotionGestureEvent(ev: MotionGestureEvent) : unit =
         ignore (this.touchGestureCollection.add(ev.getMotionGesture()))
+        ()
     
     abstract released : ev: MotionGestureEvent -> unit
     default this.released(ev: MotionGestureEvent) : unit =

@@ -43,7 +43,7 @@ type TextItemNumberVisitor =
         if JString.length(value) < 2 then
             let mutable stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance()
             if stringValidationUtil.isNumber(value) then
-                jret <- BooleanFactory.getInstance().TRUE
+                jret <- box (BooleanFactory.getInstance().TRUE)
                 jflow <- 1
             else
                 try
@@ -54,10 +54,10 @@ type TextItemNumberVisitor =
                         let mutable commonStrings : CommonStrings = CommonStrings.getInstance()
                         this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e)
                     | _ -> reraise ()
-                jret <- BooleanFactory.getInstance().FALSE
+                jret <- box (BooleanFactory.getInstance().FALSE)
                 jflow <- 1
         else
-            jret <- BooleanFactory.getInstance().FALSE
+            jret <- box (BooleanFactory.getInstance().FALSE)
             jflow <- 1
         jret
 

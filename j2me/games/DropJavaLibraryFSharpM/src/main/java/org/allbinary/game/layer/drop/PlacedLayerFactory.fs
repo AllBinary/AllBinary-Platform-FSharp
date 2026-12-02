@@ -29,6 +29,7 @@ type PlacedLayerFactory =
     abstract clear : unit -> unit
     default this.clear() : unit =
         this.list.clear()
+        ()
     
     static member getInstance() : PlacedLayerFactory =
         PlacedLayerFactory.instance
@@ -44,5 +45,6 @@ type PlacedLayerFactory =
     abstract add : layerInterfaceFactoryInterface: AllBinaryLayerFactoryInterface -> unit
     default this.add(layerInterfaceFactoryInterface: AllBinaryLayerFactoryInterface) : unit =
         ignore (this.list.add(layerInterfaceFactoryInterface))
+        ()
 
 

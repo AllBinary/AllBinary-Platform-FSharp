@@ -54,5 +54,6 @@ type InGameFeatureChoiceGroups =
     abstract add : name: string * list_: BasicArrayList -> unit
     default this.add(name: string, list_: BasicArrayList) : unit =
         ignore (this.hashtable.put(name, list_))
+        ()
 
 

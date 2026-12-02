@@ -50,6 +50,7 @@ type LogUtil =
         let mutable functionName : string = log.getFunctionName()
         let mutable exception_ : obj = log.getThrowable()
         this.put(specialMessage, anyType, functionName, exception_)
+        ()
     
     abstract putF : specialMessage: string * anyType: obj * functionName: string -> unit
     default this.putF(specialMessage: string, anyType: obj, functionName: string) : unit =
@@ -59,12 +60,14 @@ type LogUtil =
         let mutable message : string = this.logFormatUtil.getS(className, functionName, specialMessage)
         JSystem.out.print(this.LOG_SUCCESS)
         JSystem.out.println(message)
+        ()
     
     abstract putFS : specialMessage: string * className: string * functionName: string -> unit
     default this.putFS(specialMessage: string, className: string, functionName: string) : unit =
         let mutable message : string = this.logFormatUtil.getS(className, functionName, specialMessage)
         JSystem.out.print(this.LOG_SUCCESS)
         JSystem.out.println(message)
+        ()
     
     abstract put : specialMessage: string * anyType: obj * functionName: string * exception_: obj -> unit
     default this.put(specialMessage: string, anyType: obj, functionName: string, exception_: obj) : unit =
@@ -76,5 +79,6 @@ type LogUtil =
         let mutable message : string = this.logFormatUtil.get(className, functionName, specialMessage, exception_)
         JSystem.out.print(this.LOG_SUCCESS)
         JSystem.out.println(message)
+        ()
 
 

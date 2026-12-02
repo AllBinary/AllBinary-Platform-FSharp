@@ -49,5 +49,6 @@ type DropLayerProcessor =
             allBinaryLayerManager.append(layerInterface)
             index <- index + 1
         list_.clear()
+        ()
 
 

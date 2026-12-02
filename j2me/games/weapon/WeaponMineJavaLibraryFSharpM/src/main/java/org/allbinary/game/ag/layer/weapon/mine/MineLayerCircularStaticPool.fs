@@ -34,6 +34,7 @@ type MineLayerCircularStaticPool =
     static member init(viewPositionFactoryInterface: ViewPositionFactoryInterface) : unit =
         MineCountedPickedUpLayerInterfaceFactory.init()
         MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL.initAllBinaryLayerCircularPool((new MineLayerFactory(viewPositionFactoryInterface)), 20)
+        ()
     
     static member getInstance() : WeaponLayerCircularPool =
         MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL

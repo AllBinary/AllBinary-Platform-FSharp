@@ -58,5 +58,6 @@ type GameNotificationEventHandler =
         if jflow = 0 then
             let mutable gameNotificationListenerInterface : GameNotificationListenerInterface = (box (eventListenerInterface) :?> GameNotificationListenerInterface)
             gameNotificationListenerInterface.onGameNotificationEvent((box (eventObject) :?> GameNotificationEvent))
+        ()
 
 

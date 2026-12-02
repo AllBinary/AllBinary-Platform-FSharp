@@ -39,11 +39,14 @@ type PrimaryThreadPool =
     override this.runTask(task: Runnable) : unit =
         this.logUtil.putF((new StringMaker()).append(StringUtil.getInstance().toString(task)).appendlong(JSystem.currentTimeMillis()).ToString(), this, this.threadPoolStrings.ADD_TASK)
         base.runTask(task)
+        ()
     
     override this.startTask(task: Runnable) : unit =
         this.logUtil.putF((new StringMaker()).append(this.threadPoolStrings.START_TASK).append(StringUtil.getInstance().toString(task)).ToString(), this, this.commonStrings.RUN)
+        ()
     
     override this.completedTask(task: Runnable) : unit =
         this.logUtil.putF((new StringMaker()).append(this.threadPoolStrings.COMPLETE_TASK).append(StringUtil.getInstance().toString(task)).ToString(), this, this.commonStrings.RUN)
+        ()
 
 

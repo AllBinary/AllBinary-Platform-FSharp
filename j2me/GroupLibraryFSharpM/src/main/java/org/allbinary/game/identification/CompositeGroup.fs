@@ -45,6 +45,7 @@ type CompositeGroup =
     abstract clear : unit -> unit
     default this.clear() : unit =
         this.list.clear()
+        ()
     
     abstract add : groupInterface: Group -> unit
     default this.add(groupInterface: Group) : unit =
@@ -57,6 +58,7 @@ type CompositeGroup =
         ignore (stringBuffer.append(StringUtil.getInstance().toString(this.groupInterface)))
         this.logUtil.putF(stringBuffer.ToString(), this, commonStrings.ADD)
         ignore (this.list.add(groupInterface))
+        ()
     
     abstract isInGroup : groupInterface: Group -> bool
     default this.isInGroup(groupInterface: Group) : bool =

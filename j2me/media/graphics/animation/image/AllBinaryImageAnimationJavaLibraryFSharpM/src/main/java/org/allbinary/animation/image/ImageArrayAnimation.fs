@@ -51,12 +51,15 @@ type ImageArrayAnimation =
     
     override this.nextFrame() : unit =
         ignore (this.circularIndexUtil.next())
+        ()
     
     override this.previousFrame() : unit =
         ignore (this.circularIndexUtil.previous())
+        ()
     
     override this.setFrame(index: int) : unit =
         this.circularIndexUtil.setIndex(index)
+        ()
     
     override this.getFrame() : int =
         this.circularIndexUtil.getIndex()
@@ -86,5 +89,6 @@ type ImageArrayAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         graphics.drawImage(this.imageArray.[this.circularIndexUtil.getIndex()], x, y, this.anchor)
+        ()
 
 

@@ -50,5 +50,6 @@ type ImageArrayRotationAnimation =
     override this.setImageArray(imageArray: Image[]) : unit =
         base.setImageArray(imageArray)
         this.angleInfo.adjustAngle(0)
+        ()
 
 

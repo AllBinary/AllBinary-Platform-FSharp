@@ -88,7 +88,7 @@ type SmallLongFactory =
     default this.getInstanceNoThrow(index: int64) : Long =
         let mutable jflow = 0
         let mutable jret : Long = Unchecked.defaultof<Long>
-        if (index + int64 (this.NEGATIVE_MAX)) > (int64 (this.INTEGER_ARRAY.Length - 1)) then
+        if (index + int64 (int64 (this.NEGATIVE_MAX))) > int64 (int64 (this.INTEGER_ARRAY.Length - 1)) then
             jret <- this.INTEGER_ARRAY.[(-1) + this.NEGATIVE_MAX]
             jflow <- 1
         if jflow = 0 then

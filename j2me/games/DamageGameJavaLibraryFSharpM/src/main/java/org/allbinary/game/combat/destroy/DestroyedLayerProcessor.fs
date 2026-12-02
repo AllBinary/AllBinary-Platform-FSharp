@@ -59,5 +59,6 @@ type DestroyedLayerProcessor =
                 ()
             index <- index + 1
         list_.clear()
+        ()
 
 

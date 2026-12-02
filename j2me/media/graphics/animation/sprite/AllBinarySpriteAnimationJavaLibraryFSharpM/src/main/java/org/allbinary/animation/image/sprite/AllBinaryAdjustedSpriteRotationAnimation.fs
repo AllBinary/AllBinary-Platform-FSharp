@@ -42,5 +42,6 @@ type AllBinaryAdjustedSpriteRotationAnimation =
     override this.paintXY(g: Graphics, x: int, y: int) : unit =
         this.sprite.setPosition((x + this.dx), (y + this.dy))
         this.paint(g)
+        ()
 
 

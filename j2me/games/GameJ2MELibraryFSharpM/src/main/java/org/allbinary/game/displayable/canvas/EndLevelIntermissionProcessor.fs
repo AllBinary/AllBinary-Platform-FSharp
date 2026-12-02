@@ -38,5 +38,6 @@ type EndLevelIntermissionProcessor =
     
     override this.process_() : unit =
         this.gameCanvas.processEndLevelIntermissionGameState()
+        ()
 
 

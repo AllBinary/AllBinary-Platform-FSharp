@@ -51,6 +51,7 @@ type TouchButtonFactory =
     default this.defaultList() : unit =
         this.list <- this.LIST
         this.toggle(false, this.LIST)
+        ()
     
     abstract toggle : save: bool * list_: BasicArrayList -> unit
     default this.toggle(save: bool, list_: BasicArrayList) : unit =

@@ -39,5 +39,6 @@ type DemoGameMidletEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable demoGameMidletEventListener : DemoGameMidletEventListener = (box (eventListenerInterface) :?> DemoGameMidletEventListener)
         demoGameMidletEventListener.onDemoGameMidletEvent((box (eventObject) :?> DemoGameMidletEvent))
+        ()
 
 

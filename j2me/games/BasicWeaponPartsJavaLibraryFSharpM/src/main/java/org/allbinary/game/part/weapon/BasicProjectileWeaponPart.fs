@@ -43,5 +43,6 @@ type BasicProjectileWeaponPart =
     override this.processScore(allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface) : unit =
         let mutable weaponLayer : WeaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship.getX(), this.relativeRelationship.getY(), this.relativeRelationship.getZ(), int (angle), int (otherAngle), weaponProperties, scoreableInterface)
         allbinaryLayerManager.append(weaponLayer)
+        ()
 
 

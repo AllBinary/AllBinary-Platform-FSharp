@@ -32,5 +32,6 @@ type SpecialAnalogRightTriggerGameInputProcessor =
     
     override this.processAnalog(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent, yAnalogValue: int) : unit =
         this.collidableDestroyableDamageableLayer.rightTrigger(allbinaryLayerManager, gameKeyEvent, yAnalogValue)
+        ()
 
 

@@ -72,6 +72,7 @@ type Sounds =
             i <- i + 1
         this.soundsFactoryInterface.setInitialized(true)
         this.logUtil.putF(this.commonStrings.END, this, this.commonStrings.INIT)
+        ()
     
     abstract stopAll : unit -> unit
     default this.stopAll() : unit =

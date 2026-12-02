@@ -63,6 +63,7 @@ type BasePatrolAI =
     default this.update() : unit =
         this.updateTotalDistance()
         this.changeDirectionIfReachedPacingAreaMax()
+        ()
     
     member this.updateTotalDistance() : unit =
         let mutable velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface = (box (this.getOwnerLayerInterface()) :?> VelocityInterfaceCompositeInterface)

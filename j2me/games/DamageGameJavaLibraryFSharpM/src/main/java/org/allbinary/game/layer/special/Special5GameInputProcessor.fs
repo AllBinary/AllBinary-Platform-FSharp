@@ -32,5 +32,6 @@ type Special5GameInputProcessor =
     
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.collidableDestroyableDamageableLayer.special5(allbinaryLayerManager, gameKeyEvent)
+        ()
 
 

@@ -42,6 +42,7 @@ type CompoundIndexedAnimation =
     override this.setFrame(index: int) : unit =
         let mutable indexedAnimation : IndexedAnimation = (box (this.animationInterfaceArray.[this.circularIndexUtil.getIndex()]) :?> IndexedAnimation)
         indexedAnimation.setFrame(index)
+        ()
     
     override this.getFrame() : int =
         let mutable indexedAnimation : IndexedAnimation = (box (this.animationInterfaceArray.[this.circularIndexUtil.getIndex()]) :?> IndexedAnimation)
@@ -54,6 +55,7 @@ type CompoundIndexedAnimation =
     override this.previousFrame() : unit =
         let mutable indexedAnimation : IndexedAnimation = (box (this.animationInterfaceArray.[this.circularIndexUtil.getIndex()]) :?> IndexedAnimation)
         indexedAnimation.previousFrame()
+        ()
     
     override this.setSequence(sequence: int[]) : unit =
         ()
@@ -63,12 +65,15 @@ type CompoundIndexedAnimation =
     
     override this.nextFrame() : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].nextFrame()
+        ()
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].paintXY(graphics, x, y)
+        ()
     
     override this.paintThreedXYZ(graphics: Graphics, x: int, y: int, z: int) : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].paintThreedXYZ(graphics, x, y, z)
+        ()
     
     abstract getCurrentAnimation : unit -> IndexedAnimation
     default this.getCurrentAnimation() : IndexedAnimation =
@@ -79,18 +84,21 @@ type CompoundIndexedAnimation =
         let mutable frame : int = this.getFrame()
         ignore (this.circularIndexUtil.next())
         this.setFrame(frame)
+        ()
     
     abstract previousAnimation : unit -> unit
     default this.previousAnimation() : unit =
         let mutable frame : int = this.getFrame()
         ignore (this.circularIndexUtil.previous())
         this.setFrame(frame)
+        ()
     
     abstract setAnimation : index: int -> unit
     default this.setAnimation(index: int) : unit =
         let mutable frame : int = this.getFrame()
         this.circularIndexUtil.setIndex(index)
         this.setFrame(frame)
+        ()
     
     abstract getAnimationInterfaceArray : unit -> Animation[]
     default this.getAnimationInterfaceArray() : Animation[] =

@@ -38,6 +38,7 @@ type ABTextItem =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         base.paintXY(graphics, x, y)
+        ()
     interface ABCustomItemInterface with
         member this.getMinimumWidth() : int = this.getMinimumWidth()
         member this.getMinimumHeight() : int = this.getMinimumHeight()

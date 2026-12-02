@@ -98,7 +98,7 @@ type MotionGestureRecognizer =
             this.line.setP1(this.previous)
             this.line.setP2(current)
             let mutable minimumMotionGesture : int = MotionGestureConfigurationFactory.getInstance().getMinimumMotionGesture()
-            if (this.j2seMath.abs(float32 (this.line.getDeltaX())) < float32 (minimumMotionGesture)) && (this.j2seMath.abs(float32 (this.line.getDeltaY())) < float32 (minimumMotionGesture)) then
+            if (this.j2seMath.abs(float32 (this.line.getDeltaX())) < float32 (float32 (minimumMotionGesture))) && (this.j2seMath.abs(float32 (this.line.getDeltaY())) < float32 (float32 (minimumMotionGesture))) then
                 this.intermediate <- current
                 jflow <- 1
             if jflow = 0 then
@@ -113,24 +113,24 @@ type MotionGestureRecognizer =
                     diagonalToleranceHigher <- float ((90 - conf.getDiagonalTolerance()))
                     diagonalToleranceLower <- float (conf.getDiagonalTolerance())
                 if absGradient > JMath.tan(JMath.toRadians(diagonalToleranceHigher)) then
-                    if this.line.getDeltaY() > 0.0 then
+                    if this.line.getDeltaY() > float (0.0) then
                         newMotionGesture <- touchMotionGestureFactory.UP
                     else
                         newMotionGesture <- touchMotionGestureFactory.DOWN
                 else
                     if absGradient < JMath.tan(JMath.toRadians(diagonalToleranceLower)) then
-                        if this.line.getDeltaX() > 0.0 then
+                        if this.line.getDeltaX() > float (0.0) then
                             newMotionGesture <- touchMotionGestureFactory.LEFT
                         else
                             newMotionGesture <- touchMotionGestureFactory.RIGHT
                     else
-                        if gradient > 0.0 then
-                            if this.line.getDeltaX() > 0.0 then
+                        if gradient > float (0.0) then
+                            if this.line.getDeltaX() > float (0.0) then
                                 newMotionGesture <- touchMotionGestureFactory.DIAGONAL_UP_LEFT
                             else
                                 newMotionGesture <- touchMotionGestureFactory.DIAGONAL_DOWN_RIGHT
                         else
-                            if this.line.getDeltaX() > 0.0 then
+                            if this.line.getDeltaX() > float (0.0) then
                                 newMotionGesture <- touchMotionGestureFactory.DIAGONAL_DOWN_LEFT
                             else
                                 newMotionGesture <- touchMotionGestureFactory.DIAGONAL_UP_RIGHT

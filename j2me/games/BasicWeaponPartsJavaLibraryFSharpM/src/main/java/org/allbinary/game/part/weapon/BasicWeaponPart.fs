@@ -64,6 +64,7 @@ type BasicWeaponPart =
     abstract process_ : allbinaryLayerManager: AllBinaryLayerManager * angle: int16 * otherAngle: int16 -> unit
     default this.process_(allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16) : unit =
         this.processScore(allbinaryLayerManager, angle, otherAngle, this.getWeaponProperties(), this.scoreableInterface)
+        ()
     
     abstract processScore : allbinaryLayerManager: AllBinaryLayerManager * angle: int16 * otherAngle: int16 * weaponProperties: WeaponProperties * scoreableInterface: ScoreableInterface -> unit
     default this.processScore(allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface) : unit =
@@ -91,6 +92,7 @@ type BasicWeaponPart =
         let mutable viewX : int = viewPosition.getX()
         let mutable viewY : int = viewPosition.getY()
         this.animationInterface.paintXY(graphics, viewX, viewY)
+        ()
     
     abstract paintThreed : graphics: Graphics -> unit
     default this.paintThreed(graphics: Graphics) : unit =

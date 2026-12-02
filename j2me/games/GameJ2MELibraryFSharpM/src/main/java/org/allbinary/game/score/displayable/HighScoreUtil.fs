@@ -62,11 +62,13 @@ type HighScoreUtil =
         this.highScoresArray <- highScoresArray
         this.firstTime <- false
         this.saveHighScore()
+        ()
     
     abstract update : name: string -> unit
     default this.update(name: string) : unit =
         HighScoreNamePersistanceSingleton.getInstance().save(this.abeClientInformation, this.gameInfo, name)
         this.highScore.setName(name)
+        ()
     
     abstract saveHighScore : unit -> unit
     default this.saveHighScore() : unit =
@@ -88,11 +90,13 @@ type HighScoreUtil =
                 this.logUtil.putF((new StringMaker()).append("Added/Adding Score: ").append(highScoresAsString).ToString(), this, "saveHighScore")
                 index <- index + 1
             this.highScoresHelper.setHighScoresArray(this.highScoresArray)
+        ()
     
     abstract submit : myCanvas: MyCanvas -> unit
     default this.submit(myCanvas: MyCanvas) : unit =
         let mutable commandListener : CommandListener = myCanvas.getCustomCommandListener()
         commandListener.commandAction(HighScoreUtil.SUBMIT_TEXTBOX_COMMAND, myCanvas)
+        ()
     interface HighScoresResultsListener with
         member this.setHighScoresArray(jp0: HighScores[]) : unit = this.setHighScoresArray(jp0)
 

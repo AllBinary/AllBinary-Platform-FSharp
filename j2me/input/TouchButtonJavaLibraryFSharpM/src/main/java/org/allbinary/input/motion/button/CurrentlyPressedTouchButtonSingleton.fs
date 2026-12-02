@@ -64,5 +64,6 @@ type CurrentlyPressedTouchButtonSingleton =
     abstract add : touchButtonInput: TouchButtonInput -> unit
     default this.add(touchButtonInput: TouchButtonInput) : unit =
         ignore (this.list.add(touchButtonInput))
+        ()
 
 

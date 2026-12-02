@@ -43,5 +43,6 @@ type ScoreHudWidget =
         let mutable font : Font = graphics.getFont()
         this.updateMaxWidth <- font.getSize() * 5
         base.updateMeasurement(graphics)
+        ()
 
 

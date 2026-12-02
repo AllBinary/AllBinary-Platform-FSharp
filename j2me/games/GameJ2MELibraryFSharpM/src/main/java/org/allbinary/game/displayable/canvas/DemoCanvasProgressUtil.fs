@@ -30,6 +30,7 @@ type DemoCanvasProgressUtil =
     
     static member showProgress(demoCanvas: DemoCanvas) : unit =
         DemoCanvasProgressUtil.showProgressOptionallyInTheBackground(demoCanvas, false)
+        ()
     
     static member showProgressOptionallyInTheBackground(demoCanvas: DemoCanvas, background: bool) : unit =
         let mutable progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance()
@@ -39,5 +40,6 @@ type DemoCanvasProgressUtil =
         paintableArray.[1] <- demoCanvas.getDefaultPaintableInterface()
         demoCanvas.setDefaultPaintableInterface((new PaintableComposite(paintableArray)))
         demoCanvas.setPaintableInterface(demoCanvas.getDefaultPaintableInterface())
+        ()
 
 

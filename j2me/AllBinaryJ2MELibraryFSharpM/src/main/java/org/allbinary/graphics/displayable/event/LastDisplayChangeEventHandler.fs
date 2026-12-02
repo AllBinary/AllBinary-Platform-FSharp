@@ -39,5 +39,6 @@ type LastDisplayChangeEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable displayChangeEventListener : DisplayChangeEventListener = ((box (eventListenerInterface) :?> DisplayChangeEventListener))
         displayChangeEventListener.onDisplayChangeEvent((box (eventObject) :?> DisplayChangeEvent))
+        ()
 
 

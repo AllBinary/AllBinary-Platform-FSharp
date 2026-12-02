@@ -123,5 +123,6 @@ type AngleFactory =
             ignore (stringMaker.appendint(index).append(CommonSeps.getInstance().FORWARD_SLASH).appendshort(angleFactory.getClosestDirection(index).getValue()).append(CommonSeps.getInstance().NEW_LINE))
             index <- index + 1
         LogUtil.getInstance().putF(stringMaker.ToString(), "main", "main")
+        ()
 
 

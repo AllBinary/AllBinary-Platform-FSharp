@@ -50,12 +50,14 @@ type CircleAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
         graphics.drawArc(x, y, this.width, this.height, 0, this.TOTAL_ANGLE)
+        ()
     
     override this.getBasicColorP() : BasicColor =
         base.getBasicColorP()
     
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         base.setBasicColorP(basicColor)
+        ()
     interface ColorCompositeInterface with
         member this.getBasicColorP() : BasicColor = this.getBasicColorP()
     interface BasicColorCompositeSetterInterface with

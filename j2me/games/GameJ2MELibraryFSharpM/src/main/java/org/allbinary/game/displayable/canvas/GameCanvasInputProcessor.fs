@@ -76,6 +76,7 @@ type GameCanvasInputProcessor =
     
     override this.keyReleasedByDevice(canvas: Canvas, keyCode: int, deviceId: int) : unit =
         this.removeGameKeyEvent(canvas, keyCode, deviceId, false)
+        ()
     
     member this.removeGameKeyEvent(canvas: Canvas, keyCode: int, deviceId: int, repeated: bool) : unit =
         try

@@ -52,6 +52,7 @@ type Intermission =
         if this.isEnabled() then
             this.getTimeDelayHelper().setStartTimeTNT()
         this.intermissionEnableListener.notifyIntermission(enabled)
+        ()
     
     abstract isEnabled : unit -> bool
     default this.isEnabled() : bool =

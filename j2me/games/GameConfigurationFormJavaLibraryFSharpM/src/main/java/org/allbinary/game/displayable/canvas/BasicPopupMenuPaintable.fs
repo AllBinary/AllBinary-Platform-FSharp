@@ -106,6 +106,7 @@ type BasicPopupMenuPaintable =
         this.basicSetColorUtil.setBasicColorP(graphics, this.foregroundBasicColor)
         this.drawStringUtil.paintVerticle(graphics, this.label, (x + this.BORDER), (y + this.offset), 0)
         graphics.drawRect(x, y, width, height)
+        ()
     interface UpdateMyFontInterface with
         member this.updateMeasurement(jp0: Graphics) : unit = this.updateMeasurement(jp0)
 

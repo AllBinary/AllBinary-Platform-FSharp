@@ -40,7 +40,7 @@ type EnumerationUtil =
     
     abstract nextElement : enumeration: Enumeration -> obj
     default this.nextElement(enumeration: Enumeration) : obj =
-        enumeration.nextElement()
+        box (enumeration.nextElement())
     
     abstract getAsArray : enumeration: Enumeration -> obj[]
     default this.getAsArray(enumeration: Enumeration) : obj[] =

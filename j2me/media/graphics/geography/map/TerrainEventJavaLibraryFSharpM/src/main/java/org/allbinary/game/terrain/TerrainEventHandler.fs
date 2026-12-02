@@ -57,10 +57,12 @@ type TerrainEventHandler =
     override this.removeAllListeners() : unit =
         this.list.clear()
         base.removeAllListeners()
+        ()
     
     override this.removeListener(eventListenerInterface: EventListenerInterface) : unit =
         ignore (this.list.remove(eventListenerInterface))
         base.removeListener(eventListenerInterface)
+        ()
     
     override this.fireEvent(eventObject: AllBinaryEventObject) : unit =
         let mutable index : int = this.list.size()
@@ -74,9 +76,11 @@ type TerrainEventHandler =
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
                 | _ -> reraise ()
         base.fireEvent(eventObject)
+        ()
     
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable terrainEventListenerInterface : TerrainEventListenerInterface = (box (eventListenerInterface) :?> TerrainEventListenerInterface)
         terrainEventListenerInterface.onTerrainEvent((box (eventObject) :?> TerrainEvent))
+        ()
 
 

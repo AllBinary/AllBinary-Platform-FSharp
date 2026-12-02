@@ -45,6 +45,7 @@ type RectangleAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
         graphics.drawRect(x, y, this.width, this.height)
+        ()
     
     abstract setWidth : width: int -> unit
     default this.setWidth(width: int) : unit =
@@ -59,6 +60,7 @@ type RectangleAnimation =
     
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         base.setBasicColorP(basicColor)
+        ()
     interface ColorCompositeInterface with
         member this.getBasicColorP() : BasicColor = this.getBasicColorP()
     interface BasicColorCompositeSetterInterface with

@@ -54,5 +54,6 @@ type InGameOptionsForm =
         this.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
         this.addCommand(InGameOptionsForm.DEFAULT)
         this.setCommandListener(cmdListener)
+        ()
 
 

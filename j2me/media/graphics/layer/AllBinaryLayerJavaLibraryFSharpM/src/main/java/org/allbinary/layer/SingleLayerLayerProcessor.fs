@@ -33,5 +33,6 @@ type SingleLayerLayerProcessor =
     override this.process_(allBinaryLayerManager: AllBinaryLayerManager) : unit =
         let mutable layerManager : LayerManager = this.getLayerManager()
         this.processAt(allBinaryLayerManager, (box (layerManager.getLayerAt(0)) :?> AllBinaryLayer), 0)
+        ()
 
 

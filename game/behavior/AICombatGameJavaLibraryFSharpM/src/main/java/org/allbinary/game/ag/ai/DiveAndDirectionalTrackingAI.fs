@@ -82,11 +82,13 @@ type DiveAndDirectionalTrackingAI =
             this.dive()
             this.attack()
         this.list.clear()
+        ()
     
     member this.init() : unit =
         this.diveP <- false
         this.directionOfTarget <- DirectionFactory.getInstance().NOT_BORDERED_WITH
         TrackingEventHandler.getInstance().addListenerInterface(this)
+        ()
     
     member this.target(allBinaryLayerManager: AllBinaryLayerManager) : unit =
         let mutable jflow = 0
@@ -149,33 +151,40 @@ type DiveAndDirectionalTrackingAI =
         this.diveP <- true
         this.velocityInterface.zero()
         TrackingEventHandler.getInstance().removeListener(this)
+        ()
     
     member this.moveRight() : unit =
         this.setLastDirection(this.directionFactory.RIGHT)
         this.directionalInterface.setFrameByDirection(this.lastDirection)
         ignore (this.aiVistor.visit(this))
+        ()
     
     member this.moveLeft() : unit =
         this.setLastDirection(this.directionFactory.LEFT)
         this.directionalInterface.setFrameByDirection(this.lastDirection)
         ignore (this.aiVistor.visit(this))
+        ()
     
     member this.moveDown() : unit =
         this.setLastDirection(this.directionFactory.DOWN)
         this.directionalInterface.setFrameByDirection(this.lastDirection)
         ignore (this.aiVistor.visit(this))
+        ()
     
     member this.moveUp() : unit =
         this.setLastDirection(this.directionFactory.UP)
         this.directionalInterface.setFrameByDirection(this.lastDirection)
         ignore (this.aiVistor.visit(this))
+        ()
     
     member this.dive() : unit =
         this.directionalInterface.setFrameByDirection(this.directionOfTarget)
         ignore (this.aiVistor.visit(this))
+        ()
     
     member this.attack() : unit =
         base.processKeyAI(Canvas.KEY_NUM1)
+        ()
     
     member this.drop() : unit =
         if this.timeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime) then
@@ -221,10 +230,12 @@ type DiveAndDirectionalTrackingAI =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onMovement : trackingEvent: TrackingEvent -> unit
     default this.onMovement(trackingEvent: TrackingEvent) : unit =
         ignore (this.list.add(trackingEvent))
+        ()
     
     abstract onDestroyed : destroyedEvent: DestroyedEvent -> unit
     default this.onDestroyed(destroyedEvent: DestroyedEvent) : unit =

@@ -88,12 +88,14 @@ type GameInfo =
     default this.setCurrentLevel(currentLevel: int) : unit =
         this.currentLevel <- currentLevel
         this.logUtil.putF((new StringMaker()).append(this.NEW_LEVEL).appendint(this.getCurrentLevel()).ToString(), this, this.SET_CURRENT_LEVEL)
+        ()
     
     abstract nextGameLevel : unit -> unit
     default this.nextGameLevel() : unit =
         if this.getCurrentLevel() < this.getHighestLevel() then
             this.currentLevel <- this.currentLevel + 1
         this.logUtil.putF((new StringMaker()).append(CommonLabels.getInstance().NEXT).append(CommonSeps.getInstance().SPACE).append(this.NEW_LEVEL).appendint(this.getCurrentLevel()).ToString(), this, this.NEXT_GAME_LEVEL)
+        ()
     
     abstract previousGameLevel : unit -> unit
     default this.previousGameLevel() : unit =

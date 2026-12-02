@@ -65,6 +65,7 @@ type HighScores =
     abstract addHighScore : newHighScore: HighScore -> unit
     default this.addHighScore(newHighScore: HighScore) : unit =
         ignore (this.orderedHighScoresList.add(newHighScore))
+        ()
     
     abstract getHeading : unit -> string
     default this.getHeading() : string =

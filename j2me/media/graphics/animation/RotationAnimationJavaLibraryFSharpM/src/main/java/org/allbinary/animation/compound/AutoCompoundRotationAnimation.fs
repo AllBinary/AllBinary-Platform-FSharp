@@ -40,6 +40,7 @@ type AutoCompoundRotationAnimation =
     
     override this.setFrame(index: int) : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].setFrame(index)
+        ()
     
     override this.getFrame() : int =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].getFrame()
@@ -53,16 +54,20 @@ type AutoCompoundRotationAnimation =
     override this.previousFrame() : unit =
         ignore (this.circularIndexUtil.previous())
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].previousFrame()
+        ()
     
     override this.nextFrame() : unit =
         ignore (this.circularIndexUtil.next())
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].nextFrame()
+        ()
     
     override this.previousRotation() : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].previousRotation()
+        ()
     
     override this.nextRotation() : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].nextRotation()
+        ()
     
     override this.setSequence(sequence: int[]) : unit =
         ()
@@ -72,9 +77,11 @@ type AutoCompoundRotationAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].paintXY(graphics, x, y)
+        ()
     
     override this.paintThreedXYZ(graphics: Graphics, x: int, y: int, z: int) : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].paintThreedXYZ(graphics, x, y, z)
+        ()
     
     abstract getCurrentAnimation : unit -> IndexedAnimation
     default this.getCurrentAnimation() : IndexedAnimation =
@@ -85,30 +92,37 @@ type AutoCompoundRotationAnimation =
         let mutable frame : int = this.getFrame()
         ignore (this.circularIndexUtil.next())
         this.setFrame(frame)
+        ()
     
     abstract previousAnimation : unit -> unit
     default this.previousAnimation() : unit =
         let mutable frame : int = this.getFrame()
         ignore (this.circularIndexUtil.previous())
         this.setFrame(frame)
+        ()
     
     abstract setAnimation : index: int -> unit
     default this.setAnimation(index: int) : unit =
         let mutable frame : int = this.getFrame()
         this.circularIndexUtil.setIndex(index)
         this.setFrame(frame)
+        ()
     
     override this.setFrameByDirection(direction: Direction) : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].setFrameByDirection(direction)
+        ()
     
     override this.setFrameToAngle(angle: Angle) : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].setFrameToAngle(angle)
+        ()
     
     override this.adjustFrameToAngle(newAngle: Angle) : unit =
         this.adjustFrame(newAngle.getValue())
+        ()
     
     override this.adjustFrame(angle: int16) : unit =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].adjustFrame(angle)
+        ()
     
     override this.getAngleInfoP() : AngleInfo =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].getAngleInfoP()

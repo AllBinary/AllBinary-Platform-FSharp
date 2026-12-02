@@ -59,6 +59,7 @@ type TouchButtonRecognizer =
         this.upGameKeyEventHandler.fireEvent(gameKeyEvent)
         this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
         ignore (this.currentlyPressedTouchButtonSingleton.remove(touchButtonInput))
+        ()
     
     abstract releaseTouchButtonInput : x: int * y: int * deviceId: int -> bool
     default this.releaseTouchButtonInput(x: int, y: int, deviceId: int) : bool =

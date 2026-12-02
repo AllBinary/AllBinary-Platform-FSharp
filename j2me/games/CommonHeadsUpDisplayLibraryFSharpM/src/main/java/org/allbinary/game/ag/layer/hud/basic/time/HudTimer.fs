@@ -65,11 +65,11 @@ type HudTimer =
     default this.update() : unit =
         let mutable lastLowerTime : int64 = this.hundredthTime
         let mutable currentTime : int64 = (int64 ((this.modifier + int64 (this.gameTickTimeDelayHelper.startTime))) - this.startTime)
-        if currentTime < 0L then
+        if currentTime < int64 (0L) then
             currentTime <- 0L
-        this.hundredthTime <- currentTime / 100L
+        this.hundredthTime <- currentTime / int64 (100L)
         if this.hundredthTime >= this.maxTime then
-            if this.startTime > 0L then
+            if this.startTime > int64 (0L) then
                 this.hundrethsString <- this.MAX
         elif lastLowerTime <> this.hundredthTime then
             this.hundrethsString <- this.primitiveLongUtil.getCharArray(int (this.hundredthTime))

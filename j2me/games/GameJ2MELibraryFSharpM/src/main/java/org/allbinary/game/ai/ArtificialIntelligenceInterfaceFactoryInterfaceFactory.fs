@@ -54,5 +54,6 @@ type ArtificialIntelligenceInterfaceFactoryInterfaceFactory =
     abstract add : artificialIntelligenceInterfaceFactoryInterface: ArtificialIntelligenceInterfaceFactoryInterface -> unit
     default this.add(artificialIntelligenceInterfaceFactoryInterface: ArtificialIntelligenceInterfaceFactoryInterface) : unit =
         ignore (this.list.add(artificialIntelligenceInterfaceFactoryInterface))
+        ()
 
 

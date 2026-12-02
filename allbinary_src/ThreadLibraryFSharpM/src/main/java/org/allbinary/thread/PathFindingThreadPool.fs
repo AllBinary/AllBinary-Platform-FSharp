@@ -38,9 +38,11 @@ type PathFindingThreadPool =
     
     override this.runTaskWithPriority(task: PriorityRunnable) : unit =
         base.runTaskWithPriority(task)
+        ()
     
     override this.runTask(task: Runnable) : unit =
         base.runTask(task)
+        ()
     
     override this.startTask(task: Runnable) : unit =
         ()

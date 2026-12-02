@@ -45,6 +45,7 @@ type TrackingEvent =
     abstract init : anyType: obj -> unit
     default this.init(anyType: obj) : unit =
         this.setSource(anyType)
+        ()
     
     abstract getLayerInterface : unit -> AllBinaryLayer
     default this.getLayerInterface() : AllBinaryLayer =

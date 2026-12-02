@@ -234,6 +234,7 @@ type AllBinaryGameCanvas =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onDisplayChangeEvent : displayChangeEvent: DisplayChangeEvent -> unit
     default this.onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent) : unit =
@@ -306,6 +307,7 @@ type AllBinaryGameCanvas =
         else
             ()
         this.closeMenu()
+        ()
     
     abstract updateMenu : unit -> unit
     default this.updateMenu() : unit =
@@ -332,6 +334,7 @@ type AllBinaryGameCanvas =
         let mutable formType : FormType = FormTypeFactory.getInstance().getFormType()
         let mutable rectangle : Rectangle = this.formUtil.createFormRectangle()
         scrollSelectionForm.init(rectangle, formType)
+        ()
     
     override this.pause() : unit =
         this.gameBehavior.pause(this)
@@ -339,6 +342,7 @@ type AllBinaryGameCanvas =
         base.pause()
         this.touchButtonFactory.toggle(this.isPaused(), BasicArrayListUtil.getInstance().getImmutableInstance())
         this.tsUtil.gc()
+        ()
     
     override this.unPause() : unit =
         this.logUtil.putF(this.commonStrings.START, this, this.gameStrings.UNPAUSE)
@@ -347,6 +351,7 @@ type AllBinaryGameCanvas =
         base.unPause()
         this.touchButtonFactory.toggle(this.isPaused(), BasicArrayListUtil.getInstance().getImmutableInstance())
         this.gameBehavior.unPause(this)
+        ()
     
     override this.isPausable() : bool =
         let mutable jflow = 0
@@ -362,6 +367,7 @@ type AllBinaryGameCanvas =
     abstract popupMenu : unit -> unit
     default this.popupMenu() : unit =
         this.menuBehavior.popupMenu(this)
+        ()
     
     abstract popupMenu2 : unit -> unit
     default this.popupMenu2() : unit =
@@ -370,6 +376,7 @@ type AllBinaryGameCanvas =
         this.setMenuInputProcessor(this.mainMenuInputProcessor)
         this.basicMotionGesturesHandler.addListenerInterface(this.mainMenuInputProcessor)
         this.gameKeyEventHandler.addListener(this.mainMenuInputProcessor)
+        ()
     
     abstract toggleMenu : unit -> unit
     default this.toggleMenu() : unit =
@@ -385,6 +392,7 @@ type AllBinaryGameCanvas =
     abstract closeMenu : unit -> unit
     default this.closeMenu() : unit =
         this.menuBehavior.closeMenu(this)
+        ()
     
     abstract closeMenu2 : unit -> unit
     default this.closeMenu2() : unit =
@@ -392,11 +400,13 @@ type AllBinaryGameCanvas =
         this.basicMotionGesturesHandler.removeListener(this.mainMenuInputProcessor)
         this.gameKeyEventHandler.removeListener(this.mainMenuInputProcessor)
         this.setMenuInputProcessor(this.getPopupMenuInputProcessor())
+        ()
     
     abstract open_ : unit -> unit
     default this.open_() : unit =
         this.basicMotionGesturesHandler.addListenerInterface(this.menuInputProcessor)
         this.gameKeyEventHandler.addListener(this.menuInputProcessor)
+        ()
     
     abstract close : unit -> unit
     default this.close() : unit =
@@ -404,19 +414,23 @@ type AllBinaryGameCanvas =
         this.gameKeyEventHandler.removeListener(this.menuInputProcessor)
         this.primaryPlayerQueue.clear()
         this.secondaryPlayerQueue.clear()
+        ()
     
     abstract processorInit : unit -> unit
     default this.processorInit() : unit =
         this.setMainStateProcessor(Processor.getInstance())
         this.setProcessGameProcessorInit()
+        ()
     
     abstract setProcessGameProcessorInit : unit -> unit
     default this.setProcessGameProcessorInit() : unit =
         this.setProcessGameProcessor((new GameProcessor(this)))
+        ()
     
     abstract initSpecialPaint : unit -> unit
     default this.initSpecialPaint() : unit =
         this.menuBehavior.initSpecialPaint(this)
+        ()
     
     member this.init(gameLayerManager: AllBinaryGameLayerManager, buffered: bool) : unit =
         this.gameStateTimeHelper.setStartTimeTNT()
@@ -444,6 +458,7 @@ type AllBinaryGameCanvas =
         this.setEndGamePaintable(NullPaintable.getInstance())
         this.setIntermissionPaintable(NullPaintable.getInstance())
         this.getStartIntermissionInterface().setListener(this)
+        ()
     
     abstract notifyIntermission : enable: bool -> unit
     default this.notifyIntermission(enable: bool) : unit =
@@ -459,6 +474,7 @@ type AllBinaryGameCanvas =
     abstract mediaInit : unit -> unit
     default this.mediaInit() : unit =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)
+        ()
     
     abstract initConfigurable : abeClientInformation: AbeClientInformationInterface -> unit
     default this.initConfigurable(abeClientInformation: AbeClientInformationInterface) : unit =
@@ -479,6 +495,7 @@ type AllBinaryGameCanvas =
             ignore (changedGameFeatureListener.remove(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS))
         let mutable resourceLoadingLevelFactory : ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
         this.loadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME)
+        ()
     
     abstract initApp : abeClientInformation: AbeClientInformationInterface -> unit
     default this.initApp(abeClientInformation: AbeClientInformationInterface) : unit =
@@ -487,6 +504,7 @@ type AllBinaryGameCanvas =
         this.sensorGameUpdateProcessor.process_(this.gameLayerManager)
         this.sensorGameUpdateProcessor.sendNotifications(this.gameLayerManager)
         this.initTouch()
+        ()
     
     abstract initTouch : unit -> unit
     default this.initTouch() : unit =
@@ -497,6 +515,7 @@ type AllBinaryGameCanvas =
         this.touchButtonFactory.defaultList()
         this.updateTouch()
         this.postInitTouch()
+        ()
     
     abstract updateCurrentTouchInputFactory : nextTouchInput: BaseTouchInput -> unit
     default this.updateCurrentTouchInputFactory(nextTouchInput: BaseTouchInput) : unit =
@@ -508,6 +527,7 @@ type AllBinaryGameCanvas =
     abstract updateTouch : unit -> unit
     default this.updateTouch() : unit =
         this.gameBehavior.updateTouch(this)
+        ()
     
     abstract updateTouch2 : unit -> unit
     default this.updateTouch2() : unit =
@@ -520,11 +540,13 @@ type AllBinaryGameCanvas =
     default this.postInitTouch() : unit =
         this.setTouchButtonsPaintable(TouchButtonsPaintableFactory.getInstance(this.gameLayerManager.getForegroundBasicColor()))
         this.updateScreenButtonPaintable()
+        ()
     
     override this.initCommands(cmdListener: CommandListener) : unit =
         this.removeAllCommands()
         this.addCommands()
         this.setCommandListener(cmdListener)
+        ()
     
     abstract addCommands : unit -> unit
     default this.addCommands() : unit =
@@ -570,6 +592,7 @@ type AllBinaryGameCanvas =
     abstract updateScreenButtonPaintable : unit -> unit
     default this.updateScreenButtonPaintable() : unit =
         this.gameBehavior.updateScreenButtonPaintable(this)
+        ()
     
     abstract updateScreenButtonPaintable2 : unit -> unit
     default this.updateScreenButtonPaintable2() : unit =
@@ -607,6 +630,7 @@ type AllBinaryGameCanvas =
         this.removePauseCommand()
         this.setGameState(this.gameStateFactory.SHOW_END_RESULT_GAME_STATE)
         this.setEndGamePaintable(this.getEndGameStatePaintable())
+        ()
     
     abstract isHighScoreSubmitted : unit -> bool
     default this.isHighScoreSubmitted() : bool =
@@ -618,6 +642,7 @@ type AllBinaryGameCanvas =
         if highScoreSubmitted then
             this.highScoresHelper.setSelectedHighScores(NullHighScoresSingletonFactory.getInstance())
         this.logUtil.putF((new StringMaker()).append("isHighScoreSubmitted: ").appendboolean(highScoreSubmitted).ToString(), this, "setHighScoreSubmitted")
+        ()
     
     abstract getGameState : unit -> GameState
     default this.getGameState() : GameState =
@@ -631,6 +656,7 @@ type AllBinaryGameCanvas =
         this.updateEndGameProcessor()
         this.updateGameKeyEventProcessor()
         this.gameBehavior.setGameState(this)
+        ()
     
     abstract updateGameState : unit -> unit
     default this.updateGameState() : unit =
@@ -648,10 +674,12 @@ type AllBinaryGameCanvas =
     abstract removeAllGameKeyInputListenersOnBuild : unit -> unit
     default this.removeAllGameKeyInputListenersOnBuild() : unit =
         this.removeAllGameKeyInputListeners()
+        ()
     
     abstract removeAllGameKeyInputListeners : unit -> unit
     default this.removeAllGameKeyInputListeners() : unit =
         this.gameBehavior.removeAllGameKeyInputListeners(this)
+        ()
     
     abstract removeAllGameKeyInputListeners2 : unit -> unit
     default this.removeAllGameKeyInputListeners2() : unit =
@@ -666,10 +694,12 @@ type AllBinaryGameCanvas =
     abstract removeKeyInputListener : playerGameInput: PlayerGameInput -> unit
     default this.removeKeyInputListener(playerGameInput: PlayerGameInput) : unit =
         this.gameKeyEventHandler.removeListener(playerGameInput)
+        ()
     
     abstract updateEndGameProcessor : unit -> unit
     default this.updateEndGameProcessor() : unit =
         this.gameBehavior.updateEndGameProcessor(this)
+        ()
     
     abstract updateEndGameProcessor2 : unit -> unit
     default this.updateEndGameProcessor2() : unit =
@@ -690,18 +720,21 @@ type AllBinaryGameCanvas =
         this.primaryPlayerQueue.clear()
         this.secondaryPlayerQueue.clear()
         GameLevelDisplayChangeEventListenersFactory.getInstance().clear()
+        ()
     
     abstract loadResourceLoadingLevel : resourceLoadingLevel: ResourceLoadingLevel -> unit
     default this.loadResourceLoadingLevel(resourceLoadingLevel: ResourceLoadingLevel) : unit =
         let mutable gameInitializedEvent : GameInitializedEvent = GameInitializationUtil.getInstance().EVENT
         gameInitializedEvent.setResourceLoadingLevel(resourceLoadingLevel)
         GameInitializedEventHandler.getInstance().fireEvent(gameInitializedEvent)
+        ()
     
     abstract loadResources : level: int -> unit
     default this.loadResources(level: int) : unit =
         let mutable gameInitializedEvent : GameInitializedEvent = GameInitializationUtil.getInstance().EVENT
         gameInitializedEvent.setLevel(level)
         GameInitializedEventHandler.getInstance().fireEvent(gameInitializedEvent)
+        ()
     
     abstract updateColor : unit -> unit
     default this.updateColor() : unit =
@@ -745,6 +778,7 @@ type AllBinaryGameCanvas =
                 this.logUtil.putF("No GameCanvasStartListener", this, this.BUILD_GAME)
             this.colorFillPaintable.setBasicColorP(this.gameLayerManager.getBackgroundBasicColor())
             this.gameBehavior.buildGame(this)
+        ()
     
     abstract buildGame2 : unit -> unit
     default this.buildGame2() : unit =
@@ -761,6 +795,7 @@ type AllBinaryGameCanvas =
     abstract addKeyInputListener : playerGameInput: PlayerGameInput -> unit
     default this.addKeyInputListener(playerGameInput: PlayerGameInput) : unit =
         GameKeyEventHandler.getInstance().addListenerForPlayer(playerGameInput, playerGameInput.getPlayerInputId())
+        ()
     
     abstract setGameCanvasStartListener : gameCanvasStartListener: DemoPaintableInterface -> unit
     default this.setGameCanvasStartListener(gameCanvasStartListener: DemoPaintableInterface) : unit =
@@ -797,15 +832,18 @@ type AllBinaryGameCanvas =
     abstract paintGameOver : graphics: Graphics -> unit
     default this.paintGameOver(graphics: Graphics) : unit =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)
+        ()
     
     override this.draw(graphics: Graphics) : unit =
         ignore (this.colorFillPaintable.paint(graphics))
         this.basicSetColorUtil.setBasicColorP(graphics, this.gameLayerManager.getForegroundBasicColor())
         ignore (this.gameSpecificPaintable.paint(graphics))
+        ()
     
     abstract clear : graphics: Graphics -> unit
     default this.clear(graphics: Graphics) : unit =
         ignore (this.colorFillPaintable.paint(graphics))
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
@@ -813,9 +851,9 @@ type AllBinaryGameCanvas =
         this.draw(graphics)
         ignore (this.menuPaintable.paint(graphics))
         ignore (this.progressPaintable.paint(graphics))
+        ()
     
-    abstract paintThreed : graphics: Graphics -> unit
-    default this.paintThreed(graphics: Graphics) : unit =
+    override this.paintThreed(graphics: Graphics) : unit =
         ()
     
     abstract processEndLevelIntermissionGameState : unit -> unit
@@ -828,6 +866,7 @@ type AllBinaryGameCanvas =
         ignore (this.intermissionPaintable.paint(graphics))
         this.paintIntermission(graphics)
         ignore (this.touchPaintable.paint(graphics))
+        ()
     
     abstract paintIntermission : graphics: Graphics -> unit
     default this.paintIntermission(graphics: Graphics) : unit =
@@ -835,15 +874,19 @@ type AllBinaryGameCanvas =
     
     override this.keyPressed(keyCode: int) : unit =
         this.keyPressedByDevice(keyCode, 0)
+        ()
     
     override this.keyReleased(keyCode: int) : unit =
         this.keyReleasedByDevice(keyCode, 0)
+        ()
     
     override this.keyRepeated(keyCode: int) : unit =
         this.keyRepeatedByDevice(keyCode, 0)
+        ()
     
     override this.keyPressedByDevice(keyCode: int, deviceId: int) : unit =
         this.inputProcessor.keyPressedByDevice(keyCode, deviceId)
+        ()
     
     override this.keyRepeatedByDevice(keyCode: int, deviceId: int) : unit =
         if this.isSingleKeyRepeatableProcessing then
@@ -851,6 +894,7 @@ type AllBinaryGameCanvas =
     
     override this.keyReleasedByDevice(keyCode: int, deviceId: int) : unit =
         this.inputProcessor.keyReleasedByDevice(this, keyCode, deviceId)
+        ()
     
     abstract handleRawKey : keyCode: int * deviceId: int * repeated: bool -> unit
     default this.handleRawKey(keyCode: int, deviceId: int, repeated: bool) : unit =
@@ -874,6 +918,7 @@ type AllBinaryGameCanvas =
         ignore (this.gameInputProcessor.process_())
         ignore (this.gameLayerManager.process_())
         ignore (this.startIntermissionProcessor.process_())
+        ()
     
     abstract threadInit : unit -> unit
     default this.threadInit() : unit =
@@ -889,6 +934,7 @@ type AllBinaryGameCanvas =
         ignore (this.menuInputProcessor.processInputList())
         ignore (this.endGameProcessor.process_())
         this.baseGameStatistics.nextFrame()
+        ()
     
     abstract notifyDonePainting : unit -> unit
     default this.notifyDonePainting() : unit =
@@ -963,6 +1009,7 @@ type AllBinaryGameCanvas =
         ignore (this.gameTickDisplayInfoSingleton.update())
         this.processGame()
         this.processLoopSleep()
+        ()
     
     override this.setRunning(running: bool) : unit =
         base.setRunning(running)
@@ -991,6 +1038,7 @@ type AllBinaryGameCanvas =
         this.close()
         this.removeAllGameKeyInputListeners()
         this.endGameThread()
+        ()
     
     abstract endGameThread : unit -> unit
     default this.endGameThread() : unit =
@@ -998,6 +1046,7 @@ type AllBinaryGameCanvas =
         GameLevelDisplayChangeEventListenersFactory.getInstance().clear()
         let mutable gameAdState : GameAdState = this.gameAdStateFactory.getCurrentInstance()
         gameAdState.notPlayingAdState()
+        ()
     
     abstract createHighScore : score: int64 -> HighScore
     default this.createHighScore(score: int64) : HighScore =
@@ -1007,6 +1056,7 @@ type AllBinaryGameCanvas =
     abstract setHighScore : abeClientInformation: AbeClientInformationInterface * name: string * score: int64 * autoSubmit: bool * isLast: bool -> unit
     default this.setHighScore(abeClientInformation: AbeClientInformationInterface, name: string, score: int64, autoSubmit: bool, isLast: bool) : unit =
         this.gameBehavior.setHighScore(abeClientInformation, this, name, score, autoSubmit, isLast)
+        ()
     
     abstract setHighScore2 : abeClientInformation: AbeClientInformationInterface * name: string * score: int64 * autoSubmit: bool * isLast: bool -> unit
     default this.setHighScore2(abeClientInformation: AbeClientInformationInterface, name: string, score: int64, autoSubmit: bool, isLast: bool) : unit =
@@ -1094,10 +1144,12 @@ type AllBinaryGameCanvas =
             this.gameKeyEventHandler.removeListener(playerGameInput)
             index <- index - 1
         this.localPlayerGameInputList.clear()
+        ()
     
     abstract addPlayerGameInput : playerGameInput: PlayerGameInput -> unit
     default this.addPlayerGameInput(playerGameInput: PlayerGameInput) : unit =
         ignore (this.localPlayerGameInputList.add(playerGameInput))
+        ()
     
     abstract setMenuInputProcessor : menuInputProcessor: BasicMenuInputProcessor -> unit
     default this.setMenuInputProcessor(menuInputProcessor: BasicMenuInputProcessor) : unit =

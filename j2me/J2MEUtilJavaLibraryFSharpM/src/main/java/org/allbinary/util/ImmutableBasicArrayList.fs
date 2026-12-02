@@ -43,6 +43,7 @@ type ImmutableBasicArrayList =
     
     override this.addAt(index: int, element: obj) : unit =
         ForcedLogUtil.log(this.name, this)
+        ()
     
     override this.ToString() : string =
         this.name

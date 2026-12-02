@@ -43,8 +43,10 @@ type OpenGLESDeviceImageTranslate =
     
     override this.translate(gl: GL10, openGLESImage: OpenGLESImage, x: float32, y: float32) : unit =
         openGLESImage.imageProcessor.translate(gl, (this.translateX + (openGLESImage.openGLESImageProperties.scaleX * x)), (this.translateY + (openGLESImage.openGLESImageProperties.scaleY * y)))
+        ()
     
     override this.translate2(gl: GL10, openGLESImage: OpenGLESImage) : unit =
         openGLESImage.imageProcessor.translate(gl, this.translateX2, this.translateY2)
+        ()
 
 

@@ -39,5 +39,6 @@ type GameInitializedEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable gameInitializedListenerInterface : GameInitializedListenerInterface = ((box (eventListenerInterface) :?> GameInitializedListenerInterface))
         gameInitializedListenerInterface.onGameInitialized((box (eventObject) :?> GameInitializedEvent))
+        ()
 
 

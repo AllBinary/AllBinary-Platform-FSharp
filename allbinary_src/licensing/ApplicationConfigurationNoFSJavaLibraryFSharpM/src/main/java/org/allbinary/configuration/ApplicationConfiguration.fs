@@ -51,6 +51,7 @@ type ApplicationConfiguration =
         this.setProgressBarView(false)
         this.setShowTitleBar(false)
         this.logUtil.putF((JR.nn("Read Configuration: ") + JR.nn(this.ToString())), this, "read")
+        ()
     
     abstract write : unit -> unit
     default this.write() : unit =

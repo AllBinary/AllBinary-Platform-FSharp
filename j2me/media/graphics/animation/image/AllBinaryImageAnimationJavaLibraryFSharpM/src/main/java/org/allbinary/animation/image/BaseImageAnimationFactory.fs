@@ -71,8 +71,8 @@ type BaseImageAnimationFactory =
     default this.setInitialScale(scaleProperties: ScaleProperties) : unit =
         this.scaleProperties <- scaleProperties
         if this.scaleProperties.shouldScale then
-            this.scaleProperties.scaleWidth <- JR.d2i(float ((float32 (this.animationFactoryInitializationVisitor.width) * this.scaleProperties.scaleX)))
-            this.scaleProperties.scaleHeight <- JR.d2i(float ((float32 (this.animationFactoryInitializationVisitor.height) * this.scaleProperties.scaleY)))
+            this.scaleProperties.scaleWidth <- JR.d2i(float ((float32 (float32 (this.animationFactoryInitializationVisitor.width)) * this.scaleProperties.scaleX)))
+            this.scaleProperties.scaleHeight <- JR.d2i(float ((float32 (float32 (this.animationFactoryInitializationVisitor.height)) * this.scaleProperties.scaleY)))
         else
             ()
     

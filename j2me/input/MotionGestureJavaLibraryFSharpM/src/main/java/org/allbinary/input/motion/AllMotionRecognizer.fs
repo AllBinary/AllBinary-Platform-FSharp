@@ -100,6 +100,7 @@ type AllMotionRecognizer =
         point.setX(x)
         point.setY(y)
         ignore (this.motionGestureRecognizer.processScrolledMotionEvent(point, deviceId, modifiers))
+        ()
     
     member this.getMotionGestureRecognizer() : MotionGestureRecognizer =
         this.motionGestureRecognizer

@@ -37,20 +37,26 @@ type InGameMenuBehavior =
     
     override this.onDisplayChangeEvent(allBinaryGameCanvas: AllBinaryGameCanvas, displayChangeEvent: DisplayChangeEvent) : unit =
         allBinaryGameCanvas.updateMenuFromEvent(displayChangeEvent)
+        ()
     
     override this.initSpecialPaint(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.setNonBotPaintableP((new GameCanvasNonBotPaintable(allBinaryGameCanvas)))
+        ()
     
     override this.initMenu(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.initMenu2()
+        ()
     
     override this.updateMenu(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.initMenu2()
+        ()
     
     override this.popupMenu(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.popupMenu2()
+        ()
     
     override this.closeMenu(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.closeMenu2()
+        ()
 
 

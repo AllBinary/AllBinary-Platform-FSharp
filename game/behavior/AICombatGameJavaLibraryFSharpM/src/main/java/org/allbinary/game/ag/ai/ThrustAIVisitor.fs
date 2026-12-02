@@ -48,6 +48,6 @@ type ThrustAIVisitor =
                 let mutable commonStrings : CommonStrings = CommonStrings.getInstance()
                 this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e)
             | _ -> reraise ()
-        this.TRUE
+        box (this.TRUE)
 
 

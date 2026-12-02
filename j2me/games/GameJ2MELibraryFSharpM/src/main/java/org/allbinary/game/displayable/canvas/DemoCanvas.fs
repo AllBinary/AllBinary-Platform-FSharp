@@ -133,6 +133,7 @@ type DemoCanvas =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onDisplayChangeEvent : displayChangeEvent: DisplayChangeEvent -> unit
     default this.onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent) : unit =
@@ -197,6 +198,7 @@ type DemoCanvas =
             index <- index + 1
         ignore (CustomGameMenuUtil.add(this))
         this.setCommandListener(cmdListener)
+        ()
     
     abstract initPostPaint : unit -> unit
     default this.initPostPaint() : unit =
@@ -205,10 +207,12 @@ type DemoCanvas =
     abstract mediaInit : unit -> unit
     default this.mediaInit() : unit =
         AllBinaryMediaManager.init(EarlySoundsFactory.getInstance())
+        ()
     
     abstract itemStateChanged : item: LcduiItem -> unit
     default this.itemStateChanged(item: LcduiItem) : unit =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)
+        ()
     
     abstract initMenu : unit -> unit
     default this.initMenu() : unit =
@@ -226,16 +230,19 @@ type DemoCanvas =
         if not (JR.same(this.getMenuForm(), ScrollSelectionFormNoneFactory.getInstance())) then
             this.setMenuInputProcessor((new CommandFormInputProcessor((new BasicArrayListD()), -1, this, this.getMenuForm())))
         this.open_()
+        ()
     
     abstract open_ : unit -> unit
     default this.open_() : unit =
         BasicMotionGesturesHandler.getInstance().addListenerInterface(this.getMenuInputProcessor())
         GameKeyEventHandler.getInstance().addListener(this.getMenuInputProcessor())
+        ()
     
     abstract close : unit -> unit
     default this.close() : unit =
         BasicMotionGesturesHandler.getInstance().removeListener(this.getMenuInputProcessor())
         GameKeyEventHandler.getInstance().removeListener(this.getMenuInputProcessor())
+        ()
     
     abstract getSourceId : unit -> int
     default this.getSourceId() : int =
@@ -243,18 +250,23 @@ type DemoCanvas =
     
     override this.keyPressed(keyCode: int) : unit =
         this.keyPressedByDevice(keyCode, 0)
+        ()
     
     override this.keyReleased(keyCode: int) : unit =
         this.keyReleasedByDevice(keyCode, 0)
+        ()
     
     override this.keyRepeated(keyCode: int) : unit =
         this.keyRepeatedByDevice(keyCode, 0)
+        ()
     
     override this.keyPressedByDevice(keyCode: int, deviceId: int) : unit =
         this.addGameKeyEvent(keyCode, false)
+        ()
     
     override this.keyReleasedByDevice(keyCode: int, deviceId: int) : unit =
         this.removeGameKeyEvent(keyCode, false)
+        ()
     
     override this.keyRepeatedByDevice(keyCode: int, deviceId: int) : unit =
         if this.isSingleKeyRepeatableProcessing then
@@ -295,12 +307,14 @@ type DemoCanvas =
         this.setPaused(true)
         this.gameRunnable <- NullWaitGameRunnable.getInstance()
         this.gameCanvas.pause()
+        ()
     
     override this.unPause() : unit =
         this.open_()
         this.gameCanvas.unPause()
         this.gameRunnable <- this.gameCanvas.gameRunnable
         this.setPaused(false)
+        ()
     
     override this.isPausable() : bool =
         let mutable jflow = 0
@@ -321,6 +335,7 @@ type DemoCanvas =
     abstract setLoadStateHashtable : hashtable: ABHashtable -> unit
     default this.setLoadStateHashtable(hashtable: ABHashtable) : unit =
         this.logUtil.putF("Trying to continue a demo lol - only continue a game canvas not the demo", this, "setLoadStateHashtable")
+        ()
     
     abstract getLoadStateHashtable : unit -> ABHashtable
     default this.getLoadStateHashtable() : ABHashtable =
@@ -337,22 +352,24 @@ type DemoCanvas =
         ()
     
     override this.paint(graphics: Graphics) : unit =
-        this.paintableInterface.paint(graphics)
+        ignore (this.paintableInterface.paint(graphics))
         this.paintedSpecialAnimationInterface.paintXY(graphics, 0, 0)
-        this.highScoresPaintable.paint(graphics)
-        this.getBasicGameDemoPaintable().paint(graphics)
-        this.overlayPaintable.paint(graphics)
-        this.fullscreenPaintable.paint(graphics)
-        this.progressPaintable.paint(graphics)
+        ignore (this.highScoresPaintable.paint(graphics))
+        ignore (this.getBasicGameDemoPaintable().paint(graphics))
+        ignore (this.overlayPaintable.paint(graphics))
+        ignore (this.fullscreenPaintable.paint(graphics))
+        ignore (this.progressPaintable.paint(graphics))
+        ()
     
-    abstract paintThreed : graphics: Graphics -> unit
-    default this.paintThreed(graphics: Graphics) : unit =
+    override this.paintThreed(graphics: Graphics) : unit =
         this.paintableInterface.paintThreed(graphics)
         this.paintedSpecialAnimationInterface.paintThreedXYZ(graphics, 0, 0, 0)
+        ()
     
     abstract processGameOver : unit -> unit
     default this.processGameOver() : unit =
         this.logUtil.putF("Not Implemented since not a game", this, "setGameOver")
+        ()
     
     abstract demoStateChange : unit -> unit
     default this.demoStateChange() : unit =
@@ -370,6 +387,7 @@ type DemoCanvas =
                     this.getRealHighScoresPaintable().setHighScores(highScores)
         this.setState(newState)
         this.updateDemoState()
+        ()
     
     abstract updateDemoState : unit -> unit
     default this.updateDemoState() : unit =
@@ -386,6 +404,7 @@ type DemoCanvas =
             this.highScoresPaintable <- this.getRealHighScoresPaintable()
         let mutable gameAdState : GameAdState = this.gameAdStateFactory.getCurrentInstance()
         gameAdState.processPageAdState()
+        ()
     
     abstract getNextRandom : unit -> int
     default this.getNextRandom() : int =
@@ -410,6 +429,7 @@ type DemoCanvas =
         this.gameCanvas.setGameCanvasStartListener(this)
         let mutable gameInfo : GameInfo = this.gameCanvas.getLayerManager().getGameInfo()
         this.getHighScoresFactoryInterface().fetchHighScores(gameInfo, this.highScoresHelper)
+        ()
     
     abstract start : unit -> unit
     default this.start() : unit =
@@ -428,6 +448,7 @@ type DemoCanvas =
                 if not (PrimaryPlayerQueueFactory.getInstance().process_()) then
                     ignore (SecondaryPlayerQueueFactory.getInstance().process_())
         ignore (this.overlayPaintable.update())
+        ()
     
     override this.process_() : unit =
         base.process_()
@@ -455,6 +476,7 @@ type DemoCanvas =
     
     member this.startDemoGame() : unit =
         DemoCanvasProgressUtil.showProgress(this)
+        ()
     
     abstract stopGameDemo : unit -> unit
     default this.stopGameDemo() : unit =
@@ -462,6 +484,7 @@ type DemoCanvas =
             this.logUtil.putF("Set Running False", this, "stopGameDemo")
             this.gameCanvas.setRunning(false)
         ThreadUtil.getInstance().join(this.canvasThread)
+        ()
     
     abstract showGamePaintable : unit -> unit
     default this.showGamePaintable() : unit =
@@ -533,12 +556,14 @@ type DemoCanvas =
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e)
             | _ -> reraise ()
         this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN)
+        ()
     
     abstract run3 : unit -> unit
     default this.run3() : unit =
         this.loopTimeHelper.setStartTimeTNT()
         this.processGame()
         this.processLoopSleep()
+        ()
     
     override this.setRunning(running: bool) : unit =
         base.setRunning(running)
@@ -570,6 +595,7 @@ type DemoCanvas =
         this.close()
         DisplayChangeEventHandler.getInstance().removeListener(this)
         this.stopGameDemo()
+        ()
     
     abstract setGameState : gameState: GameState -> unit
     default this.setGameState(gameState: GameState) : unit =

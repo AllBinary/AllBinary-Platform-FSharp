@@ -46,6 +46,7 @@ type OpenGLImageSpecificFactory =
     default this.setImageFactory(imageFactory: OpenGLImageFactory) : unit =
         this.imageFactory <- imageFactory
         PreLogUtil.put((new StringMaker()).append("Selected Image Factory: ").append(StringUtil.getInstance().toString(this.imageFactory)).ToString(), this, "setImageFactory")
+        ()
     
     abstract getImageFactory : unit -> OpenGLImageFactory
     default this.getImageFactory() : OpenGLImageFactory =

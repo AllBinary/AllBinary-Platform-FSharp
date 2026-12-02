@@ -78,10 +78,12 @@ type AllBinaryGameLayer =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onViewPositionChangeEvent : unit -> unit
     default this.onViewPositionChangeEvent() : unit =
         this.onChangeEvent(this.viewPositionEvent)
+        ()
     
     override this.onChangeEvent(layerManagerEvent: ViewPositionEvent) : unit =
         if GameLayerUtil.isOnScreen(this) then
@@ -92,6 +94,7 @@ type AllBinaryGameLayer =
     abstract paintFirst : graphics: Graphics -> unit
     default this.paintFirst(graphics: Graphics) : unit =
         this.paintable.paint(graphics)
+        ()
     
     abstract paintDebug : graphics: Graphics -> unit
     default this.paintDebug(graphics: Graphics) : unit =
@@ -100,16 +103,19 @@ type AllBinaryGameLayer =
         let mutable viewY : int = viewPosition.getY()
         this.basicSetColorUtil.setBasicColorP(graphics, this.RED)
         graphics.drawRect(viewX, viewY, this.getWidth(), this.getHeight())
+        ()
     
     abstract setWidth : width: int -> unit
     default this.setWidth(width: int) : unit =
         base.setLayerWidth(width)
         this.setHalfWidth((width >>> 1))
+        ()
     
     abstract setHeight : height: int -> unit
     default this.setHeight(height: int) : unit =
         base.setLayerHeight(height)
         this.setHalfHeight((height >>> 1))
+        ()
     interface ViewPositionEventListenerInterface with
         member this.onChangeEvent(jp0: ViewPositionEvent) : unit = this.onChangeEvent(jp0)
     interface OpenGLSurfaceChangedInterface with

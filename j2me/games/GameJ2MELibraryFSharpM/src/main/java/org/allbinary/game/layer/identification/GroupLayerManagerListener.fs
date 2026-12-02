@@ -160,6 +160,7 @@ type GroupLayerManagerListener =
     
     override this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     override this.onCreateLayerManagerEvent(layerManagerEvent: LayerManagerEvent) : unit =
         let mutable layerInterface : AllBinaryLayer = layerManagerEvent.getLayerInterface()
@@ -210,5 +211,6 @@ type GroupLayerManagerListener =
             ignore (stringBuffer.append(SPACE))
             index <- index - 1
         this.logUtil.putF(stringBuffer.ToString(), this, "log")
+        ()
 
 

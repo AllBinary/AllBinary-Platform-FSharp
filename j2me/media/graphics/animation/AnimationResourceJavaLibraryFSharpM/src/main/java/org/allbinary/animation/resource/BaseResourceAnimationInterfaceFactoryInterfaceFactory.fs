@@ -58,6 +58,7 @@ type BaseResourceAnimationInterfaceFactoryInterfaceFactory =
         let mutable commonStrings : CommonStrings = CommonStrings.getInstance()
         this.logUtil.putF((new StringMaker()).append("Available List of Animations: ").append(this.hashtable.ToString()).ToString(), this, commonStrings.INIT)
         this.setInitialized(true)
+        ()
     
     abstract initImageCache : imageCache: ImageCache * level: int -> unit
     default this.initImageCache(imageCache: ImageCache, level: int) : unit =
@@ -68,6 +69,7 @@ type BaseResourceAnimationInterfaceFactoryInterfaceFactory =
         if this.hashtable.containsKey((box (resource))) then
             raise ((new JException((new StringMaker()).append("Resource Already Created: ").append(resource).ToString())))
         ignore (this.hashtable.put(resource, animationInterfaceFactoryInterface))
+        ()
     
     abstract getBasicAnimationInterfaceFactoryInstance : resource: string -> BasicAnimationInterfaceFactoryInterface
     default this.getBasicAnimationInterfaceFactoryInstance(resource: string) : BasicAnimationInterfaceFactoryInterface =
@@ -98,6 +100,7 @@ type BaseResourceAnimationInterfaceFactoryInterfaceFactory =
     abstract addRectangle : resource: string * rectangle: Rectangle -> unit
     default this.addRectangle(resource: string, rectangle: Rectangle) : unit =
         ignore (this.rectangleHashtable.put(resource, rectangle))
+        ()
     
     abstract getRectangleArrayOfArrays : resource: string -> Rectangle[][]
     default this.getRectangleArrayOfArrays(resource: string) : Rectangle[][] =
@@ -116,6 +119,7 @@ type BaseResourceAnimationInterfaceFactoryInterfaceFactory =
     abstract addRectangleArrayOfArrays : resource: string * rectangleArrayOfArrays: Rectangle[][] -> unit
     default this.addRectangleArrayOfArrays(resource: string, rectangleArrayOfArrays: Rectangle[][]) : unit =
         ignore (this.rectangleArrayOfArraysHashtable.put(resource, rectangleArrayOfArrays))
+        ()
     
     abstract isFeature : unit -> bool
     default this.isFeature() : bool =

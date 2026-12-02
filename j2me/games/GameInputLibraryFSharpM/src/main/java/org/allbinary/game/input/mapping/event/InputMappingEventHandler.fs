@@ -39,5 +39,6 @@ type InputMappingEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable inputMappingEventListenerInterface : InputMappingEventListenerInterface = (box (eventListenerInterface) :?> InputMappingEventListenerInterface)
         inputMappingEventListenerInterface.onInputMappingEvent((box (eventObject) :?> InputMappingEvent))
+        ()
 
 

@@ -37,15 +37,15 @@ type ScreenRelationalUtil =
         let mutable largestSize : float32 = width
         if largestSize < height then
             largestSize <- height
-        let mutable scale : float32 = (largestSize) / float32 (aWidth)
+        let mutable scale : float32 = (largestSize) / float32 (float32 (aWidth))
         scale
     
     abstract getScaledHeight : aWidth: int * aHeight: int -> int
     default this.getScaledHeight(aWidth: int, aHeight: int) : int =
-        JR.d2i(float ((this.getScaleWH(aWidth, aHeight) * float32 (aHeight))))
+        JR.d2i(float ((this.getScaleWH(aWidth, aHeight) * float32 (float32 (aHeight)))))
     
     abstract getScaledHeightAdd : aWidth: int * aHeight: int * add: int -> int
     default this.getScaledHeightAdd(aWidth: int, aHeight: int, add: int) : int =
-        JR.d2i(float ((this.getScaleWHA(aWidth, aHeight, add) * float32 (aHeight))))
+        JR.d2i(float ((this.getScaleWHA(aWidth, aHeight, add) * float32 (float32 (aHeight)))))
 
 

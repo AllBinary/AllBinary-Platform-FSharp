@@ -57,6 +57,7 @@ type KeyValueDrawCharArray =
         this.myFontProcessor.process_(graphics)
         graphics.drawString(this.LABEL, this.labelX, y, 0)
         graphics.drawChars(this.value, 0, this.len, this.valueX, y, 0)
+        ()
     
     abstract update : value: char[] * len: int -> unit
     default this.update(value: char[], len: int) : unit =

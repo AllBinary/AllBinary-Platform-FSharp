@@ -32,5 +32,6 @@ type SpecialStrafeRightGameInputInterfaceProcessor =
     
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.specialGameInputInterface.strafeRight()
+        ()
 
 

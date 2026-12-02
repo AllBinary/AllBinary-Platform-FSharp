@@ -46,14 +46,17 @@ type BottomToTopImageAnimation =
     override this.nextFrame() : unit =
         base.previousFrame()
         this.update()
+        ()
     
     override this.previousFrame() : unit =
         base.nextFrame()
         this.update()
+        ()
     
     override this.setFrame(index: int) : unit =
         base.setFrame(index)
         this.update()
+        ()
     
     member this.update() : unit =
         this.startHeight <- (this.getDrawHeight() * this.getFrame()) / this.getSize()
@@ -61,5 +64,6 @@ type BottomToTopImageAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, (y + this.startHeight), this.anchor)
+        ()
 
 

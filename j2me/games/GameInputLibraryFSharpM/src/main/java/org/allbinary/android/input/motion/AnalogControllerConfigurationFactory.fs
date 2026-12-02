@@ -54,5 +54,6 @@ type AnalogControllerConfigurationFactory =
     default this.setAvailable(available: bool) : unit =
         this.available <- available
         AnalogControllerConfigurationEventHandler.getInstance().fireEvent(this.analogControllerConfigurationEvent)
+        ()
 
 

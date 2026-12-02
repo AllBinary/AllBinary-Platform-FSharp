@@ -30,5 +30,6 @@ type NullDisplayable =
     
     override this.paint(graphics: Graphics) : unit =
         this.baseGameStatistics.nextRefresh()
+        ()
 
 

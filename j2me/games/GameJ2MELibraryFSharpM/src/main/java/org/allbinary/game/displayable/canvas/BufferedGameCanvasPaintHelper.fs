@@ -56,9 +56,11 @@ type BufferedGameCanvasPaintHelper =
         myCanvas.draw(this.offScreenImage.[this.circularIndexUtil.getIndex()].getGraphics())
         ignore (this.circularIndexUtil.next())
         ignore (this.drawCircularIndexUtil.next())
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.previousImage <- this.offScreenImage.[this.drawCircularIndexUtil.getIndex()]
         graphics.drawImage(this.previousImage, 0, 0, this.anchor)
+        ()
 
 

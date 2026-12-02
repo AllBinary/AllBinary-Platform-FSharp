@@ -41,5 +41,6 @@ type CollidableCharacterBehavior =
     
     override this.collideInterface(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface) : unit =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)
+        ()
 
 

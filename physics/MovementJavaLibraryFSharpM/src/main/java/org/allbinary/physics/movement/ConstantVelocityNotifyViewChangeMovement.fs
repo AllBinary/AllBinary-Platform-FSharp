@@ -47,14 +47,16 @@ type ConstantVelocityNotifyViewChangeMovement =
         this.speedBasicDecimal <- speedBasicDecimal
         let mutable angleFactory : AngleFactory = AngleFactory.getInstance()
         this.basicVelocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
+        ()
     
     abstract moveOutsideRadius : layer: AllBinaryLayer * radius: int64 * angle: int * otherAngle: int -> unit
     default this.moveOutsideRadius(layer: AllBinaryLayer, radius: int64, angle: int, otherAngle: int) : unit =
         let mutable scaleFactorValue : int = this.speedBasicDecimal.getScaledFactorValue()
-        let mutable xVector : int = int ((this.axisMathVectorUtil.calculateX(radius, angle) / int64 (scaleFactorValue)))
-        let mutable yVector : int = int ((this.axisMathVectorUtil.calculateY(radius, angle) / int64 (scaleFactorValue)))
-        let mutable zVector : int = int ((this.axisMathVectorUtil.calculateZ(radius, otherAngle) / int64 (scaleFactorValue)))
+        let mutable xVector : int = int ((this.axisMathVectorUtil.calculateX(radius, angle) / int64 (int64 (scaleFactorValue))))
+        let mutable yVector : int = int ((this.axisMathVectorUtil.calculateY(radius, angle) / int64 (int64 (scaleFactorValue))))
+        let mutable zVector : int = int ((this.axisMathVectorUtil.calculateZ(radius, otherAngle) / int64 (int64 (scaleFactorValue))))
         layer.moveDXYZ(xVector, yVector, zVector)
+        ()
     
     override this.process_(layer: AllBinaryGameLayer) : unit =
         let mutable x : int = this.basicVelocityProperties.getVelocityXBasicDecimalP().getScaled()
@@ -66,5 +68,6 @@ type ConstantVelocityNotifyViewChangeMovement =
     
     override this.stop() : unit =
         this.basicVelocityProperties.zero()
+        ()
 
 

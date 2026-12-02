@@ -69,7 +69,7 @@ type MathUtil =
                 let mutable result : float = float (x)
                 let mutable index : int = 0
                 while index < this.ACCURACY do
-                    result <- (result + (float (x) / result)) / 2.0
+                    result <- (result + (float (float (x)) / result)) / float (2.0)
                     index <- index + 1
                 jret <- result
                 jflow <- 1
@@ -81,7 +81,7 @@ type MathUtil =
     
     abstract abslong : value: int64 -> int64
     default this.abslong(value: int64) : int64 =
-        (if (value < 0L) then -(value) else value)
+        (if (value < int64 (0L)) then -(value) else value)
     
     abstract min : value: int * value2: int -> int
     default this.min(value: int, value2: int) : int =

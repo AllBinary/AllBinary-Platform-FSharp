@@ -31,11 +31,13 @@ type MotionInputMappingEventListener =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onInputMappingEvent : inputMappingEvent: InputMappingEvent -> unit
     default this.onInputMappingEvent(inputMappingEvent: InputMappingEvent) : unit =
         GameKeyCompleteMotionGestureInputEventFactory.getInstance().updateAll()
         BasicTouchInputFactory.getInstance().updateAll(inputMappingEvent.getInputToGameKeyMapping())
+        ()
     interface InputMappingEventListenerInterface with
         member this.onInputMappingEvent(jp0: InputMappingEvent) : unit = this.onInputMappingEvent(jp0)
     interface EventListenerInterface with

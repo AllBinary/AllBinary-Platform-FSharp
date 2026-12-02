@@ -30,7 +30,7 @@ type PlatformImage =
     
     abstract getImage : graphicsSurface2: obj -> obj
     default this.getImage(graphicsSurface2: obj) : obj =
-        NullImage.NULL_IMAGE
+        box (NullImage.NULL_IMAGE)
     
     abstract getSurfaceWidth : graphicsSurface2: obj * width: int -> int
     default this.getSurfaceWidth(graphicsSurface2: obj, width: int) : int =

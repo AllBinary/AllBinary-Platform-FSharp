@@ -122,6 +122,7 @@ type InputMappingHelpPaintable =
             index <- index + 1
         this.updateMyFontProperties <- updateMyFontProperties
         base.updateMeasurement(graphics)
+        ()
     
     abstract update : selectedGameKey: GameKey * selectedInput: Input -> unit
     default this.update(selectedGameKey: GameKey, selectedInput: Input) : unit =

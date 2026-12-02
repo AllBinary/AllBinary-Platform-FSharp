@@ -56,6 +56,7 @@ type GameConfigurationUtil =
         let mutable gameConfigurationSingleton : GameConfigurationSingleton = GameConfigurationSingleton.getInstance()
         let mutable gameConfiguration : GameConfiguration = gameConfigurationSingleton.getInstanceByName(gauge.getLabel())
         this.updateChallange(gameOptionsForm, gameConfiguration)
+        ()
     
     abstract update : gauge: GameConfigurationGauge -> unit
     default this.update(gauge: GameConfigurationGauge) : unit =
@@ -72,6 +73,7 @@ type GameConfigurationUtil =
         ignore (stringBuffer.appendint(value.intValue()))
         this.logUtil.putF(stringBuffer.ToString(), this, this.commonStrings.UPDATE)
         gameConfiguration.setValue(value)
+        ()
     
     abstract setDefault : gauge: GameConfigurationGauge -> unit
     default this.setDefault(gauge: GameConfigurationGauge) : unit =
@@ -85,6 +87,7 @@ type GameConfigurationUtil =
         this.logUtil.putF(stringBuffer.ToString(), this, "setDefault")
         gauge.setValue((gameConfiguration.getDefaultValue().intValue() - gameConfiguration.getMinValue().intValue()))
         gameConfiguration.setValue(gameConfiguration.getDefaultValue())
+        ()
     
     abstract updateChallange : gameOptionsForm: GameOptionsForm * gameConfiguration: GameConfiguration -> unit
     default this.updateChallange(gameOptionsForm: GameOptionsForm, gameConfiguration: GameConfiguration) : unit =
@@ -99,7 +102,7 @@ type GameConfigurationUtil =
             let mutable size : int = gameOptionsForm.size()
             let mutable index : int = 0
             while index < size do
-                let mutable item : LcduiItem = gameOptionsForm.get(index)
+                let mutable item : LcduiItem = (box (gameOptionsForm.get(index)) :?> LcduiItem)
                 if (box (item) :? GameConfigurationGauge) then
                     let mutable gauge : GameConfigurationGauge = (box (item) :?> GameConfigurationGauge)
                     let mutable name : string = item.getLabel()

@@ -50,6 +50,7 @@ type AngleInfo =
     default this.adjustAngle(frame: int) : unit =
         let mutable newAngle : int = (int (int (this.angleIncrementInfo.getAngleIncrement())) * frame) - 90
         this.setAngle(int16 (this.frameUtil.adjustAngleToFrameAngle(newAngle)))
+        ()
     
     abstract getAngle : unit -> int16
     default this.getAngle() : int16 =

@@ -71,6 +71,7 @@ type BasicPlayer =
     abstract removePlayerListener : playerListener: PlayerListener -> unit
     default this.removePlayerListener(playerListener: PlayerListener) : unit =
         ignore (this.listenersList.remove(playerListener))
+        ()
     
     abstract getState : unit -> int
     default this.getState() : int =
@@ -115,10 +116,12 @@ type BasicPlayer =
     abstract start : unit -> unit
     default this.start() : unit =
         this.setState(Player.STARTED)
+        ()
     
     abstract stop : unit -> unit
     default this.stop() : unit =
         this.setState(Player.PREFETCHED)
+        ()
     
     abstract setVolume : leftVolume: int * rightVolume: int -> unit
     default this.setVolume(leftVolume: int, rightVolume: int) : unit =

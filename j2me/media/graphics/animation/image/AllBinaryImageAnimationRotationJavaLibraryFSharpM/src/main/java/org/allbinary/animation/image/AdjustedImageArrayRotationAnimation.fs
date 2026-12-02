@@ -49,9 +49,11 @@ type AdjustedImageArrayRotationAnimation =
     default this.init(dx: int, dy: int) : unit =
         this.setDx(dx)
         this.setDy(dy)
+        ()
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         base.paintXY(graphics, (x + this.dx), (y + this.dy))
+        ()
     
     override this.setDx(dx: int) : unit =
         this.dx <- dx

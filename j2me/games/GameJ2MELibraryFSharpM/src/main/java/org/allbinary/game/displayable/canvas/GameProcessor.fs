@@ -38,5 +38,6 @@ type GameProcessor =
     
     override this.process_() : unit =
         this.gameCanvas.processPlayingGame()
+        ()
 
 

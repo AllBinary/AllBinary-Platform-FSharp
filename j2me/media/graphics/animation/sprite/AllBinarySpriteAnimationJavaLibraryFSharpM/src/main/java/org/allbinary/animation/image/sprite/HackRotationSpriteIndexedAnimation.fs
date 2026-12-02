@@ -46,26 +46,32 @@ type HackRotationSpriteIndexedAnimation =
     default this.paintFrame(g: Graphics, frame: int, x: int, y: int) : unit =
         this.setFrame(frame)
         this.paintXY(g, x, y)
+        ()
     
     override this.paintXY(g: Graphics, x: int, y: int) : unit =
         this.sprite.setPosition(x, y)
         this.paint(g)
+        ()
     
     abstract paint : g: Graphics -> unit
     default this.paint(g: Graphics) : unit =
         this.sprite.paint(g)
+        ()
     
     override this.nextRotation() : unit =
         this.sprite.nextFrame()
+        ()
     
     override this.previousRotation() : unit =
         this.sprite.prevFrame()
+        ()
     
     override this.getSize() : int =
         this.sprite.getRawFrameCount()
     
     override this.setFrame(frame: int) : unit =
         this.sprite.setFrame(frame)
+        ()
     
     override this.getFrame() : int =
         this.sprite.getFrame()

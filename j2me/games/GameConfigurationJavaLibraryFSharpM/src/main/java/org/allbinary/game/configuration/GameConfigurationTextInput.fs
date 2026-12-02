@@ -56,6 +56,7 @@ type GameConfigurationTextInput =
         let mutable anyType : obj = (box (textField.getLabel()))
         let mutable gameConfigurationTextInput : GameConfigurationTextInput = (box (GameConfigurationTextInput.hashtable.get(anyType)) :?> GameConfigurationTextInput)
         gameConfigurationTextInput.setText(textField.getString())
+        ()
     
     abstract setText : text: string -> unit
     default this.setText(text: string) : unit =

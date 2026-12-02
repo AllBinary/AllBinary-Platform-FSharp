@@ -101,9 +101,11 @@ type VectorAnimation =
     
     override this.nextFrame() : unit =
         ignore (this.circularIndexUtil.next())
+        ()
     
     override this.previousFrame() : unit =
         ignore (this.circularIndexUtil.previous())
+        ()
     
     abstract paintVectors : graphics: Graphics * x: int * y: int -> unit
     default this.paintVectors(graphics: Graphics, x: int, y: int) : unit =
@@ -133,12 +135,14 @@ type VectorAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.basicSetColorUtil.setBasicColorP(graphics, this.basicColor)
         this.paintVectors(graphics, x, y)
+        ()
     
     override this.getFrame() : int =
         this.circularIndexUtil.getIndex()
     
     override this.setFrame(index: int) : unit =
         this.circularIndexUtil.setIndex(index)
+        ()
     
     abstract getPoints : frame: int -> int[][]
     default this.getPoints(frame: int) : int[][] =

@@ -52,6 +52,7 @@ type CollidableWeaponBehavior =
     default this.init(sourceLayerInterface: AllBinaryLayer) : unit =
         this.setCollided(false)
         this.collisionHelper.setOwnerLayerInterface(sourceLayerInterface)
+        ()
     
     override this.isCollision(ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer) : bool =
         let mutable jflow = 0

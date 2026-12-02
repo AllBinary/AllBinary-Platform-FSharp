@@ -39,8 +39,8 @@ type TouchButtonLocationHelper =
     member this.jctor1() : unit =
         let mutable buttonSize : int = CommonButtons.getInstance().STANDARD_BUTTON_SIZE
         let mutable displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        this.totalColumns <- JMath.round((float32 (displayInfo.getLastWidth()) / float32 (buttonSize)))
-        this.totalRows <- JMath.round((float32 (displayInfo.getLastHeight()) / float32 (buttonSize)))
+        this.totalColumns <- JMath.round((float32 (displayInfo.getLastWidth()) / float32 (float32 (buttonSize))))
+        this.totalRows <- JMath.round((float32 (displayInfo.getLastHeight()) / float32 (float32 (buttonSize))))
         this.columnsRemainder <- displayInfo.getLastWidth() % buttonSize
         this.columnsRemainderHalf <- (this.columnsRemainder >>> 1)
         this.rowsRemainder <- displayInfo.getLastHeight() % buttonSize

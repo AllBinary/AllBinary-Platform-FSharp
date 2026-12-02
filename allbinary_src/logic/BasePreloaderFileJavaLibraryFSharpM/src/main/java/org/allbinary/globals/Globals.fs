@@ -68,5 +68,6 @@ type Globals =
         ignore (stringBuffer.append("Webapp Path Set To: "))
         ignore (stringBuffer.append(URLGLOBALS.getWebappPath()))
         this.logUtil.putF(stringBuffer.ToString(), this, commonStrings.INIT)
+        ()
 
 

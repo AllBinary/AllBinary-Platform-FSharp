@@ -57,6 +57,7 @@ type InGameFeatures =
         ignore (inGameExclusiveOrientationSensorVector.add(SensorFeatureFactory.getInstance().ORIENTATION_SENSORS))
         ignore (inGameExclusiveOrientationSensorVector.add(SensorFeatureFactory.getInstance().NO_ORIENTATION))
         InGameFeatureChoiceGroups.getExclusiveInstance().add(orientationData.ORIENTATION_SENSOR_INPUT, inGameExclusiveOrientationSensorVector)
+        ()
     
     abstract isAny : unit -> bool
     default this.isAny() : bool =

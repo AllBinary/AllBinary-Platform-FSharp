@@ -85,6 +85,7 @@ type ImageCacheBase =
             ignore (this.availableListOfList.[index].addAllList(this.listOfList.[index]))
             index <- index - 1
         this.logUtil.putF((new StringMaker()).append("ImageCache: ").append(this.ToString()).ToString(), this, "releaseAll")
+        ()
     
     abstract getIndexWH : width: int * height: int -> int
     default this.getIndexWH(width: int, height: int) : int =

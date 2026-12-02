@@ -55,15 +55,17 @@ type CustomTextAnimation =
         this.fontDebugFactory.setFont(this.font, graphics)
         base.paintXYNoUpdate(graphics, x, y)
         this.fontDebugFactory.setFont(existingFont, graphics)
+        ()
     
     override this.setScale(scaleX: float32, scaleY: float32) : unit =
         if scaleX <> scaleY then
             raise ((new JRuntimeException()))
         this.hasChanged <- true
-        this.font <- Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JR.d2i(float ((float32 (this.fontSize) * scaleX))))
+        this.font <- Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JR.d2i(float ((float32 (float32 (this.fontSize)) * scaleX))))
     
     override this.setTextWithOnMeasure(text: string, textChangeListener: TextChangeListener) : unit =
         base.setTextWithOnMeasure(text, textChangeListener)
+        ()
     
     override this.setText(text: string) : unit =
         if not (JR.sameString(this.lastText, text)) then

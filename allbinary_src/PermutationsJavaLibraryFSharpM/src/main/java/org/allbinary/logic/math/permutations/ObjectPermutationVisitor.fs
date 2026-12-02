@@ -30,12 +30,13 @@ type ObjectPermutationVisitor =
     override this.visit(anyType: obj) : obj =
         ignore (this.stringBuilder.delete(0, this.stringBuilder.length()))
         this.print(this.data, this.stringBuilder)
-        NullUtil.getInstance().NULL_OBJECT
+        box (NullUtil.getInstance().NULL_OBJECT)
     
     abstract print : data: obj[] -> unit
     default this.print(data: obj[]) : unit =
         let mutable stringBuilder : StringMaker = (new StringMaker())
         this.print(data, stringBuilder)
+        ()
     
     abstract print : data: obj[] * stringBuilder: StringMaker -> unit
     default this.print(data: obj[], stringBuilder: StringMaker) : unit =
@@ -47,5 +48,6 @@ type ObjectPermutationVisitor =
             ignore (stringBuilder.append(CommonSeps.getInstance().SPACE))
             i <- i + 1
         JSystem.out.println(stringBuilder.ToString())
+        ()
 
 

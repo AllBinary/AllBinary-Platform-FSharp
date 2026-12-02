@@ -43,20 +43,24 @@ type BaseChangedGameFeatureListener =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(CommonStrings.getInstance().NOT_IMPLEMENTED, this)
+        ()
     
     abstract onGameFeatureChange : gameFeatureEvent: GameFeatureEvent -> unit
     default this.onGameFeatureChange(gameFeatureEvent: GameFeatureEvent) : unit =
         this.logUtil.putF((new StringMaker()).append(this.gameFeatureUtil.GAME_FEATURE_CHANGED).append(gameFeatureEvent.getWhatChanged()).ToString(), this, this.gameFeatureUtil.ON_GAME_FEATURE_CHANGE)
         ignore (this.list.add(gameFeatureEvent.getGameOption()))
         this.setChanged(true)
+        ()
     
     abstract add : gameFeature: Feature -> unit
     default this.add(gameFeature: Feature) : unit =
         ignore (this.list.add(gameFeature))
+        ()
     
     abstract remove : gameFeature: Feature -> unit
     default this.remove(gameFeature: Feature) : unit =
         ignore (this.list.remove(gameFeature))
+        ()
     
     abstract setChanged : initialized: bool -> unit
     default this.setChanged(initialized: bool) : unit =

@@ -47,5 +47,6 @@ type CustomGravityConstantVelocityMovement =
         this.gravityUtil.process_(this.getVelocityProperties(), this.customGravity)
         let mutable velocityProperties : VelocityProperties = (box (this.getVelocityProperties()) :?> VelocityProperties)
         velocityProperties.limitMaxYForwardVelocity()
+        ()
 
 

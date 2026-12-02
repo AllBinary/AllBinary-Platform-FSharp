@@ -37,5 +37,6 @@ type KeyFactoryInitializer =
     
     override this.init() : unit =
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT)
+        ()
 
 

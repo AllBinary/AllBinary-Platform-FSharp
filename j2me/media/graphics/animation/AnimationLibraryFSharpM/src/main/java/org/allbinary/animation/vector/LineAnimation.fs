@@ -68,6 +68,7 @@ type LineAnimation =
         let mutable currentLine : int[][] = this.line
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
         graphics.drawLine(currentLine.[0].[0], currentLine.[0].[1], currentLine.[1].[0], currentLine.[1].[1])
+        ()
     
     override this.nextFrame() : unit =
         ()
@@ -77,6 +78,7 @@ type LineAnimation =
     
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         base.setBasicColorP(basicColor)
+        ()
     interface ColorCompositeInterface with
         member this.getBasicColorP() : BasicColor = this.getBasicColorP()
     interface PositionInterface with

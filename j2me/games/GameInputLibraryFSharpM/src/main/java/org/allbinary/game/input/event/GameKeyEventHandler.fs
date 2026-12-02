@@ -53,6 +53,7 @@ type GameKeyEventHandler =
         this.pressGameKeyEventHandler.removeAllListeners()
         this.upGameKeyEventHandler.removeAllListeners()
         this.downGameKeyEventHandler.removeAllListeners()
+        ()
     
     abstract addListenerForPlayer : eventListenerInterface: EventListenerInterface * playerInputId: int -> unit
     default this.addListenerForPlayer(eventListenerInterface: EventListenerInterface, playerInputId: int) : unit =
@@ -60,6 +61,7 @@ type GameKeyEventHandler =
         this.pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
         this.upGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface)
         this.downGameKeyEventHandler.getInstanceForPlayer(playerInputId).addListenerSingleThreaded(eventListenerInterface)
+        ()
     
     abstract addListener : eventListenerInterface: EventListenerInterface -> unit
     default this.addListener(eventListenerInterface: EventListenerInterface) : unit =
@@ -67,6 +69,7 @@ type GameKeyEventHandler =
         this.pressGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
         this.upGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
         this.downGameKeyEventHandler.addListenerSingleThreaded(eventListenerInterface)
+        ()
     
     abstract removeListener : eventListenerInterface: EventListenerInterface -> unit
     default this.removeListener(eventListenerInterface: EventListenerInterface) : unit =
@@ -74,5 +77,6 @@ type GameKeyEventHandler =
         this.pressGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
         this.upGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
         this.downGameKeyEventHandler.removeListenerSingleThreaded(eventListenerInterface)
+        ()
 
 

@@ -52,6 +52,7 @@ type GameOptionsForm =
     default this.closeClientInformation(abeClientInformation: AbeClientInformationInterface) : unit =
         base.close()
         this.save(abeClientInformation)
+        ()
     
     member this.addTextFieldsIfSimulated() : unit =
         let mutable key : string = OrientationData.getInstance().ORIENTATION_SENSOR_INPUT
@@ -102,6 +103,7 @@ type GameOptionsForm =
         this.addCommand(gameCommandsFactory.CLOSE_OPTIONS)
         this.addCommand(gameCommandsFactory.DEFAULT_OPTIONS)
         this.setCommandListener(cmdListener)
+        ()
     
     abstract save : abeClientInformation: AbeClientInformationInterface -> unit
     default this.save(abeClientInformation: AbeClientInformationInterface) : unit =
@@ -109,7 +111,7 @@ type GameOptionsForm =
         let mutable item : LcduiItem = null
         let mutable index : int = 0
         while index < size do
-            item <- this.get(index)
+            item <- (box (this.get(index)) :?> LcduiItem)
             if (box (item) :? GameConfigurationGauge) then
                 GameConfigurationUtil.getInstance().update((box (item) :?> GameConfigurationGauge))
             elif (box (item) :? TextField) then

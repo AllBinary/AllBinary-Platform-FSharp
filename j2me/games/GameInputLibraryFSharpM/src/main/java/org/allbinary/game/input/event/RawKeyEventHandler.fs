@@ -75,10 +75,12 @@ type RawKeyEventHandler =
     abstract removeListenerSingleThreaded : eventListenerInterface: RawKeyEventListener -> unit
     default this.removeListenerSingleThreaded(eventListenerInterface: RawKeyEventListener) : unit =
         ignore (this.eventListenerInterfaceList.remove(eventListenerInterface))
+        ()
     
     abstract removeListener : eventListenerInterface: RawKeyEventListener -> unit
     default this.removeListener(eventListenerInterface: RawKeyEventListener) : unit =
         ignore (this.eventListenerInterfaceList.remove(eventListenerInterface))
+        ()
     
     abstract fireEvent : keyCode: int * deviceId: int * repeated: bool -> unit
     default this.fireEvent(keyCode: int, deviceId: int, repeated: bool) : unit =
@@ -99,6 +101,7 @@ type RawKeyEventHandler =
     abstract process_ : keyCode: int * deviceId: int * repeated: bool * eventListenerInterface: RawKeyEventListener -> unit
     default this.process_(keyCode: int, deviceId: int, repeated: bool, eventListenerInterface: RawKeyEventListener) : unit =
         eventListenerInterface.onEventRaw(keyCode, deviceId, repeated)
+        ()
     
     abstract getEventListenerInterfaceListP : unit -> BasicArrayList
     default this.getEventListenerInterfaceListP() : BasicArrayList =

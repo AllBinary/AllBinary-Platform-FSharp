@@ -76,9 +76,11 @@ type CaptionIndexedAnimation =
     
     override this.previousFrame() : unit =
         this.movieIndexedAnimationInterface.previousFrame()
+        ()
     
     override this.setFrame(index: int) : unit =
         this.movieIndexedAnimationInterface.setFrame(index)
+        ()
     
     override this.getFrame() : int =
         this.movieIndexedAnimationInterface.getFrame()
@@ -95,9 +97,11 @@ type CaptionIndexedAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.animationInterface.paintXY(graphics, (x + this.captionDx), (y + this.captionDy))
         this.movieIndexedAnimationInterface.paintXY(graphics, ((x + this.captionDx) + this.dx), ((y + this.captionDy) + this.dy))
+        ()
     
     override this.paintThreedXYZ(graphics: Graphics, x: int, y: int, z: int) : unit =
         this.animationInterface.paintThreedXYZ(graphics, (x + this.captionDx), (y + this.captionDy), z)
         this.movieIndexedAnimationInterface.paintThreedXYZ(graphics, ((x + this.captionDx) + this.dx), ((y + this.captionDy) + this.dy), z)
+        ()
 
 

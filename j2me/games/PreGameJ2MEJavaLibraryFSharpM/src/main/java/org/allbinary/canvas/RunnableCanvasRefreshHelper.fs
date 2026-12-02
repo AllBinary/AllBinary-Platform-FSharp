@@ -38,5 +38,6 @@ type RunnableCanvasRefreshHelper =
     
     override this.process_() : unit =
         this.runnableCanvas.repaint()
+        ()
 
 

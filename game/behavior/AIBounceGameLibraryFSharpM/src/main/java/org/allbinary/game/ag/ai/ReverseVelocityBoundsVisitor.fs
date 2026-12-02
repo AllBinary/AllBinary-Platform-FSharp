@@ -53,22 +53,22 @@ type ReverseVelocityBoundsVisitor =
     
     abstract minX : unit -> unit
     default this.minX() : unit =
-        if this.velocityInterface.getVelocityXBasicDecimalP().getUnscaled() < 0L then
+        if this.velocityInterface.getVelocityXBasicDecimalP().getUnscaled() < int64 (0L) then
             this.velocityInterface.getVelocityXBasicDecimalP().multiplyint(-1)
     
     abstract maxX : unit -> unit
     default this.maxX() : unit =
-        if this.velocityInterface.getVelocityXBasicDecimalP().getUnscaled() > 0L then
+        if this.velocityInterface.getVelocityXBasicDecimalP().getUnscaled() > int64 (0L) then
             this.velocityInterface.getVelocityXBasicDecimalP().multiplyint(-1)
     
     abstract minY : unit -> unit
     default this.minY() : unit =
-        if this.velocityInterface.getVelocityYBasicDecimalP().getUnscaled() < 0L then
+        if this.velocityInterface.getVelocityYBasicDecimalP().getUnscaled() < int64 (0L) then
             this.velocityInterface.getVelocityYBasicDecimalP().multiplyint(-1)
     
     abstract maxY : unit -> unit
     default this.maxY() : unit =
-        if this.velocityInterface.getVelocityYBasicDecimalP().getUnscaled() > 0L then
+        if this.velocityInterface.getVelocityYBasicDecimalP().getUnscaled() > int64 (0L) then
             this.velocityInterface.getVelocityYBasicDecimalP().multiplyint(-1)
     interface BoundsVisitorInterface with
         member this.getX() : int = this.getX()

@@ -72,6 +72,7 @@ type GameInputMappingCanvas =
         this.selectedGameKey <- this.NONE
         this.selectedInput <- this.NONE
         this.update()
+        ()
     
     override this.initCommands(cmdListener: CommandListener) : unit =
         this.removeAllCommands()
@@ -79,19 +80,24 @@ type GameInputMappingCanvas =
         this.addCommand(GameInputMappingCanvas.DEFAULT)
         this.addCommand(GameInputMappingInstructionsCanvas.DISPLAY)
         this.setCommandListener(cmdListener)
+        ()
     
     override this.keyPressed(keyCode: int) : unit =
         this.keyPressedByDevice(keyCode, 0)
+        ()
     
     override this.keyReleased(keyCode: int) : unit =
         this.keyReleasedByDevice(keyCode, 0)
+        ()
     
     override this.keyRepeated(keyCode: int) : unit =
         this.keyRepeatedByDevice(keyCode, 0)
+        ()
     
     override this.keyPressedByDevice(keyCode: int, deviceId: int) : unit =
         this.addGameKey(keyCode, false)
         base.keyPressedByDevice(keyCode, 0)
+        ()
     
     member this.addGameKey(keyCode: int, repeated: bool) : unit =
         try
@@ -124,6 +130,7 @@ type GameInputMappingCanvas =
         this.selectedInput <- this.NONE
         this.helpPaintable.update(this.selectedGameKey, this.selectedInput)
         this.repaintBehavior.onChangeRepaint(this)
+        ()
     
     member this.gameActionCrud(gameKey: GameKey, input: Input) : unit =
         let mutable stringBuffer : StringMaker = (new StringMaker())
@@ -187,17 +194,20 @@ type GameInputMappingCanvas =
         this.inputMapping.setDefault(this.abeClientInformation)
         this.helpPaintable.update(this.NONE, this.NONE)
         this.repaintBehavior.onChangeRepaint(this)
+        ()
     
     override this.update() : unit =
         this.inputMapping.update(this.abeClientInformation)
         this.helpPaintable.update(this.selectedGameKey, this.selectedInput)
         this.repaintBehavior.onChangeRepaint(this)
+        ()
     
     override this.paint(graphics: Graphics) : unit =
-        this.colorFillPaintable.paint(graphics)
-        this.helpPaintable.paint(graphics)
-        this.paintable.paint(graphics)
+        ignore (this.colorFillPaintable.paint(graphics))
+        ignore (this.helpPaintable.paint(graphics))
+        ignore (this.paintable.paint(graphics))
         base.paint(graphics)
+        ()
     interface InputMappingInterface with
         member this.processInputMapping(jp0: GameKey, jp1: Input) : unit = this.processInputMapping(jp0, jp1)
 

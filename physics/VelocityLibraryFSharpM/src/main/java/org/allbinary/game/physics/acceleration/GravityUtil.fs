@@ -44,5 +44,6 @@ type GravityUtil =
     
     member this.process_(velocityProperties: BasicVelocityProperties, customGravity: int) : unit =
         velocityProperties.getVelocityYBasicDecimalP().addint(customGravity)
+        ()
 
 

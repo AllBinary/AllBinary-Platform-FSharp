@@ -69,6 +69,7 @@ type AllBinaryMidlet =
             this.logUtil.putF((new StringMaker()).append(this.SETTING_).append(title).append(this._DISPLAY_).append(StringUtil.getInstance().toString(newDisplay)).ToString(), this, this.SET_DISPLAY)
         let mutable display : Display = this.getDisplay()
         display.setCurrent(newDisplay)
+        ()
     
     abstract getDisplay : unit -> Display
     default this.getDisplay() : Display =
@@ -88,9 +89,11 @@ type AllBinaryMidlet =
     
     override this.startApp() : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     override this.pauseApp() : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract destroyAppInRunnable : unconditional: bool * isProgress: bool -> unit
     default this.destroyAppInRunnable(unconditional: bool, isProgress: bool) : unit =

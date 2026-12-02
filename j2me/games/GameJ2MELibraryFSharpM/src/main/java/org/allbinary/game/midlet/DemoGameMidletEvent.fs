@@ -40,6 +40,7 @@ type DemoGameMidletEvent =
     abstract init : anyType: obj -> unit
     default this.init(anyType: obj) : unit =
         this.setSource(anyType)
+        ()
     
     abstract setDemoGameMidletState : demoGameMidletState: DemoGameMidletState -> unit
     default this.setDemoGameMidletState(demoGameMidletState: DemoGameMidletState) : unit =

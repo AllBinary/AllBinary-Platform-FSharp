@@ -61,6 +61,7 @@ type TouchButtonsPaintableComposite =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onCompleteMotionGestureInputEvent : completeMotionGestureInputEvent: CompleteMotionGestureInputEvent -> unit
     default this.onCompleteMotionGestureInputEvent(completeMotionGestureInputEvent: CompleteMotionGestureInputEvent) : unit =
@@ -95,6 +96,7 @@ type TouchButtonsPaintableComposite =
     
     override this.process_() : unit =
         CompleteMotionGestureInputEventHandler.getInstance().removeListener(this)
+        ()
     interface CompleteMotionGestureInputEventListenerInterface with
         member this.onCompleteMotionGestureInputEvent(jp0: CompleteMotionGestureInputEvent) : unit = this.onCompleteMotionGestureInputEvent(jp0)
     interface EventListenerInterface with

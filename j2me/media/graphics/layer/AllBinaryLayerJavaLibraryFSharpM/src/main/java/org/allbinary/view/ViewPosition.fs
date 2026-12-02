@@ -55,7 +55,7 @@ type ViewPosition =
         this.getY() + this.allbinaryLayer.getHeight()
     
     override this.getZ2() : int =
-        int ((int64 (this.getZ()) + this.allbinaryLayer.getDepth()))
+        int ((int64 (int64 (this.getZ())) + this.allbinaryLayer.getDepth()))
     
     override this.setAllbinaryLayer(allbinaryLayer: obj) : unit =
         this.allbinaryLayer <- (box (allbinaryLayer) :?> AllBinaryLayer)

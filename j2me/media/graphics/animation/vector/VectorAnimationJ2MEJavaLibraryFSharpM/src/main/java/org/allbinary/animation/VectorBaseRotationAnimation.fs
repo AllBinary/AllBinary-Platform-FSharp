@@ -50,12 +50,15 @@ type VectorBaseRotationAnimation =
     
     override this.setFrame(index: int) : unit =
         this.circularIndexUtil.setIndex(index)
+        ()
     
     override this.nextFrame() : unit =
         ignore (this.circularIndexUtil.next())
+        ()
     
     override this.previousFrame() : unit =
         ignore (this.circularIndexUtil.previous())
+        ()
     
     override this.getSize() : int =
         this.currentPoints.Length
@@ -105,6 +108,7 @@ type VectorBaseRotationAnimation =
     
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         base.setBasicColorP(basicColor)
+        ()
     interface VectorAnimationInterface with
         member this.getPoints(jp0: int) : int[][] = this.getPoints(jp0)
     interface IndexedAnimationInterface with

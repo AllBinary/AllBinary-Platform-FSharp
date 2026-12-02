@@ -32,6 +32,7 @@ type TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory =
     
     override this.init(level: int) : unit =
         base.initImageCache(OpenGLImageCacheFactory.getInstance(), level)
+        ()
     
     override this.isFeature() : bool =
         let mutable jflow = 0

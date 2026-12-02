@@ -42,10 +42,12 @@ type GameRunnable =
     abstract run : unit -> unit
     default this.run() : unit =
         DisplayInfoSingleton.getInstance().process_()
+        ()
     
     abstract processLoopSleep : unit -> unit
     default this.processLoopSleep() : unit =
         ignore (Thread.sleep(this.waitInMillis))
+        ()
     interface Runnable with
         member this.run() : unit = this.run()
 

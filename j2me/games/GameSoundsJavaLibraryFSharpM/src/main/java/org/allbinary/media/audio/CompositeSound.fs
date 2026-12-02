@@ -32,5 +32,6 @@ type CompositeSound =
     
     override this.init() : unit =
         this.setPlayerP((new PlayerComposite(AllBinaryMediaManager.createPlayer(this.getResource()), 570)))
+        ()
 
 

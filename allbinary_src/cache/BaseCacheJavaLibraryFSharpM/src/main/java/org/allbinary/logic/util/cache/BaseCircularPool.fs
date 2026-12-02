@@ -40,7 +40,7 @@ type BaseCircularPool =
     default this.getNextInstance() : obj =
         let mutable anyType : obj = this.OBJECT_ARRAY.[this.circularIndexUtil.getIndex()]
         ignore (this.circularIndexUtil.next())
-        anyType
+        box (anyType)
     
     abstract init : allBinaryObjectFactoryInterface: AllBinaryObjectFactoryInterface -> unit
     default this.init(allBinaryObjectFactoryInterface: AllBinaryObjectFactoryInterface) : unit =
@@ -53,6 +53,6 @@ type BaseCircularPool =
     
     abstract getInstance : index: int -> obj
     default this.getInstance(index: int) : obj =
-        this.OBJECT_ARRAY.[index]
+        box (this.OBJECT_ARRAY.[index])
 
 

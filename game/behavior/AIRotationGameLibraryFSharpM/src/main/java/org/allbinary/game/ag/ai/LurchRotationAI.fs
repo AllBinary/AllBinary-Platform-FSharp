@@ -42,6 +42,7 @@ type LurchRotationAI =
     override this.reverse() : unit =
         base.reverse()
         this.update()
+        ()
     
     member this.update() : unit =
         if this.currentRelativeAngle = 0 then

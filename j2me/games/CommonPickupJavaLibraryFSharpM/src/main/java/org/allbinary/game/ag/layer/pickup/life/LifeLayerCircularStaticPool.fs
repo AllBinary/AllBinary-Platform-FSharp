@@ -41,5 +41,6 @@ type LifeLayerCircularStaticPool =
         let mutable lifeInterfaceCompositeInterface : LifeInterfaceCompositeInterface = (box (sourceLayerInterface) :?> LifeInterfaceCompositeInterface)
         let mutable lifeInterface : Life = lifeInterfaceCompositeInterface.getLifeInterface()
         lifeLayer.visit(lifeInterface)
+        ()
 
 

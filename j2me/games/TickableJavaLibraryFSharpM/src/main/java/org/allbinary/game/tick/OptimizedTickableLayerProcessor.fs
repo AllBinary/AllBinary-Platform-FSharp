@@ -33,6 +33,7 @@ type OptimizedTickableLayerProcessor =
     override this.processAt(allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int) : unit =
         let mutable tickableInterface : AllBinaryGameLayer = (box (layerInterface) :?> AllBinaryGameLayer)
         tickableInterface.processTick(allBinaryLayerManager)
+        ()
     
     override this.isProcessorLayer(layerInterface: AllBinaryLayer) : bool =
         let mutable jflow = 0

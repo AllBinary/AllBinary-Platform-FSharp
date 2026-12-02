@@ -60,15 +60,17 @@ type GameInputMappingInstructionsCanvas =
         this.removeAllCommands()
         this.addCommand(GameInputMappingInstructionsCanvas.CLOSE)
         this.setCommandListener(cmdListener)
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
-        this.colorFillPaintable.paint(graphics)
+        ignore (this.colorFillPaintable.paint(graphics))
         let mutable halfWidth : int = this.displayInfo.getLastHalfWidth()
         let mutable beginWidth : int = (graphics.getFont().stringWidth(this.TITLE) >>> 1)
         graphics.setColor(this.foregroundColor)
         graphics.drawString(this.TITLE, (halfWidth - beginWidth), this.fontHeight, this.anchor)
         this.drawStringUtil.drawCenterStrings(graphics, this.instructions, this.displayInfo.getLastWidth(), this.fontHeight, halfWidth, (3 * this.fontHeight))
         base.paint(graphics)
+        ()
 
 

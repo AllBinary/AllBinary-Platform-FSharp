@@ -36,5 +36,6 @@ type SpecialDemoGameMidlet =
     
     override this.preInit() : unit =
         (new LicenseServerInitFileUtil()).init()
+        ()
 
 

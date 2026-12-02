@@ -68,14 +68,17 @@ type CommandForm =
     abstract open_ : unit -> unit
     default this.open_() : unit =
         this.logUtil.putF(this.commonStrings.START, this, "open")
+        ()
     
     abstract close : unit -> unit
     default this.close() : unit =
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CLOSE)
+        ()
     
     abstract update : unit -> unit
     default this.update() : unit =
         this.repaintProcessor.process_()
+        ()
     
     abstract getSourceId : unit -> int
     default this.getSourceId() : int =
@@ -84,6 +87,7 @@ type CommandForm =
     override this.addCommand(command: Command) : unit =
         ignore (this.commandStack.push(command))
         base.addCommand(command)
+        ()
     
     abstract removeAllCommands : unit -> unit
     default this.removeAllCommands() : unit =

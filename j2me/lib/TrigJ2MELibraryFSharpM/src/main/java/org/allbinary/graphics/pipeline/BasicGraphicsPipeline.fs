@@ -67,6 +67,7 @@ type BasicGraphicsPipeline =
     abstract rotateToAngle : angle: Angle -> unit
     default this.rotateToAngle(angle: Angle) : unit =
         this.rotate(int (angle.getValue()))
+        ()
     
     member this.rotate(angle: int) : unit =
         let mutable newBasicArrayList : BasicArrayList = (new BasicArrayListD())
@@ -85,9 +86,9 @@ type BasicGraphicsPipeline =
             if secondPoint.getX() <> 1000 then
                 sin <- this.noDecimalTrigTable.sin(angle)
                 cos <- this.noDecimalTrigTable.cos(angle)
-                y <- int64 (secondPoint.getY()) * sin
-                secondX <- (int64 (secondPoint.getX()) * cos) - y
-                secondY <- (int64 (secondPoint.getX()) * sin) + (int64 (secondPoint.getY()) * cos)
+                y <- int64 (int64 (secondPoint.getY())) * sin
+                secondX <- (int64 (int64 (secondPoint.getX())) * cos) - y
+                secondY <- (int64 (int64 (secondPoint.getX())) * sin) + (int64 (int64 (secondPoint.getY())) * cos)
                 point <- pointFactory.createXY((int (secondX) / 10000), (int (secondY) / 10000))
                 ignore (newBasicArrayList.add(point))
             else

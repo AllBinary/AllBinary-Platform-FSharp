@@ -51,6 +51,7 @@ type CommonGameInitialization =
             this.initGame()
             this.resourceInitializationArray.[this.GAME_RESOURCES].init()
         base.resourceInitialization(level)
+        ()
     
     abstract initGame : unit -> unit
     default this.initGame() : unit =

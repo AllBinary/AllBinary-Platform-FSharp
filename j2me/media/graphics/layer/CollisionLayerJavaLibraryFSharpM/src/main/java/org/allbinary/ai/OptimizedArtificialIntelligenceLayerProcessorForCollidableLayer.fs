@@ -33,6 +33,7 @@ type OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer =
     override this.processAt(allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int) : unit =
         let mutable artificialIntelligenceCompositeInterface : CollidableCompositeLayer = (box (layerInterface) :?> CollidableCompositeLayer)
         artificialIntelligenceCompositeInterface.getArtificialIntelligenceInterface().processAI(allBinaryLayerManager)
+        ()
     
     override this.isProcessorLayer(layerInterface: AllBinaryLayer) : bool =
         let mutable jflow = 0

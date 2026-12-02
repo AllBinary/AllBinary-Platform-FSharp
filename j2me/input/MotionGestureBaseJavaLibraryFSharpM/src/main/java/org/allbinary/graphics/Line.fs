@@ -46,8 +46,8 @@ type Line =
         this.getDeltaY() / this.getDeltaX()
     
     member this.update() : unit =
-        this.deltaX <- float (this.getP1().getX()) - float (this.getP2().getX())
-        this.deltaY <- float (this.getP1().getY()) - float (this.getP2().getY())
+        this.deltaX <- float (this.getP1().getX()) - float (float (this.getP2().getX()))
+        this.deltaY <- float (this.getP1().getY()) - float (float (this.getP2().getY()))
     
     abstract getDeltaX : unit -> float
     default this.getDeltaX() : float =
@@ -69,10 +69,12 @@ type Line =
     default this.setP1(p1: GPoint) : unit =
         this.p1 <- p1
         this.update()
+        ()
     
     abstract setP2 : p2: GPoint -> unit
     default this.setP2(p2: GPoint) : unit =
         this.p2 <- p2
         this.update()
+        ()
 
 

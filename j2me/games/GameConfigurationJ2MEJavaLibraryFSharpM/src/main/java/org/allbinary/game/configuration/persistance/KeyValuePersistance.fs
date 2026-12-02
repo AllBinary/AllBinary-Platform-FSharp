@@ -39,6 +39,7 @@ type KeyValuePersistance =
     abstract loadAll : abeClientInformation: AbeClientInformationInterface -> unit
     default this.loadAll(abeClientInformation: AbeClientInformationInterface) : unit =
         this.loadAllSize(abeClientInformation, 1)
+        ()
     
     abstract loadAllSize : abeClientInformation: AbeClientInformationInterface * size: int -> unit
     default this.loadAllSize(abeClientInformation: AbeClientInformationInterface, size: int) : unit =

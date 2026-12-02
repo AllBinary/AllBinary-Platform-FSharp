@@ -72,6 +72,7 @@ type HealthHudWidget =
     override this.setX(x: int) : unit =
         base.setX(x)
         this.update()
+        ()
     
     abstract onHealthChange : unit -> unit
     default this.onHealthChange() : unit =

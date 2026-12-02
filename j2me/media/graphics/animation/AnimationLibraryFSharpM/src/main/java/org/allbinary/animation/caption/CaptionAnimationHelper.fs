@@ -65,8 +65,10 @@ type CaptionAnimationHelper =
         this.textAnimation.setText(message)
         this.animation <- this.captionAnimation
         this.timeHelper.setStartTimeTNT()
+        ()
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.animation.paintXY(graphics, x, y)
+        ()
 
 

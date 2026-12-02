@@ -64,10 +64,12 @@ type AllBinarySensor =
     abstract shutdown : unit -> unit
     default this.shutdown() : unit =
         this.logUtil.putF(this.commonStrings.START, this, "shutdown")
+        ()
     
     abstract onSensorChange : unit -> unit
     default this.onSensorChange() : unit =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)
+        ()
     interface AllBinarySensorListener with
         member this.onSensorChange() : unit = this.onSensorChange()
 

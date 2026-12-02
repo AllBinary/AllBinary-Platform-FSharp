@@ -54,15 +54,19 @@ type CustomTextBox =
     default this.onEventRaw(keyCode: int, deviceId: int, repeated: bool) : unit =
         this.logUtil.putF((new StringMaker()).append(this.commonStrings.START).appendint(keyCode).ToString(), this, "onEvent")
         this.keyPressedByDevice(keyCode, deviceId)
+        ()
     
     override this.keyPressed(keyCode: int) : unit =
         this.keyPressedByDevice(keyCode, 0)
+        ()
     
     override this.keyReleased(keyCode: int) : unit =
         this.keyReleasedByDevice(keyCode, 0)
+        ()
     
     override this.keyRepeated(keyCode: int) : unit =
         this.keyRepeatedByDevice(keyCode, 0)
+        ()
     
     override this.keyPressedByDevice(keyCode: int, deviceId: int) : unit =
         try
@@ -90,10 +94,12 @@ type CustomTextBox =
             graphics.drawString(this.getTitle(), 8, 1, 0)
         this.paintXY(graphics, 8, (graphics.getFont().getHeight() + 2))
         base.paint(graphics)
+        ()
     
     abstract paintXY : graphics: Graphics * x: int * y: int -> unit
     default this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.textFieldItem.paintXY(graphics, x, y)
+        ()
     
     abstract getTextFieldItem : unit -> ABTextFieldItem
     default this.getTextFieldItem() : ABTextFieldItem =

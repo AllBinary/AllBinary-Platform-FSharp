@@ -92,11 +92,13 @@ type FeaturedResourceFactory =
     abstract clear : unit -> unit
     default this.clear() : unit =
         this.list.clear()
+        ()
     
     abstract add : featureInterface: GameFeatureControlledInterface -> unit
     default this.add(featureInterface: GameFeatureControlledInterface) : unit =
         this.logUtil.putF((new StringMaker()).append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(featureInterface)).ToString(), this, this.commonStrings.ADD)
         ignore (this.list.add(featureInterface))
+        ()
     
     abstract getList : unit -> BasicArrayList
     default this.getList() : BasicArrayList =

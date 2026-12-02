@@ -50,6 +50,7 @@ type TsUtil =
     default this.waitFor(any: obj, timeoutMillis: int64) : unit =
         let mutable anyType : obj = (box (any))
         ignore (JR.wait(anyType, timeoutMillis))
+        ()
     
     abstract compareTo : a: string * b: string -> int
     default this.compareTo(a: string, b: string) : int =

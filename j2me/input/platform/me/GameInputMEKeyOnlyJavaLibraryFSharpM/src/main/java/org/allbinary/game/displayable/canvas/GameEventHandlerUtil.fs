@@ -31,5 +31,6 @@ type GameEventHandlerUtil =
     static member removeAllListeners() : unit =
         UpGameKeyEventHandler.getInstance().removeAllListeners()
         DownGameKeyEventHandler.getInstance().removeAllListeners()
+        ()
 
 

@@ -65,10 +65,12 @@ type LayerManagerLogging =
     override this.append(layerInterface: AllBinaryLayer) : unit =
         ignore (this.stringBuilder.delete(0, this.stringBuilder.length()))
         this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(this.APPEND_).append(layerInterface.getName()).ToString(), this, this.APPEND)
+        ()
     
     override this.appendAt(layerInterface: AllBinaryLayer, index: int) : unit =
         ignore (this.stringBuilder.delete(0, this.stringBuilder.length()))
         this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(this.APPEND_).append(layerInterface.getName()).append(this._AT_).appendint(index).ToString(), this, this.APPEND)
+        ()
     
     override this.remove(layerInterface: AllBinaryLayer) : unit =
         if (JR.same(layerInterface, null)) then
@@ -104,9 +106,11 @@ type LayerManagerLogging =
             ignore (this.stringBuilder.append(allBinaryLayer.getName()).append(commonSeps.COMMA))
             index <- index + 1
         this.logUtil.putF(this.stringBuilder.ToString(), this, this.REMOVE)
+        ()
     
     override this.clear() : unit =
         ignore (this.stringBuilder.delete(0, this.stringBuilder.length()))
         this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode(this)).append(this.CLEAR).ToString(), this, this.CLEAR)
+        ()
 
 

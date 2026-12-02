@@ -60,6 +60,7 @@ type GameInput =
     abstract addForRemoval : gameKeyEvent: GameKeyEvent -> unit
     default this.addForRemoval(gameKeyEvent: GameKeyEvent) : unit =
         ignore (this.removalGameKeyEventList.add(gameKeyEvent))
+        ()
     
     abstract isForRemoval : gameKeyEvent: GameKeyEvent -> bool
     default this.isForRemoval(gameKeyEvent: GameKeyEvent) : bool =
@@ -68,6 +69,7 @@ type GameInput =
     abstract clear : unit -> unit
     default this.clear() : unit =
         this.gameKeyEventList.clear()
+        ()
     
     abstract removeNonAIInputGameKeyEvents : unit -> unit
     default this.removeNonAIInputGameKeyEvents() : unit =
@@ -93,6 +95,7 @@ type GameInput =
                     ignore (list_.removeAt(index2))
             index <- index + 1
         removeList.clear()
+        ()
     
     abstract getRemovalGameKeyEventList : unit -> BasicArrayList
     default this.getRemovalGameKeyEventList() : BasicArrayList =

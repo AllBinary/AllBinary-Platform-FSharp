@@ -93,6 +93,7 @@ type StartIntermissionPaintable =
             index <- index - 1
         this.hasChanged <- false
         this.fontDebugFactory.setFont(existingFont, graphics)
+        ()
     
     override this.update() : unit =
         let mutable level : int = this.gameCanvas.getLayerManager().getGameInfo().getCurrentLevel()

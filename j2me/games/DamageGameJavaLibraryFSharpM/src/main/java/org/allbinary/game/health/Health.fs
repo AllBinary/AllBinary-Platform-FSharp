@@ -59,6 +59,7 @@ type Health =
     abstract healMax : unit -> unit
     default this.healMax() : unit =
         this.setHealth(this.getMaxHealth())
+        ()
     
     abstract isDamaged : unit -> bool
     default this.isDamaged() : bool =
@@ -86,6 +87,7 @@ type Health =
         if jflow = 0 then
             let mutable health : int = this.getHealth() - ahealth
             this.setHealth(health)
+        ()
     
     abstract isAlive : unit -> bool
     default this.isAlive() : bool =

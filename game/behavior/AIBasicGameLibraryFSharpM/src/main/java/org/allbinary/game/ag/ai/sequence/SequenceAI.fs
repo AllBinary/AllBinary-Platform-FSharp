@@ -34,6 +34,7 @@ type SequenceAI =
     
     override this.processAI(allBinaryLayerManager: AllBinaryLayerManager) : unit =
         this.getArtificialIntelligenceInterface().[this.index].processAI(allBinaryLayerManager)
+        ()
     
     abstract next : unit -> unit
     default this.next() : unit =

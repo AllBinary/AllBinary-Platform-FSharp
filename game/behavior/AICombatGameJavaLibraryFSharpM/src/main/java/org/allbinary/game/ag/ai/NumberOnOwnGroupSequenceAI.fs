@@ -45,5 +45,6 @@ type NumberOnOwnGroupSequenceAI =
             if this.numberOnSameTeam.[index].intValue() > size then
                 this.next()
         base.processAI(allBinaryLayerManager)
+        ()
 
 

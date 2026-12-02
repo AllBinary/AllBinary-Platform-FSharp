@@ -54,83 +54,98 @@ type BasicDecimal =
     default this.setint(value: int) : unit =
         this.units <- int64 (value)
         this.updateScaled()
+        ()
     
     abstract setlong : value: int64 -> unit
     default this.setlong(value: int64) : unit =
         this.units <- value
         this.updateScaled()
+        ()
     
     abstract set : bigDecimal: BasicDecimal -> unit
     default this.set(bigDecimal: BasicDecimal) : unit =
         this.units <- bigDecimal.getUnscaled()
         this.updateScaled()
+        ()
     
     abstract addint : value: int -> unit
     default this.addint(value: int) : unit =
-        this.units <- this.units + int64 (value)
+        this.units <- this.units + int64 (int64 (value))
         this.updateScaled()
+        ()
     
     abstract addlong : value: int64 -> unit
     default this.addlong(value: int64) : unit =
         this.units <- this.units + value
         this.updateScaled()
+        ()
     
     abstract add : bigDecimal: BasicDecimal -> unit
     default this.add(bigDecimal: BasicDecimal) : unit =
         this.units <- this.units + bigDecimal.getUnscaled()
         this.updateScaled()
+        ()
     
     abstract subtractint : value: int -> unit
     default this.subtractint(value: int) : unit =
-        this.units <- this.units - int64 (value)
+        this.units <- this.units - int64 (int64 (value))
         this.updateScaled()
+        ()
     
     abstract subtractlong : value: int64 -> unit
     default this.subtractlong(value: int64) : unit =
         this.units <- this.units - value
         this.updateScaled()
+        ()
     
     abstract subtract : bigDecimal: BasicDecimal -> unit
     default this.subtract(bigDecimal: BasicDecimal) : unit =
         this.units <- this.units - bigDecimal.getUnscaled()
         this.updateScaled()
+        ()
     
     abstract multiplyint : value: int -> unit
     default this.multiplyint(value: int) : unit =
-        this.units <- this.units * int64 (value)
+        this.units <- this.units * int64 (int64 (value))
         this.updateScaled()
+        ()
     
     abstract multiplylong : value: int64 -> unit
     default this.multiplylong(value: int64) : unit =
         this.units <- this.units * value
         this.updateScaled()
+        ()
     
     abstract multiply : bigDecimal: BasicDecimal -> unit
     default this.multiply(bigDecimal: BasicDecimal) : unit =
         this.units <- this.units * bigDecimal.getUnscaled()
         this.updateScaled()
+        ()
     
     abstract divideint : value: int -> unit
     default this.divideint(value: int) : unit =
-        this.units <- this.units / int64 (value)
+        this.units <- this.units / int64 (int64 (value))
         this.updateScaled()
+        ()
     
     abstract dividelong : value: int64 -> unit
     default this.dividelong(value: int64) : unit =
         this.units <- this.units / value
         this.updateScaled()
+        ()
     
     abstract divide : bigDecimal: BasicDecimal -> unit
     default this.divide(bigDecimal: BasicDecimal) : unit =
         this.units <- this.units / bigDecimal.getUnscaled()
         this.updateScaled()
+        ()
     
     abstract getUnscaled : unit -> int64
     default this.getUnscaled() : int64 =
         this.units
     
     member this.updateScaled() : unit =
-        this.scaled <- int ((this.units / int64 (this.factorValue)))
+        this.scaled <- int ((this.units / int64 (int64 (this.factorValue))))
     
     abstract getScaled : unit -> int
     default this.getScaled() : int =

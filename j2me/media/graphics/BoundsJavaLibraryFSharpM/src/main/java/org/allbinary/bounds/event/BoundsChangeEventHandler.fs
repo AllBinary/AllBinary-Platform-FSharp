@@ -39,5 +39,6 @@ type BoundsChangeEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable boundsChangeEventListener : BoundsChangeEventListener = (box (eventListenerInterface) :?> BoundsChangeEventListener)
         boundsChangeEventListener.onBoundsChangeEvent((box (eventObject) :?> BoundsChangeEvent))
+        ()
 
 

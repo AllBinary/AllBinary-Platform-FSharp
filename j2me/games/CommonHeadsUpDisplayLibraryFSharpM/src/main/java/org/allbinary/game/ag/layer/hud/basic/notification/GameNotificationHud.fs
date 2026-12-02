@@ -43,6 +43,7 @@ type GameNotificationHud =
     
     override this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onGameNotificationEvent : gameNotificationEvent: GameNotificationEvent -> unit
     default this.onGameNotificationEvent(gameNotificationEvent: GameNotificationEvent) : unit =
@@ -50,6 +51,7 @@ type GameNotificationHud =
             this.lastGameNotificationEvent <- gameNotificationEvent
             this.logUtil.putF(gameNotificationEvent.getString(), this, this.METHOD_NAME)
         this.add(gameNotificationEvent.getString(), gameNotificationEvent.getSeconds(), gameNotificationEvent.getBasicColorP(), gameNotificationEvent.getPermanent())
+        ()
     
     abstract add : string_: string * seconds: Integer * basicColor: BasicColor * permanent: Boolean -> unit
     default this.add(string_: string, seconds: Integer, basicColor: BasicColor, permanent: Boolean) : unit =

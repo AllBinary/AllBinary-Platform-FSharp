@@ -84,8 +84,8 @@ type ImageCopyUtil =
             jret <- originalImage
             jflow <- 1
         if jflow = 0 then
-            let mutable newWidth : int = JR.d2i(float ((float32 (originalImage.getWidth()) * canvasScale)))
-            let mutable newHeight : int = JR.d2i(float ((float32 (originalImage.getHeight()) * canvasScale)))
+            let mutable newWidth : int = JR.d2i(float ((float32 (float32 (originalImage.getWidth())) * canvasScale)))
+            let mutable newHeight : int = JR.d2i(float ((float32 (float32 (originalImage.getHeight())) * canvasScale)))
             if resize then
                 if newWidth < newHeight then
                     newWidth <- newHeight

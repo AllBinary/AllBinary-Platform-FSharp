@@ -44,6 +44,7 @@ type ColorFillBasePaintable =
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         this.basicColor <- basicColor
         this.setColor(this.getBasicColorP().intValue())
+        ()
     
     abstract getBasicColorP : unit -> BasicColor
     default this.getBasicColorP() : BasicColor =

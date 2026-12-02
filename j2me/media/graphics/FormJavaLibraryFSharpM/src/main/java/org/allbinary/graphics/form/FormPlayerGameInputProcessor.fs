@@ -38,5 +38,6 @@ type FormPlayerGameInputProcessor =
     
     override this.process_() : unit =
         this.playerGameInputCompositeInterface.getPlayerGameInput().update()
+        ()
 
 

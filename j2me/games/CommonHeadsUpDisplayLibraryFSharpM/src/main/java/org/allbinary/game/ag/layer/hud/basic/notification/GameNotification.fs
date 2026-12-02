@@ -53,6 +53,7 @@ type GameNotification =
         this.stringList.clear()
         this.timeList.clear()
         this.colorList.clear()
+        ()
     
     abstract getSize : unit -> int
     default this.getSize() : int =

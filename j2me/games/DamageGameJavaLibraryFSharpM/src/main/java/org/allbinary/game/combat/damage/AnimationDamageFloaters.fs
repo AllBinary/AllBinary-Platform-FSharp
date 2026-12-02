@@ -57,6 +57,7 @@ type AnimationDamageFloaters =
         let mutable i : int = this.circularIndexUtil.getIndex()
         this.animationInterfaceArray.[i].setFrame(0)
         ignore (this.circularIndexUtil.next())
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         try

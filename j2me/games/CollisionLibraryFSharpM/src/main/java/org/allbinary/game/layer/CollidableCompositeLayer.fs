@@ -71,6 +71,7 @@ type CollidableCompositeLayer =
         base.toStringAppend(stringBuffer)
         ignore (stringBuffer.append(commonSeps.NEW_LINE))
         ignore (stringBuffer.append(this.getCollidableInferface().ToString()))
+        ()
     
     override this.ToString() : string =
         let mutable stringBuffer : StringMaker = (new StringMaker())

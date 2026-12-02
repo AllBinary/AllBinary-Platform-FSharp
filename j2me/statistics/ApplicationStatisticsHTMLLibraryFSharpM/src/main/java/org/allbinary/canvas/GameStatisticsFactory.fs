@@ -46,6 +46,7 @@ type GameStatisticsFactory =
             ignore (this.stringBuffer.delete(0, this.stringBuffer.length()))
             ignore (this.stringBuffer.append("Old Stats Cleared"))
         ignore (this.stringBuffer.append(string_))
+        ()
     
     override this.ToString() : string =
         (new StringMaker()).append(base.ToString()).append(this.stringBuffer.ToString()).ToString()

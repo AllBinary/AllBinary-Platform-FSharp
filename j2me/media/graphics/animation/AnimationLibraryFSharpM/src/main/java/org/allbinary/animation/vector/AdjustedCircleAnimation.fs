@@ -58,5 +58,6 @@ type AdjustedCircleAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
         graphics.drawArc((x + this.xAdjustment), (y + this.yAdjustment), this.width, this.height, 0, this.TOTAL_ANGLE)
+        ()
 
 

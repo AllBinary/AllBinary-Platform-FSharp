@@ -41,6 +41,7 @@ type MainGameDemoStatePaintable =
     override this.paint(graphics: Graphics) : unit =
         this.menuPaintableInterface.paint(graphics)
         this.ownershipPaintableInterface.paint(graphics)
+        ()
     
     abstract getOwnershipPaintableInterface : unit -> Paintable
     default this.getOwnershipPaintableInterface() : Paintable =

@@ -41,6 +41,7 @@ type MineLayer =
         this.setPosition((x + 5), (y + 5), z)
         this.viewPositionEventHandler.addListener((box (this) :?> AllBinaryLayer))
         ignore (SecondaryPlayerQueueFactory.getInstance().add(DropWeaponSound.getInstance()))
+        ()
     
     override this.damage(damage: int, damageType: int) : unit =
         this.totalDamage <- this.getInitDamage() + 1

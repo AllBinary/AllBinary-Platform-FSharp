@@ -46,14 +46,17 @@ type DownKeyEventHandlerBase =
     override this.removeAllListeners() : unit =
         this.list.clear()
         base.removeAllListeners()
+        ()
     
     override this.removeListenerSingleThreaded(eventListenerInterface: EventListenerInterface) : unit =
         ignore (this.list.remove(eventListenerInterface))
         base.removeListenerSingleThreaded(eventListenerInterface)
+        ()
     
     override this.removeListener(eventListenerInterface: EventListenerInterface) : unit =
         ignore (this.list.remove(eventListenerInterface))
         base.removeListener(eventListenerInterface)
+        ()
     
     abstract fireEventI : eventObject: Integer -> unit
     default this.fireEventI(eventObject: Integer) : unit =
@@ -110,11 +113,13 @@ type DownKeyEventHandlerBase =
     default this.processI(eventObject: Integer, eventListenerInterface: EventListenerInterface) : unit =
         let mutable downKeyEventListenerInterface : DownKeyEventListenerInterface = (box (eventListenerInterface) :?> DownKeyEventListenerInterface)
         downKeyEventListenerInterface.onDownKey(eventObject)
+        ()
     
     abstract processEvent : eventObject: GameKeyEvent * eventListenerInterface: EventListenerInterface -> unit
     default this.processEvent(eventObject: GameKeyEvent, eventListenerInterface: EventListenerInterface) : unit =
         let mutable downKeyEventListenerInterface : DownKeyEventListenerInterface = (box (eventListenerInterface) :?> DownKeyEventListenerInterface)
         downKeyEventListenerInterface.onDownKeyEvent(eventObject)
+        ()
     
     override this.ToString() : string =
         let mutable stringBuffer : StringMaker = (new StringMaker())

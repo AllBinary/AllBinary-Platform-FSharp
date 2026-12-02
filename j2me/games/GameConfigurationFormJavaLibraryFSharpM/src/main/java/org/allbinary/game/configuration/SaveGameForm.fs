@@ -60,5 +60,6 @@ type SaveGameForm =
         this.addCommand(gameCommandsFactory.SAVE)
         this.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
         this.setCommandListener(cmdListener)
+        ()
 
 

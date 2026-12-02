@@ -34,5 +34,6 @@ type HealthBarTwodAnimation =
         let mutable ax : int = this.allbinaryLayer.getViewPosition().getX()
         this.basicSetColorUtil.setBasicColorP3(graphics, this.basicColor, this.colorP)
         graphics.fillRect(ax, (this.getY() - 1), this.x2, this.thickness)
+        ()
 
 

@@ -130,6 +130,7 @@ type PlayerGameNotificationHud =
             iTime <- 500
         this.timeDelayHelper.delay <- iTime
         this.setBasicColorP((box (this.gameNotification.colorList.removeAt(0)) :?> BasicColor))
+        ()
     
     member this.setNextUnremoveable() : unit =
         let mutable index : int = this.circularIndexUtil.getIndex()
@@ -146,14 +147,17 @@ type PlayerGameNotificationHud =
         this.timeDelayHelper.delay <- time.intValue() * 1000
         this.setBasicColorP((box (this.permanentGameNotification.colorList.objectArray.[index]) :?> BasicColor))
         ignore (this.circularIndexUtil.next())
+        ()
     
     override this.clear() : unit =
         this.gameNotification.clear()
         this.permanentGameNotification.clear()
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
         base.paintString(graphics, this.string)
+        ()
     interface UpdateMyFontInterface with
         member this.updateMeasurement(jp0: Graphics) : unit = this.updateMeasurement(jp0)
 

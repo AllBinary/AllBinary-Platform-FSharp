@@ -61,6 +61,7 @@ type LevelHudWidget =
         this.updateMaxWidth <- font.getSize() * 4
         this.offset <- font.charsWidth(this.levelString, 0, this.levelString.Length) + font.getSize()
         base.updateMeasurement(graphics)
+        ()
     
     member this.update() : unit =
         this.levelNumberCharArray <- this.primitiveLongUtil.getCharArray(this.level)
@@ -70,11 +71,13 @@ type LevelHudWidget =
     default this.setLevel(level: int) : unit =
         this.level <- level
         this.update()
+        ()
     
     abstract nextLevel : unit -> unit
     default this.nextLevel() : unit =
         this.level <- this.level + 1
         this.update()
+        ()
     
     abstract previousLevel : unit -> unit
     default this.previousLevel() : unit =
@@ -82,6 +85,7 @@ type LevelHudWidget =
         if this.level < 0 then
             this.level <- 0
         this.update()
+        ()
     
     abstract isComplete : unit -> bool
     default this.isComplete() : bool =
@@ -98,6 +102,7 @@ type LevelHudWidget =
     abstract paint : graphics: Graphics -> unit
     default this.paint(graphics: Graphics) : unit =
         base.paintDX(graphics, this.levelString, 0, this.levelString.Length, this.levelNumberCharArray, 0, this.levelNumberTotalDigits, this.offset)
+        ()
     
     abstract paintThreed : graphics: Graphics -> unit
     default this.paintThreed(graphics: Graphics) : unit =

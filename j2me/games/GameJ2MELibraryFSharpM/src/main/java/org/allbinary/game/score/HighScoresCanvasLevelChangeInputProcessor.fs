@@ -52,9 +52,11 @@ type HighScoresCanvasLevelChangeInputProcessor =
     
     override this.open_() : unit =
         GameKeyEventHandler.getInstance().addListener(this)
+        ()
     
     override this.close() : unit =
         GameKeyEventHandler.getInstance().removeListener(this)
+        ()
     
     override this.update() : unit =
         let mutable list_ : BasicArrayList = this.getGameKeyEventList()
@@ -70,12 +72,14 @@ type HighScoresCanvasLevelChangeInputProcessor =
             this.getHighScoresCanvas().executeUpdate()
             index <- index + 1
         list_.clear()
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
         let mutable width : int = this.displayInfoSingleton.getLastWidth()
         let mutable topScoresWidth : int = (graphics.getFont().stringWidth(this.INSTRUCTIONS) >>> 1)
         graphics.drawString(this.INSTRUCTIONS, ((width >>> 1) - topScoresWidth), (this.fontHeight * 2), this.anchor)
+        ()
     interface UpdateMyFontInterface with
         member this.updateMeasurement(jp0: Graphics) : unit = this.updateMeasurement(jp0)
 

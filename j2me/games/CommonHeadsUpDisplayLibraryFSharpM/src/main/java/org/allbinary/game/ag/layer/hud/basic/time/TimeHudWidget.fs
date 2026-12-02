@@ -59,11 +59,13 @@ type TimeHudWidget =
         this.updateMaxWidth <- font.getSize() * 5
         this.offset <- font.stringWidth(this.TIME_STRING) + MyFontProcessor.defaultStringWidth(font, 3)
         base.updateMeasurement(graphics)
+        ()
     
     abstract update : unit -> unit
     default this.update() : unit =
         this.timer.update()
         this.set()
+        ()
     
     member this.set() : unit =
         this.string <- this.timer.getTimeChars()
@@ -76,5 +78,6 @@ type TimeHudWidget =
     abstract paint : graphics: Graphics -> unit
     default this.paint(graphics: Graphics) : unit =
         base.paintDX(graphics, this.TIME_CHAR_ARRAY, 0, this.TIME_CHAR_ARRAY.Length, this.string, 0, this.totalDigits, this.offset)
+        ()
 
 

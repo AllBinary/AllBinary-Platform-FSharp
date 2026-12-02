@@ -47,9 +47,11 @@ type ScreenListenerHandler =
     abstract fireWithState : isFullScreen: bool -> unit
     default this.fireWithState(isFullScreen: bool) : unit =
         this.screenListenerInterface.onFullScreen(isFullScreen)
+        ()
     
     abstract fire : unit -> unit
     default this.fire() : unit =
         this.screenListenerInterface.onFullScreenDisplay()
+        ()
 
 

@@ -39,5 +39,6 @@ type GameMidletEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable gameMidletEventListener : GameMidletEventListener = (box (eventListenerInterface) :?> GameMidletEventListener)
         gameMidletEventListener.onGameEnd(eventObject)
+        ()
 
 

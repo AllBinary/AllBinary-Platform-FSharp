@@ -37,5 +37,6 @@ type AboutCommandProcessor =
     abstract process_ : midletCommandListener: CommandListener * command: Command * canvas: Canvas -> unit
     default this.process_(midletCommandListener: CommandListener, command: Command, canvas: Canvas) : unit =
         midletCommandListener.commandAction(command, canvas)
+        ()
 
 

@@ -33,6 +33,7 @@ type FallingPickupLayer =
     
     override this.processTick(allBinaryLayerManager: AllBinaryLayerManager) : unit =
         this.setPosition(this.x, (this.y + 1), this.z)
+        ()
     
     override this.implmentsTickableInterface() : bool =
         true

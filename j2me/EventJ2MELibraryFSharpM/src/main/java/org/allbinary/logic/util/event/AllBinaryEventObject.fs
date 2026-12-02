@@ -40,7 +40,7 @@ type AllBinaryEventObject =
     
     abstract getSource : unit -> obj
     default this.getSource() : obj =
-        this.source
+        box (this.source)
     
     abstract setSource : source: obj -> unit
     default this.setSource(source: obj) : unit =

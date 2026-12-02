@@ -39,5 +39,6 @@ type GameFeatureEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable gameFeatureListenerInterface : GameFeatureListenerInterface = ((box (eventListenerInterface) :?> GameFeatureListenerInterface))
         gameFeatureListenerInterface.onGameFeatureChange((box (eventObject) :?> GameFeatureEvent))
+        ()
 
 

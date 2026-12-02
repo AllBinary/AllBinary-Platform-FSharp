@@ -46,6 +46,7 @@ type BasicMenuInputProcessor =
     abstract onMotionGestureEvent : motionGestureEvent: MotionGestureEvent -> unit
     default this.onMotionGestureEvent(motionGestureEvent: MotionGestureEvent) : unit =
         ignore (this.motionGestureEventList.add(motionGestureEvent))
+        ()
     
     abstract onScrolledMotionGestureEvent : motionGestureEvent: MotionGestureEvent -> unit
     default this.onScrolledMotionGestureEvent(motionGestureEvent: MotionGestureEvent) : unit =

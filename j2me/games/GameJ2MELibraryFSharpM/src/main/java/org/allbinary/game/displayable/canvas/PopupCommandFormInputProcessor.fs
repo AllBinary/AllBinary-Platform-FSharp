@@ -35,5 +35,6 @@ type PopupCommandFormInputProcessor =
     
     override this.processMotionInput(motionGestureEvent: MotionGestureEvent) : unit =
         base.processMotionInput(motionGestureEvent)
+        ()
 
 

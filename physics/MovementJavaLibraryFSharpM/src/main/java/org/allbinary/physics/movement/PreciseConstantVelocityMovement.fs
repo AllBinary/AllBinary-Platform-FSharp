@@ -31,9 +31,9 @@ type PreciseConstantVelocityMovement =
     override this.process_(layer: AllBinaryGameLayer) : unit =
         let mutable mathUtil : MathUtil = MathUtil.getInstance()
         let mutable velocityProperties : BasicVelocityProperties = this.getVelocityProperties()
-        this.accumulatedX <- int ((int64 (this.accumulatedX) + velocityProperties.getVelocityXBasicDecimalP().getUnscaled()))
-        this.accumulatedY <- int ((int64 (this.accumulatedY) + velocityProperties.getVelocityYBasicDecimalP().getUnscaled()))
-        this.accumulatedZ <- int ((int64 (this.accumulatedZ) + velocityProperties.getVelocityZBasicDecimalP().getUnscaled()))
+        this.accumulatedX <- int ((int64 (int64 (this.accumulatedX)) + velocityProperties.getVelocityXBasicDecimalP().getUnscaled()))
+        this.accumulatedY <- int ((int64 (int64 (this.accumulatedY)) + velocityProperties.getVelocityYBasicDecimalP().getUnscaled()))
+        this.accumulatedZ <- int ((int64 (int64 (this.accumulatedZ)) + velocityProperties.getVelocityZBasicDecimalP().getUnscaled()))
         layer.moveDXYZ((this.accumulatedX / this.factorValue), (this.accumulatedY / this.factorValue), (this.accumulatedZ / this.factorValue))
         if mathUtil.abs(this.accumulatedX) > this.factorValue then
             this.accumulatedX <- 0

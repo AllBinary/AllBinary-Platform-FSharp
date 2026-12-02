@@ -39,7 +39,7 @@ type Visitor =
     
     abstract visit : anyType: obj -> obj
     default this.visit(anyType: obj) : obj =
-        this.nullUtil.NULL_OBJECT
+        box (this.nullUtil.NULL_OBJECT)
     
     static member getInstance() : Visitor =
         Visitor.instance

@@ -39,5 +39,6 @@ type SingleAnalogControllerVisitor =
     override this.process_(allbinaryLayerManager: AllBinaryLayerManager, analogLocationInputProcessor: AnalogLocationInputProcessor) : unit =
         let mutable analogLocationInput : AnalogLocationInput = AnalogLocationInputFactory.getInstance().getInstanceForPlayer(this.playerInputId)
         analogLocationInputProcessor.process_(allbinaryLayerManager, analogLocationInput)
+        ()
 
 

@@ -89,6 +89,7 @@ type CountedLayerInterfaceFactoryPart =
     abstract paint : graphics: Graphics -> unit
     default this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
+        ()
     
     abstract paintThreed : graphics: Graphics -> unit
     default this.paintThreed(graphics: Graphics) : unit =

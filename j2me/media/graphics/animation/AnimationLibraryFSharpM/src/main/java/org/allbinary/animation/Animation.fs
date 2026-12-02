@@ -53,6 +53,7 @@ type Animation =
     abstract paintXY : graphics: Graphics * x: int * y: int -> unit
     default this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
+        ()
     
     abstract paintThreedXYZ : graphics: Graphics * x: int * y: int * z: int -> unit
     default this.paintThreedXYZ(graphics: Graphics, x: int, y: int, z: int) : unit =

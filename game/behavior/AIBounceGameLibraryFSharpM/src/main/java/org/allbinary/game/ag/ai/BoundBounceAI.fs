@@ -48,8 +48,10 @@ type BoundBounceAI =
     default this.paint(graphics: Graphics) : unit =
         let mutable rectange : Rectangle = this.layerBounds.getRectangleP()
         graphics.drawRect(rectange.getPoint().getX(), rectange.getPoint().getY(), rectange.getWidth(), rectange.getHeight())
+        ()
     
     override this.processAI(allBinaryLayerManager: AllBinaryLayerManager) : unit =
         this.layerBounds.visit(this.boundsVisitorInterface)
+        ()
 
 

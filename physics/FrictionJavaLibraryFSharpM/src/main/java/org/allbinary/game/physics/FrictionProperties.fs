@@ -32,5 +32,6 @@ type FrictionProperties =
     abstract friction : velocityProperties: VelocityProperties * nominator: int -> unit
     default this.friction(velocityProperties: VelocityProperties, nominator: int) : unit =
         DragVelocityBehavior.instance.reduce(velocityProperties, nominator, FrictionData.getFrictionDenominator())
+        ()
 
 

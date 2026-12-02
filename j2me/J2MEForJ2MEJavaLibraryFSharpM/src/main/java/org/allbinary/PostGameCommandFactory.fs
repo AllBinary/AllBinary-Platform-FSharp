@@ -37,5 +37,6 @@ type PostGameCommandFactory =
     abstract addCommands : canvas: MyCanvas -> unit
     default this.addCommands(canvas: MyCanvas) : unit =
         MultiPlayerGameFeatureFactory.getInstance().addCommands(canvas)
+        ()
 
 

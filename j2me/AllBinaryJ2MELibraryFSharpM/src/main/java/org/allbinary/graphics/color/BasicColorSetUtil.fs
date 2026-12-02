@@ -38,9 +38,11 @@ type BasicColorSetUtil =
     abstract setBasicColorP : graphics: Graphics * basicColor: BasicColor -> unit
     default this.setBasicColorP(graphics: Graphics, basicColor: BasicColor) : unit =
         graphics.setColor(basicColor.intValue())
+        ()
     
     abstract setBasicColorP3 : graphics: Graphics * basicColor: BasicColor * value: int -> unit
     default this.setBasicColorP3(graphics: Graphics, basicColor: BasicColor, value: int) : unit =
         graphics.setColor(value)
+        ()
 
 

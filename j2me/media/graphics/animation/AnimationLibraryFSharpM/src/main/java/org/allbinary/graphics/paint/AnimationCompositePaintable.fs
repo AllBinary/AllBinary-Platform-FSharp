@@ -38,8 +38,10 @@ type AnimationCompositePaintable =
     
     override this.paint(graphics: Graphics) : unit =
         this.animationInterface.paintXY(graphics, 0, 0)
+        ()
     
     override this.paintThreed(graphics: Graphics) : unit =
         this.animationInterface.paintThreedXYZ(graphics, 0, 0, 0)
+        ()
 
 

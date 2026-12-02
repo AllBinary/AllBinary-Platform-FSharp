@@ -40,6 +40,7 @@ type BasicColorArrayIndexer =
     abstract next : unit -> unit
     default this.next() : unit =
         ignore (this.circularIndexUtil.next())
+        ()
     
     abstract get : unit -> BasicColor
     default this.get() : BasicColor =

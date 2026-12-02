@@ -99,6 +99,7 @@ type SimultaneousCompoundRotationAnimation =
     
     override this.adjustFrameToAngle(newAngle: Angle) : unit =
         this.adjustFrame(newAngle.getValue())
+        ()
     
     override this.adjustFrame(angle: int16) : unit =
         let mutable index : int = this.animationInterfaceArray.Length

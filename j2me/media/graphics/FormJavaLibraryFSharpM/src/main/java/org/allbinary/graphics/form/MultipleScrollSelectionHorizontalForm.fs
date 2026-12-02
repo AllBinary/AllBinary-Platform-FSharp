@@ -49,6 +49,7 @@ type MultipleScrollSelectionHorizontalForm =
     default this.fillRect(graphics: Graphics) : unit =
         graphics.setColor(this.backgroundColor)
         graphics.fillRect(this.x, this.y, this.rectangle.getWidth(), this.rectangle.getHeight())
+        ()
     
     override this.init(rectangle: Rectangle, formType: FormType) : unit =
         base.init(rectangle, formType)

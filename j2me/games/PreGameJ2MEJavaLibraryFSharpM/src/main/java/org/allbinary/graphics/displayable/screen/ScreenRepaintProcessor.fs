@@ -38,5 +38,6 @@ type ScreenRepaintProcessor =
     
     override this.process_() : unit =
         ScreenRepaintUtil.repaint(this.displayable)
+        ()
 
 

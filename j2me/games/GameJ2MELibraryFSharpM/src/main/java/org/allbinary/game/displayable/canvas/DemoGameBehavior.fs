@@ -59,6 +59,7 @@ type DemoGameBehavior =
     abstract updateScreenButtonPaintable : allBinaryGameCanvas: AllBinaryGameCanvas -> unit
     default this.updateScreenButtonPaintable(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.setTouchPaintableP(NullPaintable.getInstance())
+        ()
     
     abstract setGameState : allBinaryGameCanvas: AllBinaryGameCanvas -> unit
     default this.setGameState(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
@@ -80,6 +81,7 @@ type DemoGameBehavior =
     default this.run(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         let mutable commonStrings : CommonStrings = CommonStrings.getInstance()
         this.logUtil.putF(GameTypeFactory.getInstance().BOT.ToString(), this, commonStrings.RUN)
+        ()
     
     abstract setHighScore : abeClientInformation: AbeClientInformationInterface * allBinaryGameCanvas: AllBinaryGameCanvas * name: string * score: int64 * autoSubmit: bool * isLast: bool -> unit
     default this.setHighScore(abeClientInformation: AbeClientInformationInterface, allBinaryGameCanvas: AllBinaryGameCanvas, name: string, score: int64, autoSubmit: bool, isLast: bool) : unit =

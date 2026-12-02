@@ -88,6 +88,7 @@ type RunnableCanvas =
     abstract initCommands : cmdListener: CommandListener -> unit
     default this.initCommands(cmdListener: CommandListener) : unit =
         this.logUtil.putF(this.commonStrings.NOT_IMPLEMENTED, this, "initCommands")
+        ()
     
     abstract isMainCanvas : unit -> bool
     default this.isMainCanvas() : bool =
@@ -113,6 +114,7 @@ type RunnableCanvas =
             if true then
                 this.threadObjectUtil.notifyObject(this)
         this.logUtil.putF((new StringMaker()).append(this.IS_RUNNING).appendboolean(this.running).ToString(), this, this.SET_RUNNING)
+        ()
     
     abstract isRunning : unit -> bool
     default this.isRunning() : bool =
@@ -141,8 +143,9 @@ type RunnableCanvas =
     abstract setWait : wait: int -> unit
     default this.setWait(wait: int) : unit =
         this.loopTimeHelper.delay <- wait
-        this.pauseWait <- int64 (wait) * 3L
+        this.pauseWait <- int64 (wait) * int64 (3L)
         this.logUtil.putF((new StringMaker()).append("setWait - delay: ").appendint(this.loopTimeHelper.delay).ToString(), this, this.commonStrings.CONSTRUCTOR)
+        ()
     
     abstract getWait : unit -> int
     default this.getWait() : int =
@@ -170,11 +173,11 @@ type RunnableCanvas =
         if true then
             this.threadObjectUtil.notifyObject(this)
         this.repaint()
+        ()
     
-    abstract waitOnNotify : wait: int64 -> unit
-    default this.waitOnNotify(wait: int64) : unit =
+    override this.waitOnNotify(wait: int64) : unit =
         if not (this.notified) then
-            if wait > 0L then
+            if wait > int64 (0L) then
                 this.threadObjectUtil.waitObjectFor(this, wait)
             else
                 this.threadObjectUtil.waitObject(this)
@@ -182,6 +185,7 @@ type RunnableCanvas =
     abstract processSleep : unit -> unit
     default this.processSleep() : unit =
         ignore (Thread.sleep(this.pauseWait))
+        ()
     
     abstract isPausable : unit -> bool
     default this.isPausable() : bool =
@@ -190,6 +194,7 @@ type RunnableCanvas =
     abstract processGameSleep : sleep: int64 -> unit
     default this.processGameSleep(sleep: int64) : unit =
         ignore (Thread.sleep(sleep))
+        ()
     
     abstract processLoopSleep : unit -> unit
     default this.processLoopSleep() : unit =
@@ -224,6 +229,7 @@ type RunnableCanvas =
     abstract run : unit -> unit
     default this.run() : unit =
         this.setCurrentThread()
+        ()
     
     abstract end2 : unit -> unit
     default this.end2() : unit =

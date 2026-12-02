@@ -71,6 +71,7 @@ type Features =
         this.logUtil.putF((new StringMaker()).append(CommonLabels.getInstance().START_LABEL).append(gameFeature.ToString()).ToString(), this, "removeDefault")
         this.remove(gameFeature)
         ignore (this.defaultList.remove(gameFeature))
+        ()
     
     abstract remove : gameFeature: Feature -> unit
     default this.remove(gameFeature: Feature) : unit =

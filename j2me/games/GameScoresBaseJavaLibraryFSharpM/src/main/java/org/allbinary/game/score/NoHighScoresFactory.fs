@@ -47,6 +47,7 @@ type NoHighScoresFactory =
     override this.fetchHighScores(gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener) : unit =
         this.logUtil.putF("Getting No HighScores", this, "fetchHighScores")
         highScoresResultsListener.setHighScoresArray(this.NO_HIGH_SCORES)
+        ()
     
     override this.createHighScoresHelper() : HighScoresHelperBaseInterface =
         (new HighScoresHelperBase())

@@ -86,7 +86,7 @@ type BaseGameStatistics =
         let mutable jflow = 0
         let mutable jret : int16 = Unchecked.defaultof<int16>
         let mutable elapsed : int64 = this.timeDelayHelper.getElapsed(this.gameTickTimeDelayHelper.startTime)
-        if elapsed > 1L then
+        if elapsed > int64 (1L) then
             let mutable time : int16 = int16 ((this.totalRefreshes / (elapsed >>> this.DEFAULT_SCALE_FACTOR)))
             jret <- time
             jflow <- 1
@@ -103,7 +103,7 @@ type BaseGameStatistics =
     default this.to2DCharArray() : char[][] =
         let mutable totalTime : int64 = this.timeDelayHelper.getElapsed(this.gameTickTimeDelayHelper.startTime)
         totalTime <- (totalTime >>> this.DEFAULT_SCALE_FACTOR)
-        if (totalTime > 0L) && this.updateDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime) then
+        if (totalTime > int64 (0L)) && this.updateDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime) then
             let mutable framesPerSec : int = int ((this.totalFrames / totalTime))
             if framesPerSec < 10 then
                 this.CHAR_ARRAY.[1].[0] <- this.SPACE_CHAR
@@ -133,8 +133,8 @@ type BaseGameStatistics =
     abstract toStringArray : unit -> string[]
     default this.toStringArray() : string[] =
         let mutable totalTime : int64 = this.timeDelayHelper.getElapsed(this.gameTickTimeDelayHelper.startTime)
-        totalTime <- (totalTime / 10000L)
-        if totalTime > 0L then
+        totalTime <- (totalTime / int64 (10000L))
+        if totalTime > int64 (0L) then
             this.STRING_ARRAY.[1] <- Long.toString(totalTime)
             this.STRING_ARRAY.[3] <- Long.toString(this.totalFrames)
             this.STRING_ARRAY.[5] <- Long.toString((this.totalFrames / totalTime))
@@ -158,7 +158,7 @@ type BaseGameStatistics =
         ignore (stringBuffer.appendlong(this.totalFrames))
         ignore (stringBuffer.append(this.STRING_ARRAY.[4]))
         ignore (stringBuffer.appendlong((this.totalFrames / totalTime)))
-        if this.totalRefreshes > 0L then
+        if this.totalRefreshes > int64 (0L) then
             ignore (stringBuffer.append(this.STRING_ARRAY.[6]))
             ignore (stringBuffer.appendlong(this.totalRefreshes))
             ignore (stringBuffer.append(this.STRING_ARRAY.[8]))
@@ -170,8 +170,8 @@ type BaseGameStatistics =
         let mutable jflow = 0
         let mutable jret : string = Unchecked.defaultof<string>
         let mutable totalTime : int64 = this.timeDelayHelper.getElapsed(this.gameTickTimeDelayHelper.startTime)
-        totalTime <- (totalTime / 1000L)
-        if totalTime > 0L then
+        totalTime <- (totalTime / int64 (1000L))
+        if totalTime > int64 (0L) then
             jret <- this.toStringAt(totalTime)
             jflow <- 1
         else

@@ -42,14 +42,14 @@ type AxisMathVectorUtil =
     
     abstract calculateX : magnitude: int64 * angle: int -> int64
     default this.calculateX(magnitude: int64, angle: int) : int64 =
-        (magnitude * this.noDecimalTrigTable.cos(angle)) / 10L
+        (magnitude * this.noDecimalTrigTable.cos(angle)) / int64 (10L)
     
     abstract calculateY : magnitude: int64 * angle: int -> int64
     default this.calculateY(magnitude: int64, angle: int) : int64 =
-        (magnitude * this.noDecimalTrigTable.sin(angle)) / 10L
+        (magnitude * this.noDecimalTrigTable.sin(angle)) / int64 (10L)
     
     abstract calculateZ : magnitude: int64 * otherAngle: int -> int64
     default this.calculateZ(magnitude: int64, otherAngle: int) : int64 =
-        (magnitude * this.noDecimalTrigTable.sin(otherAngle)) / 10L
+        (magnitude * this.noDecimalTrigTable.sin(otherAngle)) / int64 (10L)
 
 

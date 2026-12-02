@@ -43,6 +43,7 @@ type GameLevelDisplayChangeEventListenersFactory =
     member this.add(displayChangeEventListener: DisplayChangeEventListener) : unit =
         ignore (this.list.add(displayChangeEventListener))
         DisplayChangeEventHandler.getInstance().addListenerInterface(displayChangeEventListener)
+        ()
     
     member this.clear() : unit =
         let mutable displayChangeEventHandler : BasicEventHandler = DisplayChangeEventHandler.getInstance()
@@ -52,5 +53,6 @@ type GameLevelDisplayChangeEventListenersFactory =
             displayChangeEventListener <- (box (this.list.objectArray.[index]) :?> DisplayChangeEventListener)
             displayChangeEventHandler.removeListener(displayChangeEventListener)
         this.list.clear()
+        ()
 
 

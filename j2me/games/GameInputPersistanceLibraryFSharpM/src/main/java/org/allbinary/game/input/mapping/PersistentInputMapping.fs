@@ -75,11 +75,13 @@ type PersistentInputMapping =
         this.getInputMapping().removeAll()
         this.getInputMapping().addMapping(this.getDefault())
         this.save(abeClientInformation)
+        ()
     
     abstract update : abeClientInformation: AbeClientInformationInterface -> unit
     default this.update(abeClientInformation: AbeClientInformationInterface) : unit =
         this.inputPersistance.deleteAll(abeClientInformation)
         this.save(abeClientInformation)
+        ()
     
     abstract save : abeClientInformation: AbeClientInformationInterface -> unit
     default this.save(abeClientInformation: AbeClientInformationInterface) : unit =
@@ -124,6 +126,7 @@ type PersistentInputMapping =
         ignore (stringBuffer.append(" to: "))
         ignore (stringBuffer.appendint(totalMappedTo))
         this.logUtil.putF(stringBuffer.ToString(), this, this.commonStrings.INIT)
+        ()
     
     abstract setInputMappingEventListenerInterface : inputMappingEventListenerInterface: InputMappingEventListenerInterface -> unit
     default this.setInputMappingEventListenerInterface(inputMappingEventListenerInterface: InputMappingEventListenerInterface) : unit =

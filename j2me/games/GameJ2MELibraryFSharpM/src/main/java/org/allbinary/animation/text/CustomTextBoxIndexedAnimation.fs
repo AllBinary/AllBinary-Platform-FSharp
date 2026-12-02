@@ -48,9 +48,11 @@ type CustomTextBoxIndexedAnimation =
     
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         this.customTextBox.getTextFieldItem().setForegroundBasicColorP(basicColor)
+        ()
     
     override this.setBackgroundBasicColorP(basicColor: BasicColor) : unit =
         this.customTextBox.getTextFieldItem().setBackgroundBasicColorP(basicColor)
+        ()
     
     abstract setTextWithOnMeasure : text: string * textChangeListener: TextChangeListener -> unit
     default this.setTextWithOnMeasure(text: string, textChangeListener: TextChangeListener) : unit =
@@ -77,6 +79,7 @@ type CustomTextBoxIndexedAnimation =
     abstract onEventRaw : keyCode: int * deviceId: int * repeated: bool -> unit
     default this.onEventRaw(keyCode: int, deviceId: int, repeated: bool) : unit =
         this.customTextBox.onEventRaw(keyCode, deviceId, repeated)
+        ()
     
     abstract getFontHeight : unit -> int
     default this.getFontHeight() : int =
@@ -84,6 +87,7 @@ type CustomTextBoxIndexedAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.customTextBox.paintXY(graphics, x, y)
+        ()
     
     override this.paintThreedXYZ(graphics: Graphics, x: int, y: int, z: int) : unit =
         ()

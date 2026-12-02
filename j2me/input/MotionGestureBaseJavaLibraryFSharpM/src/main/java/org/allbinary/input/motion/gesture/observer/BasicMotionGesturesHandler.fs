@@ -39,5 +39,6 @@ type BasicMotionGesturesHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable baseMotionGestureEventListener : BaseMotionGestureEventListener = (box (eventListenerInterface) :?> BaseMotionGestureEventListener)
         baseMotionGestureEventListener.onMotionGestureEvent((box (eventObject) :?> MotionGestureEvent))
+        ()
 
 

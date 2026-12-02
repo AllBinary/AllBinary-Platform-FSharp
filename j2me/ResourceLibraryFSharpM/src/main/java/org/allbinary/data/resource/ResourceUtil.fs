@@ -47,6 +47,7 @@ type ResourceUtil =
     abstract setLoadingPaths : path: string * ext: string -> unit
     default this.setLoadingPaths(path: string, ext: string) : unit =
         this.logUtil.putF(CommonStrings.getInstance().NOT_IMPLEMENTED, this, "setLoadingPaths")
+        ()
     
     abstract setClassLoader : classLoader: ClassLoader -> unit
     default this.setClassLoader(classLoader: ClassLoader) : unit =

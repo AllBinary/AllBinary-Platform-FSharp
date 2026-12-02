@@ -75,20 +75,23 @@ type HighScoresCanvas =
         this.removeAllCommands()
         this.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
         this.setCommandListener(cmdListener)
+        ()
     
     override this.open_() : unit =
         base.open_()
         this.highScoresCanvasInputProcessor.open_()
+        ()
     
     override this.close() : unit =
         base.close()
         this.highScoresCanvasInputProcessor.close()
+        ()
     
     override this.paint(graphics: Graphics) : unit =
-        this.colorFillPaintable.paint(graphics)
-        this.paintable.paint(graphics)
+        ignore (this.colorFillPaintable.paint(graphics))
+        ignore (this.paintable.paint(graphics))
         if not (JR.same(this.waitPaintable, this.paintable)) then
-            this.highScoresCanvasInputProcessor.paint(graphics)
+            ignore (this.highScoresCanvasInputProcessor.paint(graphics))
         base.paint(graphics)
         this.hasPainted <- true
     
@@ -144,6 +147,7 @@ type HighScoresCanvas =
         base.initMenu()
         this.open_()
         this.repaintBehavior.onChangeRepaint(this)
+        ()
     
     abstract getGameInfo : unit -> GameInfo
     default this.getGameInfo() : GameInfo =
@@ -152,6 +156,7 @@ type HighScoresCanvas =
     member this.setPaintable(paintable: Paintable) : unit =
         this.paintable <- paintable
         this.repaintBehavior.onChangeRepaint(this)
+        ()
     interface HighScoresResultsListener with
         member this.setHighScoresArray(jp0: HighScores[]) : unit = this.setHighScoresArray(jp0)
 

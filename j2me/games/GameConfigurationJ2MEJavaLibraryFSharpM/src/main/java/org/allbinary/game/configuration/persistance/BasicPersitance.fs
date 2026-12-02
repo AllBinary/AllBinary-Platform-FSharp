@@ -53,6 +53,7 @@ type BasicPersitance =
     abstract deleteRecoreStore : abeClientInformation: AbeClientInformationInterface -> unit
     default this.deleteRecoreStore(abeClientInformation: AbeClientInformationInterface) : unit =
         RecordStore.deleteRecordStore(this.getRecordId(abeClientInformation))
+        ()
     
     abstract deleteAll : abeClientInformation: AbeClientInformationInterface -> unit
     default this.deleteAll(abeClientInformation: AbeClientInformationInterface) : unit =
@@ -63,6 +64,7 @@ type BasicPersitance =
             this.delete(abeClientInformation, integer.intValue())
             index <- index + 1
         this.clear()
+        ()
     
     abstract delete : abeClientInformation: AbeClientInformationInterface * deleteId: int -> unit
     default this.delete(abeClientInformation: AbeClientInformationInterface, deleteId: int) : unit =
@@ -98,5 +100,6 @@ type BasicPersitance =
     default this.clear() : unit =
         this.valueList.clear()
         this.idList.clear()
+        ()
 
 

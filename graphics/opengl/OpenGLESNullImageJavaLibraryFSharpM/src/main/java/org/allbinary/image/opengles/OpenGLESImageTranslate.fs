@@ -37,6 +37,7 @@ type OpenGLESImageTranslate =
     abstract translate : gl: GL10 * openGLESImage: OpenGLESImage * x: float32 * y: float32 -> unit
     default this.translate(gl: GL10, openGLESImage: OpenGLESImage, x: float32, y: float32) : unit =
         openGLESImage.imageProcessor.translate(gl, x, y)
+        ()
     
     abstract translate2 : gl: GL10 * openGLESImage: OpenGLESImage -> unit
     default this.translate2(gl: GL10, openGLESImage: OpenGLESImage) : unit =

@@ -106,6 +106,7 @@ type GameCommandCanvas =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onDisplayChangeEvent : displayChangeEvent: DisplayChangeEvent -> unit
     default this.onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent) : unit =
@@ -117,6 +118,7 @@ type GameCommandCanvas =
         this.removeAllCommands()
         this.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
         this.setCommandListener(cmdListener)
+        ()
     
     abstract initMenu : unit -> unit
     default this.initMenu() : unit =
@@ -126,6 +128,7 @@ type GameCommandCanvas =
             this.setMenuInputProcessor((new ImmediateCommandFormInputProcessor((new BasicArrayListD()), -1, this, form)))
             this.menuPaintable <- (new FormPaintable(form))
         this.repaintBehavior.onChangeRepaint(this)
+        ()
     
     abstract createForm : unit -> ScrollSelectionForm
     default this.createForm() : ScrollSelectionForm =
@@ -147,6 +150,7 @@ type GameCommandCanvas =
         BasicMotionGesturesHandler.getInstance().addListenerInterface(this.getMenuInputProcessor())
         GameKeyEventHandler.getInstance().addListener(this.getMenuInputProcessor())
         DisplayChangeEventHandler.getInstance().addListenerInterface(this)
+        ()
     
     abstract close : unit -> unit
     default this.close() : unit =
@@ -154,10 +158,12 @@ type GameCommandCanvas =
         BasicMotionGesturesHandler.getInstance().removeListener(this.getMenuInputProcessor())
         GameKeyEventHandler.getInstance().removeListener(this.getMenuInputProcessor())
         DisplayChangeEventHandler.getInstance().removeListener(this)
+        ()
     
     abstract update : unit -> unit
     default this.update() : unit =
         this.repaintProcessor.process_()
+        ()
     
     abstract getSourceId : unit -> int
     default this.getSourceId() : int =
@@ -165,19 +171,24 @@ type GameCommandCanvas =
     
     override this.keyPressed(keyCode: int) : unit =
         this.keyPressedByDevice(keyCode, 0)
+        ()
     
     override this.keyReleased(keyCode: int) : unit =
         this.keyReleasedByDevice(keyCode, 0)
+        ()
     
     override this.keyRepeated(keyCode: int) : unit =
         this.keyRepeatedByDevice(keyCode, 0)
+        ()
     
     override this.keyPressedByDevice(keyCode: int, deviceId: int) : unit =
         this.logUtil.putF((new StringMaker()).append(CommonSeps.getInstance().SPACE).appendint(keyCode).ToString(), this, this.gameInputStrings.KEY_PRESSED)
         this.addGameKeyEvent(keyCode, 0, false)
+        ()
     
     override this.keyReleasedByDevice(keyCode: int, deviceId: int) : unit =
         this.removeGameKeyEvent(keyCode, deviceId, false)
+        ()
     
     override this.keyRepeatedByDevice(keyCode: int, deviceId: int) : unit =
         if this.isSingleKeyRepeatableProcessing then
@@ -217,6 +228,7 @@ type GameCommandCanvas =
         this.myFontProcessor.process_(graphics)
         this.menuPaintable.paint(graphics)
         this.repaintBehavior.repaint(this)
+        ()
     
     member this.setMenuInputProcessor(menuInputProcessor: BasicMenuInputProcessor) : unit =
         this.menuInputProcessor <- menuInputProcessor

@@ -42,9 +42,11 @@ type IconLayer =
     
     override this.paint(graphics: Graphics) : unit =
         this.animationInterface.paintXY(graphics, this.x, this.y)
+        ()
     
     override this.paintThreed(graphics: Graphics) : unit =
         this.animationInterface.paintThreedXYZ(graphics, this.x, this.y, this.z)
+        ()
     
     abstract getAnimationInterface : unit -> Animation
     default this.getAnimationInterface() : Animation =

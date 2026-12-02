@@ -36,6 +36,7 @@ type LifeLayer =
     abstract visit : lifeInterface: Life -> unit
     default this.visit(lifeInterface: Life) : unit =
         lifeInterface.add(int16 (1))
+        ()
     interface LifeVisitorInterface with
         member this.visit(jp0: Life) : unit = this.visit(jp0)
 

@@ -84,16 +84,19 @@ type CurrentDisplayableFactory =
                 jflow <- 1
         if jflow = 0 then
             this.setDisplayable(displayable)
+        ()
     
     abstract setDisplayable : displayable: Displayable -> unit
     default this.setDisplayable(displayable: Displayable) : unit =
         this.displayable <- displayable
         this.setOpenGlReadydisplayable(displayable)
+        ()
     
     abstract setOpenGlReadydisplayable : openGlReadydisplayable: Displayable -> unit
     default this.setOpenGlReadydisplayable(openGlReadydisplayable: Displayable) : unit =
         this.openGlReadydisplayable <- openGlReadydisplayable
         this.update()
+        ()
     
     abstract getOpenGlReadydisplayable : unit -> Displayable
     default this.getOpenGlReadydisplayable() : Displayable =
@@ -112,6 +115,7 @@ type CurrentDisplayableFactory =
     default this.clearRunnable() : unit =
         PreLogUtil.put((new StringMaker()).append(this.RUNNABLE).append(this.stringUtil.toString(NullRunnable.getInstance())).ToString(), this, this.CLEAR_RUNNABLE)
         this.setUsedRunnable(NullWaitGameRunnable.getInstance())
+        ()
     
     member this.update() : unit =
         if true then

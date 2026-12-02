@@ -40,10 +40,10 @@ type J2SEMath =
     
     abstract abs : value: float32 -> float32
     default this.abs(value: float32) : float32 =
-        (if (value < 0.0f) then -(value) else value)
+        (if (value < float32 (0.0f)) then -(value) else value)
     
     abstract absdouble : value: float -> float
     default this.absdouble(value: float) : float =
-        (if (value < 0.0) then -(value) else value)
+        (if (value < float (0.0)) then -(value) else value)
 
 

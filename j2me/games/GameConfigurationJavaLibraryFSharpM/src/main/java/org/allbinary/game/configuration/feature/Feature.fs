@@ -45,6 +45,7 @@ type Feature =
     
     static member add(name: string, gameFeature: Feature) : unit =
         ignore (Feature.hashtable.put(name, gameFeature))
+        ()
     
     override this.ToString() : string =
         this.getName()

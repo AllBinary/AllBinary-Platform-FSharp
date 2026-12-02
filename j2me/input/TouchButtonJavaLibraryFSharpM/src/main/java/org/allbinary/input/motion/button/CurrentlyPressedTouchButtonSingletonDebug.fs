@@ -77,26 +77,32 @@ type CurrentlyPressedTouchButtonSingletonDebug =
     abstract releaseAndNotFired : unit -> unit
     default this.releaseAndNotFired() : unit =
         this.append(this.RELEASED_AND_NOT_FIRED)
+        ()
     
     abstract releaseAndFired : touchButtonInput: TouchButtonInput -> unit
     default this.releaseAndFired(touchButtonInput: TouchButtonInput) : unit =
         this.appendTouchButtonInput(this.RELEASED_AND_FIRED, touchButtonInput)
+        ()
     
     abstract releaseAndFired2 : touchButtonInput: TouchButtonInput -> unit
     default this.releaseAndFired2(touchButtonInput: TouchButtonInput) : unit =
         this.appendTouchButtonInput(this.RELEASED_AND_FIRED_2, touchButtonInput)
+        ()
     
     abstract releaseAndFiredAssociated : touchButtonInput: TouchButtonInput -> unit
     default this.releaseAndFiredAssociated(touchButtonInput: TouchButtonInput) : unit =
         this.appendTouchButtonInput(this.ASSOCIATED_RELEASED_AND_FIRED, touchButtonInput)
+        ()
     
     abstract pressedAndFired : touchButtonInput: TouchButtonInput -> unit
     default this.pressedAndFired(touchButtonInput: TouchButtonInput) : unit =
         this.appendTouchButtonInput(this.PRESSED_AND_FIRED, touchButtonInput)
+        ()
     
     abstract pressedAndNotFired : touchButtonInput: TouchButtonInput -> unit
     default this.pressedAndNotFired(touchButtonInput: TouchButtonInput) : unit =
         this.appendTouchButtonInput(this.PRESSED_AND_NOT_FIRED, touchButtonInput)
+        ()
     
     override this.removeAt(index: int) : TouchButtonInput =
         let mutable touchButtonInput : TouchButtonInput = base.removeAt(index)

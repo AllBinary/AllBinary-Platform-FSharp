@@ -64,6 +64,7 @@ type InputToGameKeyMapping =
     override this.removeAll() : unit =
         base.removeAll()
         this.clear()
+        ()
     
     override this.addMapping(inputToGameKeyMapping: InputToGameKeyMapping) : unit =
         let mutable index : int = inputToGameKeyMapping.getMaxMappable() - 1
@@ -83,11 +84,13 @@ type InputToGameKeyMapping =
     override this.add(input: Input, mappedToInput: Input) : unit =
         base.add(input, mappedToInput)
         this.set(input, mappedToInput)
+        ()
     
     override this.remove(input: Input, mappedToInput: Input) : unit =
         this.logUtil.putF((new StringMaker()).append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(input)).append(" == ").append(StringUtil.getInstance().toString(mappedToInput)).ToString(), this, "InputToGameKeyMapping::remove")
         base.remove(input, mappedToInput)
         this.set(input, this.gameKeyFactory.NONE)
+        ()
     
     member this.set(input: Input, mappedToInput: Input) : unit =
         let mutable id_ : int = mappedToInput.getId()

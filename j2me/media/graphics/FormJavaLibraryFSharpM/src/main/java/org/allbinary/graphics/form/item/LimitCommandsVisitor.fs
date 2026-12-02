@@ -43,10 +43,10 @@ type LimitCommandsVisitor =
         let mutable command : Command = (box (anyType) :?> Command)
         let mutable booleanFactory : BooleanFactory = BooleanFactory.getInstance()
         if ((this.isNotSmallDisplay || (command.getPriority() = 1)) || ((JR.same(command, GameCommandsFactory.getInstance().EXIT_COMMAND)))) || ((JR.same(command, GameCommandsFactory.getInstance().EXIT_WITHOUT_PROGRESS_COMMAND))) then
-            jret <- booleanFactory.TRUE
+            jret <- box (booleanFactory.TRUE)
             jflow <- 1
         else
-            jret <- booleanFactory.FALSE
+            jret <- box (booleanFactory.FALSE)
             jflow <- 1
         jret
 

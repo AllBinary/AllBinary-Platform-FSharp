@@ -65,10 +65,12 @@ type KeyPressesAI =
     abstract disable : unit -> unit
     default this.disable() : unit =
         this.setOn(false)
+        ()
     
     abstract enable : unit -> unit
     default this.enable() : unit =
         this.setOn(true)
+        ()
     
     member this.setOn(on: bool) : unit =
         this.on <- on

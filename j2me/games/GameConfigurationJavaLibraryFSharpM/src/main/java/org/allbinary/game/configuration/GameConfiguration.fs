@@ -103,6 +103,7 @@ type GameConfiguration =
     abstract setDefault : unit -> unit
     default this.setDefault() : unit =
         this.setValue(this.getDefaultValue())
+        ()
     
     override this.ToString() : string =
         let mutable stringBuffer : StringMaker = (new StringMaker())

@@ -65,6 +65,7 @@ type HighScoreNamePersistanceSingleton =
             this.delete(abeClientInformation, gameInfo, integer.intValue())
             index <- index + 1
         this.clear()
+        ()
     
     member this.getRecordId(abeClientInformation: AbeClientInformationInterface) : string =
         this.platformRecordIdUtil.getRecordId(abeClientInformation, this.RECORD_ID)

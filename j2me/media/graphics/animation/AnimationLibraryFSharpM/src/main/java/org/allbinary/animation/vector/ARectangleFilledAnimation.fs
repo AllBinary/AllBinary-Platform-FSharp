@@ -23,5 +23,6 @@ type ARectangleFilledAnimation =
     
     override this.paintXY(graphics: Graphics, unusedX: int, unusedY: int) : unit =
         base.paintXY(graphics, this.x, this.y)
+        ()
 
 

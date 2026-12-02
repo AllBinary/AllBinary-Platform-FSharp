@@ -62,10 +62,10 @@ type StraightMultiProjectileWeaponPart =
         let mutable next : int = -(halfWidth)
         let mutable index : int = 0
         while index < this.total do
-            sine <- (int64 (next) * this.noDecimalTrigTable.sin(int (angle)))
-            beamX <- int ((sine / int64 (this.noDecimalTrigTable.SCALE)))
-            cosine <- (int64 (next) * this.noDecimalTrigTable.cos(int (angle)))
-            beamY <- -(int ((cosine / int64 (this.noDecimalTrigTable.SCALE))))
+            sine <- (int64 (int64 (next)) * this.noDecimalTrigTable.sin(int (angle)))
+            beamX <- int ((sine / int64 (int64 (this.noDecimalTrigTable.SCALE))))
+            cosine <- (int64 (int64 (next)) * this.noDecimalTrigTable.cos(int (angle)))
+            beamY <- -(int ((cosine / int64 (int64 (this.noDecimalTrigTable.SCALE)))))
             weaponLayer <- this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, (x + beamX), (y + beamY), 0, int (angle), int (otherAngle), weaponProperties, scoreableInterface)
             allbinaryLayerManager.append(weaponLayer)
             next <- next + increment

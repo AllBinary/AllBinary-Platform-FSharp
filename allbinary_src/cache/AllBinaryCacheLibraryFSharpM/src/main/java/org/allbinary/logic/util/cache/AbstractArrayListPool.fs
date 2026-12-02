@@ -53,6 +53,7 @@ type AbstractArrayListPool =
     abstract add : cacheableInterface: CacheableInterface -> unit
     default this.add(cacheableInterface: CacheableInterface) : unit =
         ignore (this.buffers.add(cacheableInterface))
+        ()
     
     abstract addArray : cacheableInterfaces: CacheableInterface[] -> unit
     default this.addArray(cacheableInterfaces: CacheableInterface[]) : unit =

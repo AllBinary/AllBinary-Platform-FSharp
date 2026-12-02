@@ -55,6 +55,7 @@ type NumberStringHud =
         let mutable font : Font = graphics.getFont()
         this.offset <- font.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font)
         base.updateMeasurement(graphics)
+        ()
     
     abstract get : unit -> int
     default this.get() : int =
@@ -63,6 +64,7 @@ type NumberStringHud =
     abstract add : value: int -> unit
     default this.add(value: int) : unit =
         this.set((this.value + value))
+        ()
     
     abstract set : value: int -> unit
     default this.set(value: int) : unit =
@@ -75,10 +77,12 @@ type NumberStringHud =
     abstract reduce : value: int -> unit
     default this.reduce(value: int) : unit =
         this.set((this.value - value))
+        ()
     
     abstract paint : graphics: Graphics -> unit
     default this.paint(graphics: Graphics) : unit =
         base.paintDX(graphics, this.PREPEND_STRING, 0, this.PREPEND_STRING.Length, this.valueString, 0, this.valueTotalDigits, this.offset)
+        ()
     
     abstract paintXY : graphics: Graphics * x: int * y: int -> unit
     default this.paintXY(graphics: Graphics, x: int, y: int) : unit =
@@ -90,6 +94,7 @@ type NumberStringHud =
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP())
         graphics.drawChars(charArray, 0, len, x, y, 0)
         graphics.drawChars(charArray2, 0, len2, (x - this.offset), y, 0)
+        ()
     
     abstract paintThreed : graphics: Graphics -> unit
     default this.paintThreed(graphics: Graphics) : unit =

@@ -38,5 +38,6 @@ type StringLocationPaintable =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         graphics.drawString(this.value, x, y, 0)
+        ()
 
 

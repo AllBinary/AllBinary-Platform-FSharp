@@ -43,6 +43,7 @@ type TrackingEventCircularStaticPool =
     abstract init : unit -> unit
     default this.init() : unit =
         this.EVENT_POOL.initAllBinaryEventCircularPool((new TrackingEventFactory()))
+        ()
     
     abstract getNextInstance : layerInterface: AllBinaryLayer -> TrackingEvent
     default this.getNextInstance(layerInterface: AllBinaryLayer) : TrackingEvent =

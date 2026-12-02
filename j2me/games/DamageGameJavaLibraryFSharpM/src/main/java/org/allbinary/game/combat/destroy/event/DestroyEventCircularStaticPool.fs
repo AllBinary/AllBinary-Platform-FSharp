@@ -44,6 +44,7 @@ type DestroyEventCircularStaticPool =
     abstract init : combatGameCanvas: AllBinaryGameCanvas -> unit
     default this.init(combatGameCanvas: AllBinaryGameCanvas) : unit =
         this.EVENT_POOL.initAllBinaryEventCircularPool((new DestroyEventFactory(combatGameCanvas)))
+        ()
     
     abstract getInstanceForLayer : layerInterface: AllBinaryLayer -> DestroyedEvent
     default this.getInstanceForLayer(layerInterface: AllBinaryLayer) : DestroyedEvent =

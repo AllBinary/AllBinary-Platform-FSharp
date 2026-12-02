@@ -39,5 +39,6 @@ type ScrollMapEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable scrollMapEventListenerInterface : ScrollMapEventListenerInterface = ((box (eventListenerInterface) :?> ScrollMapEventListenerInterface))
         scrollMapEventListenerInterface.onMoveEvent((box (eventObject) :?> ScrollMapEvent))
+        ()
 
 

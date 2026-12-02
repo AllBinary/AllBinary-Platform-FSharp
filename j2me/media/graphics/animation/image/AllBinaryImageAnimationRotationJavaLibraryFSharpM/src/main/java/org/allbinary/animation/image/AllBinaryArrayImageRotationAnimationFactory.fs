@@ -55,6 +55,7 @@ type AllBinaryArrayImageRotationAnimationFactory =
     
     member this.init() : unit =
         this.setImageArray(ImageToRotationImageArrayUtil.getInstance().generate(this.getImage(), this.getAngleIncrement(), int (AngleFactory.getInstance().TOTAL_ANGLE)))
+        ()
     
     member this.initDXY(dx: int, dy: int) : unit =
         this.animationFactoryInitializationVisitor.dx <- dx

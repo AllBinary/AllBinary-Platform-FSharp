@@ -47,6 +47,7 @@ type CommandCurrentSelectionForm =
     override this.updateMeasurement(graphics: Graphics) : unit =
         this.updateAll(graphics, this.getAllitems())
         base.updateMeasurement(graphics)
+        ()
     
     member this.initAnimations() : unit =
         let mutable nullAnimation : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
@@ -141,20 +142,25 @@ type CommandCurrentSelectionForm =
     
     override this.delete(itemNum: int) : unit =
         base.delete(itemNum)
+        ()
     
     override this.deleteAll() : unit =
         this.initAnimations()
         base.deleteAll()
+        ()
     
     override this.insert(itemNum: int, item: ABCustomItem) : unit =
         base.insert(itemNum, item)
+        ()
     
     override this.set(itemNum: int, item: ABCustomItem) : unit =
         base.set(itemNum, item)
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
         base.paint(graphics)
+        ()
     
     override this.paintItem(graphics: Graphics, index: int, item: ABCustomItem, x: int, y: int) : int =
         this.selectedAnimationArray.[index].paintXY(graphics, x, y)

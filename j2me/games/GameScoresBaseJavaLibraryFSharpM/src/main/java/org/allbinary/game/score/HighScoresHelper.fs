@@ -40,6 +40,7 @@ type HighScoresHelper =
     override this.setHighScoresArray(highScoresArrayP: HighScores[]) : unit =
         base.setHighScoresArray(highScoresArrayP)
         this.circularIndexUtil.setSize(this.highScoresArrayP.Length)
+        ()
     
     override this.getNextHighScores() : HighScores =
         let mutable highScores : HighScores = this.highScoresArrayP.[this.circularIndexUtil.getIndex()]

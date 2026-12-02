@@ -46,14 +46,17 @@ type UpKeyEventHandlerBase =
     override this.removeAllListeners() : unit =
         this.list.clear()
         base.removeAllListeners()
+        ()
     
     override this.removeListenerSingleThreaded(eventListenerInterface: EventListenerInterface) : unit =
         ignore (this.list.remove(eventListenerInterface))
         base.removeListenerSingleThreaded(eventListenerInterface)
+        ()
     
     override this.removeListener(eventListenerInterface: EventListenerInterface) : unit =
         ignore (this.list.remove(eventListenerInterface))
         base.removeListener(eventListenerInterface)
+        ()
     
     abstract fireEventForInteger : eventObject: Integer -> unit
     default this.fireEventForInteger(eventObject: Integer) : unit =
@@ -84,6 +87,7 @@ type UpKeyEventHandlerBase =
     default this.processForInteger(eventObject: Integer, eventListenerInterface: EventListenerInterface) : unit =
         let mutable upKeyEventListenerInterface : UpKeyEventListenerInterface = (box (eventListenerInterface) :?> UpKeyEventListenerInterface)
         upKeyEventListenerInterface.onUpKeyEvent(eventObject)
+        ()
     
     override this.ToString() : string =
         let mutable stringBuffer : StringMaker = (new StringMaker())

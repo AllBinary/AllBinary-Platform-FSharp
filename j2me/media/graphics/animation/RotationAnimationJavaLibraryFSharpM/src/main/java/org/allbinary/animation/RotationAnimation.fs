@@ -57,10 +57,12 @@ type RotationAnimation =
     abstract nextRotation : unit -> unit
     default this.nextRotation() : unit =
         this.angleInfo.adjustAngle(this.circularIndexUtil.next())
+        ()
     
     abstract previousRotation : unit -> unit
     default this.previousRotation() : unit =
         this.angleInfo.adjustAngle(this.circularIndexUtil.previous())
+        ()
     
     abstract nextRotationZ : unit -> unit
     default this.nextRotationZ() : unit =
@@ -74,23 +76,28 @@ type RotationAnimation =
         this.circularIndexUtil.setIndex(index)
         let mutable newFrame : int = this.circularIndexUtil.getIndex()
         this.angleInfo.adjustAngle(newFrame)
+        ()
     
     abstract setFrameByDirection : direction: Direction -> unit
     default this.setFrameByDirection(direction: Direction) : unit =
         let mutable angle : Angle = this.directionUtil.getFrameAngle(direction)
         this.adjustFrameToAngle(angle)
+        ()
     
     abstract setFrameToAngle : angle: Angle -> unit
     default this.setFrameToAngle(angle: Angle) : unit =
         this.adjustFrameToAngle(angle)
+        ()
     
     abstract adjustFrameToAngle : angle: Angle -> unit
     default this.adjustFrameToAngle(angle: Angle) : unit =
         this.adjustFrame(angle.getValue())
+        ()
     
     abstract adjustFrame : angle: int16 -> unit
     default this.adjustFrame(angle: int16) : unit =
         this.setFrame(this.frameUtil.getFrameForAngle(angle, int (this.angleInfo.getAngleIncrementInfo().getAngleIncrement())))
+        ()
     
     override this.getFrame() : int =
         this.circularIndexUtil.getIndex()

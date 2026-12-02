@@ -73,6 +73,7 @@ type DemoGameMidlet =
         let mutable progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance()
         progressCanvas.start()
         PrimaryThreadPool.getInstance().runTask((new DemoRunnable(this)))
+        ()
     
     override this.createGame() : unit =
         let mutable CREATE_GAME : string = "createGame"
@@ -83,6 +84,7 @@ type DemoGameMidlet =
         this.setStartStateHashtable(StdUtil.getInstance().NULL_TABLE)
         PrimaryThreadPool.getInstance().runTask((new CreateGameRunnable(this, hashtable)))
         this.logUtil.putF(this.commonStrings.END, this, CREATE_GAME)
+        ()
     
     abstract isReady : unit -> bool
     default this.isReady() : bool =

@@ -85,6 +85,7 @@ type PlayerQueue =
     abstract clear : unit -> unit
     default this.clear() : unit =
         this.list.clear()
+        ()
     
     override this.ToString() : string =
         (new StringMaker()).append(PlayerQueue.TOTAL).appendint(this.list.size()).ToString()

@@ -41,5 +41,6 @@ type GameCanvasPaintHelper =
     
     override this.paint(graphics: Graphics) : unit =
         this.gameCanvas.draw(graphics)
+        ()
 
 

@@ -38,5 +38,6 @@ type KeyFactoryInitializer =
     override this.init() : unit =
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT)
         SmallIntegerSingletonFactory.getInstance().initWithRange(0x2D0, 6)
+        ()
 
 

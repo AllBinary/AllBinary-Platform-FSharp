@@ -35,6 +35,7 @@ type TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory =
     
     override this.init(level: int) : unit =
         this.initImageCache(ImageCacheFactory.getInstance(), level)
+        ()
     
     override this.initImageCache(imageCache: ImageCache, level: int) : unit =
         let mutable jflow = 0
@@ -110,6 +111,7 @@ type TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory =
             else
                 this.add(touchButtonStartResource.HINT, nullAnimationFactory)
             base.init(level)
+        ()
     
     override this.isLoadingLevel(level: int) : bool =
         let mutable jflow = 0

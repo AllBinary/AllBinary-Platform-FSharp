@@ -33,6 +33,7 @@ type GameInputLayerProcessor =
     override this.processAt(allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int) : unit =
         let mutable gameInputInterface : GameInputInterface = (box (layerInterface) :?> GameInputInterface)
         gameInputInterface.processInput(allBinaryLayerManager)
+        ()
     
     override this.isProcessorLayer(layerInterface: AllBinaryLayer) : bool =
         let mutable jflow = 0

@@ -52,10 +52,12 @@ type MotionGestureConfiguration =
     abstract addMotionGestureAction : list_: BasicArrayList * commandAction: CompleteMotionGestureInputEvent -> unit
     default this.addMotionGestureAction(list_: BasicArrayList, commandAction: CompleteMotionGestureInputEvent) : unit =
         ignore (this.activeCommands.add((new MotionGestureToMotionGestureActionAssociation(list_, commandAction))))
+        ()
     
     abstract clearMotionGestureAction : unit -> unit
     default this.clearMotionGestureAction() : unit =
         this.activeCommands.clear()
+        ()
     
     abstract getAssociateCommandActionsList : unit -> BasicArrayList
     default this.getAssociateCommandActionsList() : BasicArrayList =

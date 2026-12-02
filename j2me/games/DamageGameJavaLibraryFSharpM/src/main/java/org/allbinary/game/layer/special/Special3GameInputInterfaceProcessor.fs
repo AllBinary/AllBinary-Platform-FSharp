@@ -32,5 +32,6 @@ type Special3GameInputInterfaceProcessor =
     
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.specialGameInputInterface.special3(allbinaryLayerManager, gameKeyEvent)
+        ()
 
 

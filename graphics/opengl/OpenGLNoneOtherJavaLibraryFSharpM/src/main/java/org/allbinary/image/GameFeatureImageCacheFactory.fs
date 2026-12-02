@@ -33,8 +33,10 @@ type GameFeatureImageCacheFactory =
     
     static member init() : unit =
         ImageCacheFactory.init()
+        ()
     
     static member releaseAll() : unit =
         ImageCacheFactory.getInstance().releaseAll()
+        ()
 
 

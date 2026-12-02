@@ -46,12 +46,14 @@ type CircleFilledAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
         graphics.fillRect(x, y, this.width, this.height)
+        ()
     
     override this.getBasicColorP() : BasicColor =
         base.getBasicColorP()
     
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         base.setBasicColorP(basicColor)
+        ()
     interface ColorCompositeInterface with
         member this.getBasicColorP() : BasicColor = this.getBasicColorP()
     interface BasicColorCompositeSetterInterface with

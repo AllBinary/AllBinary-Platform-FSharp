@@ -42,6 +42,7 @@ type TsUtil =
     default this.waitFor(any: obj, timeoutMillis: int64) : unit =
         let mutable anyType : obj = (box (any))
         ignore (JR.wait(anyType, timeoutMillis))
+        ()
     
     abstract getRecord : anyType: obj * recordId: int -> sbyte[]
     default this.getRecord(anyType: obj, recordId: int) : sbyte[] =
@@ -95,5 +96,6 @@ type TsUtil =
     abstract gc : unit -> unit
     default this.gc() : unit =
         JSystem.gc()
+        ()
 
 

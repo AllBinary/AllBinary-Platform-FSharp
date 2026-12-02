@@ -39,6 +39,7 @@ type GameScrollMenuPaintable =
     
     override this.setState(state: int) : unit =
         this.setCurrentStatePaintable(this.getMainDemoStatePaintable())
+        ()
     
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =

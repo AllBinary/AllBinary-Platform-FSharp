@@ -57,5 +57,6 @@ type FileStreamFactory =
         let mutable FILEABPATH : AbPath = (new AbPath(path, fileName))
         let mutable file : AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
         ignore (file.delete())
+        ()
 
 

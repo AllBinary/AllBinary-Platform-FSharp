@@ -44,5 +44,6 @@ type SWTProcessor =
     abstract process_ : display: EclipseDisplay -> unit
     default this.process_(display: EclipseDisplay) : unit =
         ignore (display.sleep())
+        ()
 
 

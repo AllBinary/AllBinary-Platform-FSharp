@@ -163,25 +163,25 @@ type DisplayInfoSingleton =
             aLastHeight <- (aLastHeight * operatingSystemInterface.getOverScanYPercent()) / 100
         if operatingSystemInterface.isScalable() then
             if this.isPortraitWH(aLastWidth, aLastHeight) then
-                if float32 (aLastHeight) > this.scaleLargestTo then
-                    this.displayRatio <- this.scaleLargestTo / float32 (aLastHeight)
-                    this.ratio <- float32 (aLastHeight) / this.scaleLargestTo
+                if float32 (float32 (aLastHeight)) > this.scaleLargestTo then
+                    this.displayRatio <- this.scaleLargestTo / float32 (float32 (aLastHeight))
+                    this.ratio <- float32 (float32 (aLastHeight)) / this.scaleLargestTo
                     ignore (stringMaker.delete(0, stringMaker.length()))
                     this.logUtil.putF(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(this.displayRatio).ToString(), this, this.SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth <- JR.d2i(float ((float32 (aLastWidth) * this.displayRatio)))
-                    aLastHeight <- JR.d2i(float ((float32 (aLastHeight) * this.displayRatio)))
+                    aLastWidth <- JR.d2i(float ((float32 (float32 (aLastWidth)) * this.displayRatio)))
+                    aLastHeight <- JR.d2i(float ((float32 (float32 (aLastHeight)) * this.displayRatio)))
                     this.scalableListener.scale(this.ratio)
                 else
                     this.ratio <- 1.0f
                     this.scalableListener.scale(this.ratio)
             else
-                if float32 (aLastWidth) > this.scaleLargestTo then
-                    this.displayRatio <- this.scaleLargestTo / float32 (aLastWidth)
-                    this.ratio <- float32 (aLastWidth) / this.scaleLargestTo
+                if float32 (float32 (aLastWidth)) > this.scaleLargestTo then
+                    this.displayRatio <- this.scaleLargestTo / float32 (float32 (aLastWidth))
+                    this.ratio <- float32 (float32 (aLastWidth)) / this.scaleLargestTo
                     ignore (stringMaker.delete(0, stringMaker.length()))
                     this.logUtil.putF(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(this.displayRatio).ToString(), this, this.SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth <- JR.d2i(float ((float32 (aLastWidth) * this.displayRatio)))
-                    aLastHeight <- JR.d2i(float ((float32 (aLastHeight) * this.displayRatio)))
+                    aLastWidth <- JR.d2i(float ((float32 (float32 (aLastWidth)) * this.displayRatio)))
+                    aLastHeight <- JR.d2i(float ((float32 (float32 (aLastHeight)) * this.displayRatio)))
                     this.scalableListener.scale(this.ratio)
                 else
                     this.ratio <- 1.0f
@@ -200,6 +200,7 @@ type DisplayInfoSingleton =
         this.lastHalf.[this.HEIGHT] <- (this.last.[this.HEIGHT] >>> 1)
         SWTJOGLProcessor.getInstance().setCustom(aLastWidth, aLastHeight, this.ratio)
         this.add(this.SET_LAST_SIZE_METHOD_NAME)
+        ()
     
     abstract isPortraitWH : lastWidth: int * lastHeight: int -> bool
     default this.isPortraitWH(lastWidth: int, lastHeight: int) : bool =
@@ -224,6 +225,7 @@ type DisplayInfoSingleton =
         ignore (stringMaker.delete(0, stringMaker.length()))
         this.logUtil.putF(this.toStringAppend(stringMaker), this, this.FIRE_METHOD_NAME)
         ignore (this.list.add(reason))
+        ()
     
     abstract process_ : unit -> unit
     default this.process_() : unit =
@@ -271,25 +273,25 @@ type DisplayInfoSingleton =
                     aLastHeight <- (aLastHeight * operatingSystemInterface.getOverScanYPercent()) / 100
                 if operatingSystemInterface.isScalable() then
                     if this.isPortraitWH(aLastWidth, aLastHeight) then
-                        if float32 (aLastHeight) > this.scaleLargestTo then
-                            this.displayRatio <- this.scaleLargestTo / float32 (aLastHeight)
-                            this.ratio <- float32 (aLastHeight) / this.scaleLargestTo
+                        if float32 (float32 (aLastHeight)) > this.scaleLargestTo then
+                            this.displayRatio <- this.scaleLargestTo / float32 (float32 (aLastHeight))
+                            this.ratio <- float32 (float32 (aLastHeight)) / this.scaleLargestTo
                             ignore (stringMaker.delete(0, stringMaker.length()))
                             this.logUtil.putF(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(this.displayRatio).ToString(), this, this.commonStrings.UPDATE)
-                            aLastWidth <- JR.d2i(float ((float32 (aLastWidth) * this.displayRatio)))
-                            aLastHeight <- JR.d2i(float ((float32 (aLastHeight) * this.displayRatio)))
+                            aLastWidth <- JR.d2i(float ((float32 (float32 (aLastWidth)) * this.displayRatio)))
+                            aLastHeight <- JR.d2i(float ((float32 (float32 (aLastHeight)) * this.displayRatio)))
                             this.scalableListener.scale(this.ratio)
                         else
                             this.ratio <- 1.0f
                             this.scalableListener.scale(this.ratio)
                     else
-                        if float32 (aLastWidth) > this.scaleLargestTo then
-                            this.displayRatio <- this.scaleLargestTo / float32 (aLastWidth)
-                            this.ratio <- float32 (aLastWidth) / this.scaleLargestTo
+                        if float32 (float32 (aLastWidth)) > this.scaleLargestTo then
+                            this.displayRatio <- this.scaleLargestTo / float32 (float32 (aLastWidth))
+                            this.ratio <- float32 (float32 (aLastWidth)) / this.scaleLargestTo
                             ignore (stringMaker.delete(0, stringMaker.length()))
                             this.logUtil.putF(stringMaker.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(this.displayRatio).ToString(), this, this.commonStrings.UPDATE)
-                            aLastWidth <- JR.d2i(float ((float32 (aLastWidth) * this.displayRatio)))
-                            aLastHeight <- JR.d2i(float ((float32 (aLastHeight) * this.displayRatio)))
+                            aLastWidth <- JR.d2i(float ((float32 (float32 (aLastWidth)) * this.displayRatio)))
+                            aLastHeight <- JR.d2i(float ((float32 (float32 (aLastHeight)) * this.displayRatio)))
                             this.scalableListener.scale(this.ratio)
                         else
                             this.ratio <- 1.0f

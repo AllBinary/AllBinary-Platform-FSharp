@@ -37,6 +37,7 @@ type ABSystemWrapper =
     abstract arraycopy : src: obj * srcPos: int * dest: obj * destPos: int * length: int -> unit
     default this.arraycopy(src: obj, srcPos: int, dest: obj, destPos: int, length: int) : unit =
         JSystem.arraycopy(src, srcPos, dest, destPos, length)
+        ()
     
     abstract currentTimeMillis : unit -> int64
     default this.currentTimeMillis() : int64 =

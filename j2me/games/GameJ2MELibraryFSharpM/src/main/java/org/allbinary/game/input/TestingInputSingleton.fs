@@ -64,6 +64,7 @@ type TestingInputSingleton =
         this.inputProcessorArray.[Canvas.KEY_NUM7] <- (new TestingInputSingleton_jAnon5(this, testInputInterface))
         this.inputProcessorArray.[Canvas.KEY_NUM9] <- (new TestingInputSingleton_jAnon6(this, testInputInterface))
         GameInputProcessorUtil.init(this.inputProcessorArray)
+        ()
     
     abstract processInputList : allbinaryLayerManager: AllBinaryLayerManager * list_: BasicArrayList -> unit
     default this.processInputList(allbinaryLayerManager: AllBinaryLayerManager, list_: BasicArrayList) : unit =
@@ -80,9 +81,11 @@ type TestingInputSingleton =
     override this.processInput(allbinaryLayerManager: AllBinaryLayerManager) : unit =
         this.processInputList(allbinaryLayerManager, this.getGameKeyEventList())
         this.getGameKeyEventList().clear()
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.testInputPaintable.paint(graphics)
+        ()
     
     override this.implmentsGameInputInterface() : bool =
         true
@@ -106,6 +109,7 @@ type TestingInputSingleton_jAnon1 =
             ()
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.jc_testInputInterface.up()
+        ()
 
 
 [<AllowNullLiteral>]
@@ -121,6 +125,7 @@ type TestingInputSingleton_jAnon2 =
             ()
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.jc_testInputInterface.down()
+        ()
 
 
 [<AllowNullLiteral>]
@@ -136,6 +141,7 @@ type TestingInputSingleton_jAnon3 =
             ()
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.jc_testInputInterface.left()
+        ()
 
 
 [<AllowNullLiteral>]
@@ -151,6 +157,7 @@ type TestingInputSingleton_jAnon4 =
             ()
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.jc_testInputInterface.right()
+        ()
 
 
 [<AllowNullLiteral>]
@@ -166,6 +173,7 @@ type TestingInputSingleton_jAnon5 =
             ()
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.jc_testInputInterface.strafeLeft()
+        ()
 
 
 [<AllowNullLiteral>]
@@ -181,5 +189,6 @@ type TestingInputSingleton_jAnon6 =
             ()
     override this.processEvent(allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) : unit =
         this.jc_testInputInterface.strafeRight()
+        ()
 
 

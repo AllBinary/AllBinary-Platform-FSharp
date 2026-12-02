@@ -31,6 +31,7 @@ type MotionInputMappingEventListener =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onInputMappingEvent : inputMappingEvent: InputMappingEvent -> unit
     default this.onInputMappingEvent(inputMappingEvent: InputMappingEvent) : unit =

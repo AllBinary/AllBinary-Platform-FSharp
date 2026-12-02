@@ -32,5 +32,6 @@ type ColorLessVectorAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.paintVectors(graphics, x, y)
+        ()
 
 

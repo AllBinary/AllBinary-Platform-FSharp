@@ -47,6 +47,7 @@ type VirtualKeyboardEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable virtualKeyboardEventListenerInterface : VirtualKeyboardEventListenerInterface = (box (eventListenerInterface) :?> VirtualKeyboardEventListenerInterface)
         virtualKeyboardEventListenerInterface.onVirtualKeyboardEvent((box (eventObject) :?> VirtualKeyboardEvent))
+        ()
     
     abstract open_ : unit -> unit
     default this.open_() : unit =

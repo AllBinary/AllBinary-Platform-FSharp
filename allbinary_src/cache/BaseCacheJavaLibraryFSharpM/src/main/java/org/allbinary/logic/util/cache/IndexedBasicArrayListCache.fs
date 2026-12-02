@@ -57,7 +57,7 @@ type IndexedBasicArrayListCache =
     
     abstract getAt : index: int -> obj
     default this.getAt(index: int) : obj =
-        this.list.objectArray.[index]
+        box (this.list.objectArray.[index])
     
     abstract addDefault : unit -> unit
     default this.addDefault() : unit =
@@ -66,10 +66,12 @@ type IndexedBasicArrayListCache =
     abstract addObject : anyType: obj -> unit
     default this.addObject(anyType: obj) : unit =
         ignore (this.list.add(anyType))
+        ()
     
     abstract add : cacheableInterface: CacheableInterface -> unit
     default this.add(cacheableInterface: CacheableInterface) : unit =
         ignore (this.list.add(cacheableInterface))
+        ()
     
     abstract addArray : cacheableInterfaces: CacheableInterface[] -> unit
     default this.addArray(cacheableInterfaces: CacheableInterface[]) : unit =

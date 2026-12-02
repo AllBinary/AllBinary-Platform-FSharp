@@ -83,11 +83,12 @@ type OrderedObjectArrayPermutationUtil =
         JSystem.out.print(this.TOTAL_ITERATIONS_TABLE)
         JSystem.out.println(iterations)
         let mutable count : int64 = 0L
-        while count < (iterations - 1L) do
+        while count < (iterations - int64 (1L)) do
             this.getNext(data)
             ignore (visitor.visit(this))
             count <- count + 1L
         JSystem.out.println(this.FINISHED)
+        ()
     
     static member main(args: string[]) : unit =
         let mutable TOTAL : int = 7
@@ -102,5 +103,6 @@ type OrderedObjectArrayPermutationUtil =
         JSystem.out.print(ORIGINAL_DATA_LABEL)
         ignore (permutationVisitor.visit(data))
         OrderedObjectArrayPermutationUtil.getInstance().generate(data, permutationVisitor)
+        ()
 
 

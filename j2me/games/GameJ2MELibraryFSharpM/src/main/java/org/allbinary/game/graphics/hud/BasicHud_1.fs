@@ -130,6 +130,7 @@ type BasicHud_1 =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onDisplayChangeEvent : displayChangeEvent: DisplayChangeEvent -> unit
     default this.onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent) : unit =
@@ -193,6 +194,7 @@ type BasicHud_1 =
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP())
         graphics.drawString(string_, this.x, this.getY(), this.hudGraphicsPosition.getAnchor())
         graphics.drawString(string2, (this.x + offset), this.getY(), this.hudGraphicsPosition.getAnchor())
+        ()
     
     abstract paintSSOO : graphics: Graphics * string_: string * string2: string * offset: int * offset2: int -> unit
     default this.paintSSOO(graphics: Graphics, string_: string, string2: string, offset: int, offset2: int) : unit =
@@ -200,6 +202,7 @@ type BasicHud_1 =
         graphics.setColor(this.getColor())
         graphics.drawString(string_, (this.x + offset), this.getY(), this.hudGraphicsPosition.getAnchor())
         graphics.drawString(string2, (this.x + offset2), this.getY(), this.hudGraphicsPosition.getAnchor())
+        ()
     
     abstract paintDXY : graphics: Graphics * charArray: char[] * offset: int * len: int * charArray2: char[] * offset2: int * len2: int * xOffset: int * xOffset2: int -> unit
     default this.paintDXY(graphics: Graphics, charArray: char[], offset: int, len: int, charArray2: char[], offset2: int, len2: int, xOffset: int, xOffset2: int) : unit =
@@ -208,6 +211,7 @@ type BasicHud_1 =
         let mutable y : int = this.getY()
         graphics.drawChars(charArray, offset, len, (this.x + xOffset), y, this.hudGraphicsPosition.getAnchor())
         graphics.drawChars(charArray2, offset2, len2, (this.x + xOffset2), y, this.hudGraphicsPosition.getAnchor())
+        ()
     
     abstract paintDX : graphics: Graphics * charArray: char[] * offset: int * len: int * charArray2: char[] * offset2: int * len2: int * xOffset: int -> unit
     default this.paintDX(graphics: Graphics, charArray: char[], offset: int, len: int, charArray2: char[], offset2: int, len2: int, xOffset: int) : unit =
@@ -216,6 +220,7 @@ type BasicHud_1 =
         let mutable y : int = this.getY()
         graphics.drawChars(charArray, offset, len, this.x, y, this.hudGraphicsPosition.getAnchor())
         graphics.drawChars(charArray2, offset2, len2, (this.x + xOffset), y, this.hudGraphicsPosition.getAnchor())
+        ()
     
     abstract paintOffsetAndLength : graphics: Graphics * charArray: char[] * offset: int * len: int -> unit
     default this.paintOffsetAndLength(graphics: Graphics, charArray: char[], offset: int, len: int) : unit =
@@ -223,6 +228,7 @@ type BasicHud_1 =
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP())
         let mutable y : int = this.getY()
         graphics.drawChars(charArray, offset, len, this.x, y, this.hudGraphicsPosition.getAnchor())
+        ()
     
     abstract paintString : graphics: Graphics * string_: string -> unit
     default this.paintString(graphics: Graphics, string_: string) : unit =
@@ -230,6 +236,7 @@ type BasicHud_1 =
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP())
         let mutable y : int = this.getY() + this.offsetY
         graphics.drawString(string_, this.x, y, this.hudGraphicsPosition.getAnchor())
+        ()
     interface UpdateMyFontInterface with
         member this.updateMeasurement(jp0: Graphics) : unit = this.updateMeasurement(jp0)
 

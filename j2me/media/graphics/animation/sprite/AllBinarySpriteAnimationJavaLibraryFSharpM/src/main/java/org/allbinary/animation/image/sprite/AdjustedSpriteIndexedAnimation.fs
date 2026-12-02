@@ -43,13 +43,16 @@ type AdjustedSpriteIndexedAnimation =
         this.setFrame(frame)
         this.sprite.setPosition((x + this.dx), (y + this.dy))
         base.paint(graphics)
+        ()
     
     override this.paintXY(g: Graphics, x: int, y: int) : unit =
         this.sprite.setPosition((x + this.dx), (y + this.dy))
         base.paint(g)
+        ()
     
     override this.paint(g: Graphics) : unit =
         this.sprite.setPosition(this.dx, this.dy)
         base.paint(g)
+        ()
 
 

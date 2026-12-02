@@ -62,6 +62,7 @@ type BasicInputMappingHelpPaintable =
             keyInfo.[index] <- stringMaker.append(gameInputMapping.getName()).append(EQUAL).append(this.get(list_)).ToString()
             index <- index + 1
         base.setInputInfoP(keyInfo)
+        ()
     
     member this.get(keyList: BasicArrayList) : string =
         let mutable commonSeps : CommonSeps = CommonSeps.getInstance()

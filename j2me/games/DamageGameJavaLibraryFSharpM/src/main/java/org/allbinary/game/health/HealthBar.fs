@@ -45,12 +45,15 @@ type HealthBar =
     abstract onHealthChange : unit -> unit
     default this.onHealthChange() : unit =
         this.animationInterface.onHealthChange(((this.healthInterface.getHealth() * this.allbinaryLayer.getWidth()) / this.healthInterface.getMaxHealth()))
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         this.animationInterface.paintXY(graphics, 0, 0)
+        ()
     
     override this.paintThreed(graphics: Graphics) : unit =
         this.animationInterface.paintThreedXYZ(graphics, 0, 0, 0)
+        ()
     interface HealthListenerInterface with
         member this.onHealthChange() : unit = this.onHealthChange()
 

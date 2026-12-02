@@ -105,6 +105,7 @@ type Layer =
         let mutable commonStrings : CommonStrings = CommonStrings.getInstance()
         let mutable canvasStrings : CanvasStrings = CanvasStrings.getInstance()
         this.logUtil.putF(commonStrings.NOT_IMPLEMENTED, this, canvasStrings.PAINT)
+        ()
     
     abstract setLayerWidth : width: int -> unit
     default this.setLayerWidth(width: int) : unit =

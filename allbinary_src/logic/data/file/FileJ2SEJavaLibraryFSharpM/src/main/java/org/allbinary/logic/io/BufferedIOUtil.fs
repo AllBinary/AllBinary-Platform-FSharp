@@ -37,5 +37,6 @@ type BufferedIOUtil =
             ignore (tmpOut.write(line, 0, JString.length(line)))
             ignore (tmpOut.newLine())
         ignore (tmpOut.flush())
+        ()
 
 

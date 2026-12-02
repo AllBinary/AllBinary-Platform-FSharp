@@ -92,6 +92,7 @@ type ImageArrayBaseRotationAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         graphics.drawImage(this.currentImage, x, y, this.anchor)
+        ()
     
     abstract close : unit -> unit
     default this.close() : unit =
@@ -107,6 +108,7 @@ type ImageArrayBaseRotationAnimation =
             disposalUtil.disposeImage(this.originalImageArray.[index])
             index <- index + 1
         disposalUtil.disposeImage(this.currentImage)
+        ()
     
     abstract finalize : unit -> unit
     default this.finalize() : unit =
@@ -122,5 +124,6 @@ type ImageArrayBaseRotationAnimation =
             disposalUtil.disposeImage(this.originalImageArray.[index])
             index <- index + 1
         disposalUtil.disposeImage(this.currentImage)
+        ()
 
 

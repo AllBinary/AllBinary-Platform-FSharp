@@ -65,6 +65,7 @@ type SimpleTextPaintable =
         let mutable width : int = this.displayInfoSingleton.getLast().[this.displayInfoSingleton.WIDTH]
         graphics.setColor(this.getBasicColorP().intValue())
         graphics.drawString(this.text, ((width >>> 1) - this.topScoresWidth), this.fontHeight, this.anchor)
+        ()
     
     override this.setBasicColorP(basicColor: BasicColor) : unit =
         this.basicColor <- basicColor

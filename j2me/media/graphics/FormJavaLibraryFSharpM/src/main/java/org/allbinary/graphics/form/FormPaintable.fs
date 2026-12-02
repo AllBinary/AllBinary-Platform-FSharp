@@ -38,6 +38,7 @@ type FormPaintable =
     
     override this.paint(graphics: Graphics) : unit =
         this.form.paint(graphics)
+        ()
     
     abstract getForm : unit -> PaintableForm
     default this.getForm() : PaintableForm =

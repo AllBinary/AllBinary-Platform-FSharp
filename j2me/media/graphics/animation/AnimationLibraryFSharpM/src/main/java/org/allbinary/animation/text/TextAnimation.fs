@@ -57,7 +57,7 @@ type TextAnimation =
     default this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.fontHeight <- font.getHeight()
-        let mutable adjustedFontHeight : int = JR.d2i(float (-((float (this.fontHeight) * 2.00))))
+        let mutable adjustedFontHeight : int = JR.d2i(float (-((float (float (this.fontHeight)) * 2.00))))
         this.offsetY <- (if SWTJOGLProcessor.getInstance().isJOGL() then adjustedFontHeight else 0)
         this.textChangeListener.onMeasure()
         this.textChangeListener <- TextChangeListener.getInstance()
@@ -69,6 +69,7 @@ type TextAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.myFontProcessor.process_(graphics)
         this.paintXYNoUpdate(graphics, x, y)
+        ()
     
     abstract paintXYNoUpdate : graphics: Graphics * x: int * y: int -> unit
     default this.paintXYNoUpdate(graphics: Graphics, x: int, y: int) : unit =

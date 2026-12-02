@@ -47,5 +47,6 @@ type FeatureResourceInitializationUtil =
         let mutable featuredResourceFactory : FeaturedResourceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
         featuredResourceFactory.init(level)
         FeaturedResourceRelativeRelationshipFactory.getInstance().init(level)
+        ()
 
 

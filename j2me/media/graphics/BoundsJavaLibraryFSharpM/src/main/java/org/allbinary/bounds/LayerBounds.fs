@@ -51,6 +51,7 @@ type LayerBounds =
     abstract onEvent : eventObject: AllBinaryEventObject -> unit
     default this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+        ()
     
     abstract onBoundsChangeEvent : boundsChangeEvent: BoundsChangeEvent -> unit
     default this.onBoundsChangeEvent(boundsChangeEvent: BoundsChangeEvent) : unit =

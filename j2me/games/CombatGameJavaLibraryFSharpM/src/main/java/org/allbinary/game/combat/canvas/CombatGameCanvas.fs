@@ -36,10 +36,12 @@ type CombatGameCanvas =
     member this.CombatGameCanvas_init() : unit =
         DestroyEventCircularStaticPool.getInstance().init(this)
         ProgressCanvasFactory.getInstance().addNormalPortion(50, "Destroy Events")
+        ()
     
     override this.initApp(abeClientInformation: AbeClientInformationInterface) : unit =
         this.CombatGameCanvas_init()
         base.initApp(abeClientInformation)
+        ()
     
     abstract initConfigurablePortion : portion: int -> unit
     default this.initConfigurablePortion(portion: int) : unit =
@@ -70,9 +72,11 @@ type CombatGameCanvas =
         GroupLayerManagerListener.getInstance().log()
         DestroyedEventHandler.getInstance().removeAllListeners()
         this.cleanupManager()
+        ()
     
     abstract cleanupManager : unit -> unit
     default this.cleanupManager() : unit =
         this.gameLayerManager.cleanup()
+        ()
 
 

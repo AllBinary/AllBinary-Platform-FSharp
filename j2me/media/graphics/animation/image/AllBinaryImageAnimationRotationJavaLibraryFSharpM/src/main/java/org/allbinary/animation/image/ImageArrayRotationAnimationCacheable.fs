@@ -32,7 +32,7 @@ type ImageArrayRotationAnimationCacheable =
     
     abstract getKey : unit -> obj
     default this.getKey() : obj =
-        NullUtil.getInstance().NULL_OBJECT
+        box (NullUtil.getInstance().NULL_OBJECT)
     
     override this.ToString() : string =
         StringUtil.getInstance().EMPTY_STRING

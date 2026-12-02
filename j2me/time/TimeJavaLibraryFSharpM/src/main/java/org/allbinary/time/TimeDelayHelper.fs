@@ -48,7 +48,7 @@ type TimeDelayHelper =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable currentTime : int64 = JSystem.currentTimeMillis()
-        if (currentTime - this.startTime) > int64 (this.delay) then
+        if (currentTime - this.startTime) > int64 (int64 (this.delay)) then
             this.startTime <- currentTime
             jret <- true
             jflow <- 1
@@ -62,7 +62,7 @@ type TimeDelayHelper =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable currentTime : int64 = JSystem.currentTimeMillis()
-        if (currentTime - this.startTime) > int64 (delay) then
+        if (currentTime - this.startTime) > int64 (int64 (delay)) then
             this.startTime <- currentTime
             jret <- true
             jflow <- 1
@@ -75,7 +75,7 @@ type TimeDelayHelper =
     default this.isTime(currentTime: int64) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        if (currentTime - this.startTime) > int64 (this.delay) then
+        if (currentTime - this.startTime) > int64 (int64 (this.delay)) then
             this.startTime <- currentTime
             jret <- true
             jflow <- 1
@@ -88,7 +88,7 @@ type TimeDelayHelper =
     default this.isTimeWithoutReset(currentTime: int64) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        if (currentTime - this.startTime) > int64 (this.delay) then
+        if (currentTime - this.startTime) > int64 (int64 (this.delay)) then
             jret <- true
             jflow <- 1
         if jflow = 0 then
@@ -100,7 +100,7 @@ type TimeDelayHelper =
     default this.isTimeSince(delay: int, currentTime: int64) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        if (currentTime - this.startTime) > int64 (this.delay) then
+        if (currentTime - this.startTime) > int64 (int64 (this.delay)) then
             this.startTime <- currentTime
             jret <- true
             jflow <- 1
@@ -178,7 +178,7 @@ type TimeDelayHelper =
         let mutable jflow = 0
         let mutable jret : string = Unchecked.defaultof<string>
         let mutable elapsed : int64 = this.getElapsed(currentTime)
-        if elapsed > 0L then
+        if elapsed > int64 (0L) then
             let mutable commonLabels : CommonLabels = CommonLabels.getInstance()
             let mutable elapsedAsString : string = Long.toString(elapsed)
             jret <- (new StringMaker()).append(commonLabels.START).appendlong(this.startTime).append(commonLabels.CURRENT).appendlong(currentTime).append(commonLabels.ELAPSED).append(elapsedAsString).ToString()
@@ -193,7 +193,7 @@ type TimeDelayHelper =
         let mutable jret : string = Unchecked.defaultof<string>
         let mutable currentTime : int64 = JSystem.currentTimeMillis()
         let mutable elapsed : int64 = this.getElapsed(currentTime)
-        if elapsed > 0L then
+        if elapsed > int64 (0L) then
             let mutable commonLabels : CommonLabels = CommonLabels.getInstance()
             let mutable elapsedAsString : string = Long.toString(elapsed)
             jret <- (new StringMaker()).append(commonLabels.START).appendlong(this.startTime).append(commonLabels.CURRENT).appendlong(currentTime).append(commonLabels.ELAPSED).append(elapsedAsString).ToString()

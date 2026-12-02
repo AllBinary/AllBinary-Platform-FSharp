@@ -42,5 +42,6 @@ type NumberLayersSequenceAI =
             if allBinaryLayerManager.getSize() < this.numberOfLayersLeft then
                 this.setIndex(1)
         base.processAI(allBinaryLayerManager)
+        ()
 
 

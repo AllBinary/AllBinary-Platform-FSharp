@@ -32,6 +32,7 @@ type BasicArrayListPool =
     
     override this.clear() : unit =
         this.buffers.clear()
+        ()
     
     override this.remove(key: obj) : CacheableInterface =
         let mutable jflow = 0
@@ -52,6 +53,7 @@ type BasicArrayListPool =
             let mutable anyType : CacheableInterface = (box (usedList.objectArray.[index]) :?> CacheableInterface)
             ignore (this.add(anyType))
         usedList.clear()
+        ()
     
     abstract releaseUsedBackToPool : usedList: BasicArrayList -> unit
     default this.releaseUsedBackToPool(usedList: BasicArrayList) : unit =

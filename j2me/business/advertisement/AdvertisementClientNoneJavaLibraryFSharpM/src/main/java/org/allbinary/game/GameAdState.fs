@@ -42,6 +42,7 @@ type GameAdState =
     
     override this.onEvent(eventObject: AllBinaryEventObject) : unit =
         base.onEvent(eventObject)
+        ()
     interface VirtualKeyboardEventListenerInterface with
         member this.onVirtualKeyboardEvent(jp0: VirtualKeyboardEvent) : unit = this.onVirtualKeyboardEvent(jp0)
     interface EventListenerInterface with

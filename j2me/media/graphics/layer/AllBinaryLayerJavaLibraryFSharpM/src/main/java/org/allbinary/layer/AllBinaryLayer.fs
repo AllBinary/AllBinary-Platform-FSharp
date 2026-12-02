@@ -60,9 +60,11 @@ type AllBinaryLayer =
     
     override this.setPosition(x: int, y: int, z: int) : unit =
         base.setPosition(x, y, z)
+        ()
     
     override this.moveDXYZ(dx: int, dy: int, dz: int) : unit =
         base.moveDXYZ(dx, dy, dz)
+        ()
     
     override this.getXP() : int =
         base.getXP()
@@ -81,12 +83,14 @@ type AllBinaryLayer =
     
     override this.setVisible(visible: bool) : unit =
         base.setVisible(visible)
+        ()
     
     override this.isVisible() : bool =
         base.isVisible()
     
     override this.paint(graphics: Graphics) : unit =
         base.paint(graphics)
+        ()
     
     abstract onChangeEvent : layerManagerEvent: ViewPositionEvent -> unit
     default this.onChangeEvent(layerManagerEvent: ViewPositionEvent) : unit =
@@ -106,7 +110,7 @@ type AllBinaryLayer =
     
     abstract getZ2 : unit -> int
     default this.getZ2() : int =
-        int ((int64 (this.getZP()) + this.getDepth()))
+        int ((int64 (int64 (this.getZP())) + this.getDepth()))
     
     abstract getName : unit -> string
     default this.getName() : string =
@@ -195,6 +199,7 @@ type AllBinaryLayer =
         ignore (stringBuffer.append(commonSeps.SPACE))
         ignore (stringBuffer.append(commonLabels.HEIGHT_LABEL))
         ignore (stringBuffer.appendint(this.getHeight()))
+        ()
     
     override this.ToString() : string =
         let mutable stringBuffer : StringMaker = (new StringMaker())

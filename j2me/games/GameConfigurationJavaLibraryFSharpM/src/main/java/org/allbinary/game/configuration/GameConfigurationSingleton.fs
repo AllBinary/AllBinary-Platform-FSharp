@@ -54,6 +54,7 @@ type GameConfigurationSingleton =
     abstract add : gameConfiguration: GameConfiguration -> unit
     default this.add(gameConfiguration: GameConfiguration) : unit =
         ignore (this.list.add(gameConfiguration))
+        ()
     
     abstract getHashtable : unit -> ABHashtable
     default this.getHashtable() : ABHashtable =

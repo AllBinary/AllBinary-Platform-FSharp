@@ -77,6 +77,7 @@ type ApplicationConfiguration =
         else
             raise ((new JException("Invalid ShowTitleBar ActivityConfiguration")))
         this.logUtil.putF((JR.nn("Read Configuration: ") + JR.nn(this.ToString())), this, "read")
+        ()
     
     abstract write : unit -> unit
     default this.write() : unit =

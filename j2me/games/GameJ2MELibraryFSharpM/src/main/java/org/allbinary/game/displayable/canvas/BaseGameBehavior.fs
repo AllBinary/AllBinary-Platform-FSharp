@@ -38,6 +38,7 @@ type BaseGameBehavior =
     override this.init() : unit =
         let mutable gameAdState : GameAdState = GameAdStateFactory.getInstance().getCurrentInstance()
         gameAdState.playingAdState()
+        ()
     
     override this.pause(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         let mutable features : Features = Features.getInstance()
@@ -53,26 +54,34 @@ type BaseGameBehavior =
     
     override this.updateTouch(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.updateTouch2()
+        ()
     
     override this.updateScreenButtonPaintable(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.updateScreenButtonPaintable2()
+        ()
     
     override this.setGameState(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.updateGameState()
+        ()
     
     override this.removeAllGameKeyInputListeners(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.removeAllGameKeyInputListeners2()
+        ()
     
     override this.updateEndGameProcessor(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.updateEndGameProcessor2()
+        ()
     
     override this.buildGame(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.buildGame2()
+        ()
     
     override this.run(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.run2()
+        ()
     
     override this.setHighScore(abeClientInformation: AbeClientInformationInterface, allBinaryGameCanvas: AllBinaryGameCanvas, name: string, score: int64, autoSubmit: bool, isLast: bool) : unit =
         allBinaryGameCanvas.setHighScore2(abeClientInformation, name, score, autoSubmit, isLast)
+        ()
 
 

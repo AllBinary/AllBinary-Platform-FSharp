@@ -60,10 +60,12 @@ type LicenseInitInfo =
     abstract setServer : value: string * index: int -> unit
     default this.setServer(value: string, index: int) : unit =
         this.serverVector.addAt(index, value)
+        ()
     
     abstract addServer : value: string -> unit
     default this.addServer(value: string) : unit =
         ignore (this.serverVector.add(value))
+        ()
     
     abstract getServerList : unit -> BasicArrayList
     default this.getServerList() : BasicArrayList =

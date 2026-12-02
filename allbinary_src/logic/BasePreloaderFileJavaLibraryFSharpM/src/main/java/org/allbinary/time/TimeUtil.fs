@@ -44,6 +44,7 @@ type TimeUtil =
         let mutable day : int = (new Integer(dayString)).intValue()
         let mutable hour : int = (new Integer(hourString)).intValue()
         ignore (calendar.set(year, month, day, hour, 0))
+        ()
     
     abstract setCalendarWithTime : calendar: Calendar * yearString: string * monthString: string * dayString: string * hourString: string * minuteString: string * secondString: string -> unit
     default this.setCalendarWithTime(calendar: Calendar, yearString: string, monthString: string, dayString: string, hourString: string, minuteString: string, secondString: string) : unit =
@@ -54,6 +55,7 @@ type TimeUtil =
         let mutable minute : int = (new Integer(minuteString)).intValue()
         let mutable second : int = (new Integer(secondString)).intValue()
         ignore (calendar.set(year, month, day, hour, minute, second))
+        ()
     
     abstract setExpirationCalendar : calendar: Calendar * yearsString: string * monthsString: string * daysString: string * hoursString: string * minutesString: string * secondsString: string -> unit
     default this.setExpirationCalendar(calendar: Calendar, yearsString: string, monthsString: string, daysString: string, hoursString: string, minutesString: string, secondsString: string) : unit =
@@ -64,6 +66,7 @@ type TimeUtil =
         let mutable minute : int = calendar.get(Calendar.MINUTE) + (new Integer(minutesString)).intValue()
         let mutable second : int = calendar.get(Calendar.SECOND) + (new Integer(secondsString)).intValue()
         ignore (calendar.set(year, month, day, hour, minute, second))
+        ()
     
     abstract getTotalTime : yearString: string * monthString: string * dayString: string * hourString: string * minuteString: string * secondString: string -> int64
     default this.getTotalTime(yearString: string, monthString: string, dayString: string, hourString: string, minuteString: string, secondString: string) : int64 =

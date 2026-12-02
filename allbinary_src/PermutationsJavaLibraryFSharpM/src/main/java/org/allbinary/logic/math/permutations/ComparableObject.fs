@@ -43,6 +43,6 @@ type ComparableObject =
             jflow <- 1
         jret
     interface Comparable with
-        member this.compareTo(jp0: obj) : int = this.compareTo(jp0)
+        member this.compareTo(jp0: obj) : int = this.compareTo(jp0 :?> obj)
 
 

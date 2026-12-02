@@ -41,6 +41,7 @@ type BaseMenuBehavior =
     abstract initSpecialPaint : allBinaryGameCanvas: AllBinaryGameCanvas -> unit
     default this.initSpecialPaint(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =
         allBinaryGameCanvas.setNonBotPaintableP(NullPaintable.getInstance())
+        ()
     
     abstract initMenu : allBinaryGameCanvas: AllBinaryGameCanvas -> unit
     default this.initMenu(allBinaryGameCanvas: AllBinaryGameCanvas) : unit =

@@ -40,6 +40,7 @@ type ResourceRelativeRelationshipFactory =
     abstract init : level: int -> unit
     default this.init(level: int) : unit =
         this.setInitialized(true)
+        ()
     
     abstract getResourceRelativeRelationshipList : resource: string -> BasicArrayList
     default this.getResourceRelativeRelationshipList(resource: string) : BasicArrayList =
@@ -61,6 +62,7 @@ type ResourceRelativeRelationshipFactory =
             list_ <- (new BasicArrayListD())
         ignore (list_.add(hardPoint))
         ignore (this.hashtable.put(resource, list_))
+        ()
     
     abstract isLoadingLevel : level: int -> bool
     default this.isLoadingLevel(level: int) : bool =

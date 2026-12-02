@@ -37,7 +37,7 @@ type ImageArrayRotationAnimationPool =
         ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL
     
     override this.remove(key: obj) : CacheableInterface =
-        let mutable cacheableInterface : CacheableInterface = base.remove(key)
+        let mutable cacheableInterface : CacheableInterface = (box (base.remove(key)) :?> CacheableInterface)
         let mutable allBinaryImageRotationAnimationInfo : ImageArrayRotationAnimationInfo = (box (key) :?> ImageArrayRotationAnimationInfo)
         let mutable imageArrayRotationAnimationCacheable : ImageArrayRotationAnimationCacheable = ((box (cacheableInterface) :?> ImageArrayRotationAnimationCacheable))
         imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray())

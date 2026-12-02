@@ -52,9 +52,11 @@ type CaptionAnimation =
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.animationInterface.paintXY(graphics, (x + this.captionDx), (y + this.captionDy))
         this.overlayAnimationInterface.paintXY(graphics, ((x + this.captionDx) + this.dx), ((y + this.captionDy) + this.dy))
+        ()
     
     override this.paintThreedXYZ(graphics: Graphics, x: int, y: int, z: int) : unit =
         this.animationInterface.paintThreedXYZ(graphics, (x + this.captionDx), (y + this.captionDy), z)
         this.overlayAnimationInterface.paintThreedXYZ(graphics, ((x + this.captionDx) + this.dx), ((y + this.captionDy) + this.dy), z)
+        ()
 
 

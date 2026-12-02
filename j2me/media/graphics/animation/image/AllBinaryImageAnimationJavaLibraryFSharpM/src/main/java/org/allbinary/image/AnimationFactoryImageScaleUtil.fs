@@ -49,8 +49,8 @@ type AnimationFactoryImageScaleUtil =
             if ((scaleX = 1.0f) && (scaleY = 1.0f)) || ((scaleX = 0.0f) || (scaleY = 0.0f)) then
                 scaledImage <- image
             else
-                let mutable scaledWidth : int = JR.d2i(float ((scaleX * float32 (width))))
-                let mutable scaledHeight : int = JR.d2i(float ((scaleY * float32 (height))))
+                let mutable scaledWidth : int = JR.d2i(float ((scaleX * float32 (float32 (width)))))
+                let mutable scaledHeight : int = JR.d2i(float ((scaleY * float32 (float32 (height)))))
                 scaledImage <- this.imageScaleUtil.scale(image, scaledWidth, scaledHeight)
         else
             scaledImage <- image
@@ -66,8 +66,8 @@ type AnimationFactoryImageScaleUtil =
             if ((scaleX = 1.0f) && (scaleY = 1.0f)) || ((scaleX = 0.0f) || (scaleY = 0.0f)) then
                 ()
             else
-                animationFactoryInitializationVisitor.dx <- JR.d2i(float ((float32 (animationFactoryInitializationVisitor.originalDx) * scaleX)))
-                animationFactoryInitializationVisitor.dy <- JR.d2i(float ((float32 (animationFactoryInitializationVisitor.originalDy) * scaleY)))
+                animationFactoryInitializationVisitor.dx <- JR.d2i(float ((float32 (float32 (animationFactoryInitializationVisitor.originalDx)) * scaleX)))
+                animationFactoryInitializationVisitor.dy <- JR.d2i(float ((float32 (float32 (animationFactoryInitializationVisitor.originalDy)) * scaleY)))
         else
             ()
 

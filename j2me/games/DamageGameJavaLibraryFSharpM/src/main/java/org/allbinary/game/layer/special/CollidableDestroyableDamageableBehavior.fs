@@ -51,6 +51,7 @@ type CollidableDestroyableDamageableBehavior =
         let mutable ownerCollidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer = (box (ownerLayer) :?> CollidableDestroyableDamageableLayer)
         let mutable collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer = (box (collidableInterfaceCompositeInterface) :?> CollidableDestroyableDamageableLayer)
         ownerCollidableDestroyableDamageableLayer.damage(collidableDestroyableDamageableLayer.getDamage(0), 0)
+        ()
     
     override this.isCollisionInterface(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface) : bool =
         ForcedLogUtil.log("No Longer Used", this)
@@ -58,5 +59,6 @@ type CollidableDestroyableDamageableBehavior =
     
     override this.collideInterface(ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface) : unit =
         ForcedLogUtil.log("No Longer Used", this)
+        ()
 
 

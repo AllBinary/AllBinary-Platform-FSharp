@@ -51,6 +51,7 @@ type IndexedAnimation =
     default this.reset() : unit =
         this.animationBehaviorP.reset()
         this.setFrame(0)
+        ()
     
     abstract setFrame : index: int -> unit
     default this.setFrame(index: int) : unit =
@@ -97,6 +98,7 @@ type IndexedAnimation =
         this.setFrame(indexedAnimation.getFrame())
         this.setDx(indexedAnimation.getDx())
         this.setDy(indexedAnimation.getDy())
+        ()
     
     abstract getWidth : unit -> int
     default this.getWidth() : int =

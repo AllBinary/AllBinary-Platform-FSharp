@@ -38,5 +38,6 @@ type EndGamePaintable =
     
     override this.paint(graphics: Graphics) : unit =
         this.gameCanvas.paintGameOver(graphics)
+        ()
 
 

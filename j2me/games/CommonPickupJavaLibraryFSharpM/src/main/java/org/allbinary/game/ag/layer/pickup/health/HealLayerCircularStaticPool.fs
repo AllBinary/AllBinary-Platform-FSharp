@@ -41,5 +41,6 @@ type HealLayerCircularStaticPool =
         let mutable healthInterfaceCompositeInterface : HealthInterfaceCompositeInterface = (box (sourceLayerInterface) :?> HealthInterfaceCompositeInterface)
         let mutable healthInterface : HealthInterface = healthInterfaceCompositeInterface.getHealthInterface()
         healLayer.visit(healthInterface)
+        ()
 
 

@@ -65,5 +65,6 @@ type SensorGameUpdateProcessor =
     abstract setNoSensors : unit -> unit
     default this.setNoSensors() : unit =
         this.setInputSensor(NoAllBinarySensor.getInstance())
+        ()
 
 

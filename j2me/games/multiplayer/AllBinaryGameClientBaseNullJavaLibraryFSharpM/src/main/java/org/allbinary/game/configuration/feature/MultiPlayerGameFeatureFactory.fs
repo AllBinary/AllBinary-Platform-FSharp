@@ -26,5 +26,6 @@ type MultiPlayerGameFeatureFactory =
         let mutable gameCommandsFactory : GameCommandsFactory = GameCommandsFactory.getInstance()
         let mutable canvas : Canvas = (box (anyType) :?> Canvas)
         canvas.addCommand(gameCommandsFactory.QUIT_COMMAND)
+        ()
 
 

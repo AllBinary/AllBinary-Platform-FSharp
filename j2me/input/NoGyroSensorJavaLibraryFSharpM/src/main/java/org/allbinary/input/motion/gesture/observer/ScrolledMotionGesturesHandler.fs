@@ -39,5 +39,6 @@ type ScrolledMotionGesturesHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable baseMotionGestureEventListener : BaseMotionGestureEventListener = (box (eventListenerInterface) :?> BaseMotionGestureEventListener)
         baseMotionGestureEventListener.onScrolledMotionGestureEvent((box (eventObject) :?> MotionGestureEvent))
+        ()
 
 

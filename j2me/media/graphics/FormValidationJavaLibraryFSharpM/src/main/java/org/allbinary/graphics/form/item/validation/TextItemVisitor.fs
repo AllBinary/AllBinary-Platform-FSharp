@@ -35,10 +35,10 @@ type TextItemVisitor =
         let mutable jret : obj = Unchecked.defaultof<obj>
         let mutable value : string = (box (anyType) :?> string)
         if JString.length(value) < 2 then
-            jret <- BooleanFactory.getInstance().TRUE
+            jret <- box (BooleanFactory.getInstance().TRUE)
             jflow <- 1
         else
-            jret <- BooleanFactory.getInstance().FALSE
+            jret <- box (BooleanFactory.getInstance().FALSE)
             jflow <- 1
         jret
 

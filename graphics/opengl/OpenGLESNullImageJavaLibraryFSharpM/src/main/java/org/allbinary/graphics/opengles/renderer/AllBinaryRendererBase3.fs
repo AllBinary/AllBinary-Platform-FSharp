@@ -44,5 +44,6 @@ type AllBinaryRendererBase3 =
     abstract add : image: Image -> unit
     default this.add(image: Image) : unit =
         ignore (this.list.add(image))
+        ()
 
 

@@ -105,7 +105,7 @@ show_errors() {
     local errors="$1"
     local joined="$2"
     local map="$3"
-    echo "$errors" | grep -E ': error ' | head -${FSHARP_ERROR_LINES:-60} | perl -e '
+    echo "$errors" | grep -E '(^|[: ])error [A-Z]*[0-9]+' | head -${FSHARP_ERROR_LINES:-60} | perl -e '
         my ($joined, $map) = @ARGV;
         my %where;
         open(my $in, "<", $map) or die;
@@ -118,6 +118,13 @@ show_errors() {
     ' "$joined" "$map"
 }
 
+# True when the compiler output has an error line. Some fsc errors have no file(line,col) prefix (FS0193 "compilation
+# unit ... did not contain", FS2011 assembly loads...): any "error FS<n>" line counts, not only ": error " ones.
+compiler_failed() {
+    local pattern='(^|[[:space:]:])error [A-Z]*[0-9]+'
+    [[ "$1" =~ $pattern ]]
+}
+
 # The runtime library, compiled once for each runtime content
 runtime_joined="$short_tree/AllBinaryJava.fs"
 join_files "$runtime_dir" "$runtime_joined" "$short_tree/runtime.map"
@@ -127,7 +134,8 @@ runtime_dll="$runtime_cache/AllBinaryJava.dll"
 if [ ! -f "$runtime_dll" ]; then
     mkdir -p "$runtime_cache"
     runtime_output="$(compile "$short_tree/AllBinaryJava.dll" "$(cygpath -m "$runtime_joined")")"
-    if [ ! -f "$short_tree/AllBinaryJava.dll" ]; then
+    runtime_status=$?
+    if [ "$runtime_status" != "0" ] || [ ! -f "$short_tree/AllBinaryJava.dll" ] || compiler_failed "$runtime_output"; then
         show_errors "$runtime_output" "$runtime_joined" "$short_tree/runtime.map"
         echo "F# runtime build failed: $runtime_dir" >&2
         exit 1
@@ -263,9 +271,12 @@ fi
 project_joined="$short_tree/$artifact.fs"
 join_files "$source_dir" "$project_joined" "$short_tree/project.map"
 output="$(compile "$short_tree/$own_group.dll" "${references[@]}" "$(cygpath -m "$project_joined")")"
+compile_status=$?
 cp "$project_joined" "$short_tree/project.map" "$object_dir/" 2>/dev/null
 [ -f "$short_tree/$own_group.dll" ] && [ "$own_group" != "$artifact" ] && mv "$short_tree/$own_group.dll" "$short_tree/$artifact.dll"
-if [ -f "$short_tree/$artifact.dll" ]; then
+# A library counts only when fsc exited 0 and printed no error line (an error without file:line, such as FS0193, must
+# fail the module too, not show "F# errors: 0")
+if [ "$compile_status" = "0" ] && [ -f "$short_tree/$artifact.dll" ] && ! compiler_failed "$output"; then
     # The libraries this one was compiled with go into the jar too: a project that uses this library needs the libraries
     # of the types in its signatures, also the ones of optional Maven dependencies (not transitive)
     if [ -d "$dep_libs" ]; then
@@ -278,7 +289,7 @@ if [ -f "$short_tree/$artifact.dll" ]; then
     exit 0
 fi
 show_errors "$output" "$project_joined" "$short_tree/project.map"
-echo "F# errors: $(echo "$output" | grep -c ': error ')"
+echo "F# errors: $(echo "$output" | grep -cE '(^|[: ])error [A-Z]*[0-9]+') (fsc exit $compile_status)"
 echo "F# build failed: $artifact" >&2
 if [ "$fail_on_error" = "true" ]; then
     exit 1

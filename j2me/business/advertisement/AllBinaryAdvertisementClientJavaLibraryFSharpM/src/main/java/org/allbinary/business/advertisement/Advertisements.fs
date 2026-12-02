@@ -95,5 +95,6 @@ type Advertisements =
     default this.stopAll() : unit =
         this.stopAllBanner()
         this.stopAllPage()
+        ()
 
 

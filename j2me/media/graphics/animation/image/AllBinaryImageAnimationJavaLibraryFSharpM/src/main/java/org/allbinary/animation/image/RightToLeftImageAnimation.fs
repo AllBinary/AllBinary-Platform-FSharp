@@ -46,14 +46,17 @@ type RightToLeftImageAnimation =
     override this.nextFrame() : unit =
         base.previousFrame()
         this.update()
+        ()
     
     override this.previousFrame() : unit =
         base.nextFrame()
         this.update()
+        ()
     
     override this.setFrame(index: int) : unit =
         base.setFrame(index)
         this.update()
+        ()
     
     member this.update() : unit =
         this.startWidth <- (this.getDrawWidth() * this.getFrame()) / this.getSize()
@@ -61,5 +64,6 @@ type RightToLeftImageAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         graphics.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, (x + this.startWidth), y, this.anchor)
+        ()
 
 

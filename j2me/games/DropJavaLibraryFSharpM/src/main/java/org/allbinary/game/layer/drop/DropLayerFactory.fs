@@ -43,6 +43,7 @@ type DropLayerFactory =
     abstract clear : unit -> unit
     default this.clear() : unit =
         this.list.clear()
+        ()
     
     static member getInstance() : DropLayerFactory =
         DropLayerFactory.DROP_LAYER_FACTORY
@@ -58,6 +59,7 @@ type DropLayerFactory =
     abstract add : layerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface -> unit
     default this.add(layerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface) : unit =
         ignore (this.list.add(layerInterfaceFactoryInterface))
+        ()
     
     abstract getList : unit -> BasicArrayList
     default this.getList() : BasicArrayList =

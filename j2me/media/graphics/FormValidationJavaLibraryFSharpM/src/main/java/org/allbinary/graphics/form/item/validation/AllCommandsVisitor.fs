@@ -31,6 +31,6 @@ type AllCommandsVisitor =
         { inherit Visitor() }
     
     override this.visit(anyType: obj) : obj =
-        BooleanFactory.getInstance().TRUE
+        box (BooleanFactory.getInstance().TRUE)
 
 

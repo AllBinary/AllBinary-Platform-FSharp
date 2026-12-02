@@ -57,6 +57,7 @@ type InputMapping =
     default this.removeAll() : unit =
         this.hashtable.clear()
         this.mappedList.clear()
+        ()
     
     abstract remove : input: Input * mappedToInput: Input -> unit
     default this.remove(input: Input, mappedToInput: Input) : unit =

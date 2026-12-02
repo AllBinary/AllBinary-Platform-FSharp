@@ -53,16 +53,16 @@ type BasicColor =
             tempValue <- value
         let mutable alphaInt : int = ((tempValue >>> 24) &&& 255)
         this.alpha <- int16 (alphaInt)
-        this.alphaComponent <- (float32 (alphaInt)) / 255.0f
+        this.alphaComponent <- (float32 (alphaInt)) / float32 (255.0f)
         let mutable redInt : int = ((tempValue >>> 16) &&& 255)
         this.red <- int16 (redInt)
-        this.redComponent <- (float32 (redInt)) / 255.0f
+        this.redComponent <- (float32 (redInt)) / float32 (255.0f)
         let mutable greenInt : int = ((tempValue >>> 8) &&& 255)
         this.green <- int16 (greenInt)
-        this.greenComponent <- (float32 (greenInt)) / 255.0f
+        this.greenComponent <- (float32 (greenInt)) / float32 (255.0f)
         let mutable blueInt : int = ((tempValue) &&& 255)
         this.blue <- int16 (blueInt)
-        this.blueComponent <- (float32 (blueInt)) / 255.0f
+        this.blueComponent <- (float32 (blueInt)) / float32 (255.0f)
         this.value <- tempValue
         ()
     

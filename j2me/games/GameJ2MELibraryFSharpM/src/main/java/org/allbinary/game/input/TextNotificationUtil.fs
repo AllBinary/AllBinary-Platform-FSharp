@@ -48,20 +48,24 @@ type TextNotificationUtil =
     default this.fireError(message: string) : unit =
         ignore (PrimaryPlayerQueueFactory.getInstance().add(ErrorSound.getInstance()))
         this.fire(message)
+        ()
     
     abstract fireNew : message: string -> unit
     default this.fireNew(message: string) : unit =
         ignore (PrimaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance()))
         this.fire(message)
+        ()
     
     abstract fireSuccess : message: string -> unit
     default this.fireSuccess(message: string) : unit =
         ignore (PrimaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance()))
         this.fire(message)
+        ()
     
     abstract fire : message: string -> unit
     default this.fire(message: string) : unit =
         let mutable gameNotificationEvent : GameNotificationEvent = (new GameNotificationEvent(this, message, this.TWO, BasicColorFactory.getInstance().RED, this.FALSE))
         this.gameNotificationEventHandler.fireEvent(gameNotificationEvent)
+        ()
 
 

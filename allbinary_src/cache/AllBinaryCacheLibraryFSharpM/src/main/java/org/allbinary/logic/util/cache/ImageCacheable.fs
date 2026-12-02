@@ -37,7 +37,7 @@ type ImageCacheable =
     
     abstract getKey : unit -> obj
     default this.getKey() : obj =
-        this.name
+        box (this.name)
     
     override this.ToString() : string =
         this.name

@@ -85,6 +85,7 @@ type WeaponLayer =
         this.initDamage <- weaponProperties.getDamage()
         this.setDestroyed(false)
         this.movement.init(weaponProperties.getSpeed(), angle, otherAngle)
+        ()
     
     abstract setGroupInterfaces : unit -> unit
     default this.setGroupInterfaces() : unit =
@@ -123,6 +124,7 @@ type WeaponLayer =
     abstract givePoints : total: int -> unit
     default this.givePoints(total: int) : unit =
         this.scoreableInterface.addPoints((GameConfigurationUtil.getInstance().getCompetitionValue() * total))
+        ()
     
     abstract isExhausted : unit -> bool
     default this.isExhausted() : bool =
@@ -191,10 +193,12 @@ type WeaponLayer =
     override this.paint(graphics: Graphics) : unit =
         let mutable viewPosition : ViewPositionBase = this.getViewPosition()
         this.animationInterface.paintXY(graphics, (viewPosition.getX() - this.getHalfWidth()), (viewPosition.getY() - this.getHalfHeight()))
+        ()
     
     override this.paintThreed(graphics: Graphics) : unit =
         let mutable viewPosition : ViewPositionBase = this.getViewPosition()
         this.animationInterface.paintThreedXYZ(graphics, (viewPosition.getX() - this.getHalfWidth()), (viewPosition.getY() - this.getHalfHeight()), (viewPosition.getZ() - this.getHalfDepth()))
+        ()
     
     abstract getMovement : unit -> Movement
     default this.getMovement() : Movement =
@@ -226,6 +230,7 @@ type WeaponLayer =
     
     override this.set(gl: GL) : unit =
         this.initAnimationInterface.set(gl)
+        ()
     interface TickableInterface with
         member this.processTick(jp0: AllBinaryLayerManager) : unit = this.processTick(jp0)
     interface NamedInterface with

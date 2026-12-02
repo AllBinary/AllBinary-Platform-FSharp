@@ -38,5 +38,6 @@ type SWTRunnableProcessor =
     
     override this.process_(display: EclipseDisplay) : unit =
         ignore (this.runnable.run())
+        ()
 
 

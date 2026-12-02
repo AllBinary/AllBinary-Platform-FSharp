@@ -43,5 +43,6 @@ type PointsLayer =
     abstract visit : scoreableInterface: ScoreableInterface -> unit
     default this.visit(scoreableInterface: ScoreableInterface) : unit =
         scoreableInterface.addPoints(this.points)
+        ()
 
 

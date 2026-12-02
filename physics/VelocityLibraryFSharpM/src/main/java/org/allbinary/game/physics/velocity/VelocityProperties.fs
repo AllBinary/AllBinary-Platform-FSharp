@@ -60,26 +60,32 @@ type VelocityProperties =
     abstract limitMaxXYForwardVelocity : unit -> unit
     default this.limitMaxXYForwardVelocity() : unit =
         this.limitMaxXYVelocity(this.getMaxForwardVelocity())
+        ()
     
     abstract limitMaxXYReverseVelocity : unit -> unit
     default this.limitMaxXYReverseVelocity() : unit =
         this.limitMaxXYVelocity(this.getMaxReverseVelocity())
+        ()
     
     abstract limitMaxYForwardVelocity : unit -> unit
     default this.limitMaxYForwardVelocity() : unit =
         this.limitMaxYVelocity(this.getMaxForwardVelocity())
+        ()
     
     abstract limitMaxYReverseVelocity : unit -> unit
     default this.limitMaxYReverseVelocity() : unit =
         this.limitMaxYVelocity(this.getMaxReverseVelocity())
+        ()
     
     abstract limitMaxXForwardVelocity : unit -> unit
     default this.limitMaxXForwardVelocity() : unit =
         this.limitMaxXVelocity(this.getMaxForwardVelocity())
+        ()
     
     abstract limitMaxXReverseVelocity : unit -> unit
     default this.limitMaxXReverseVelocity() : unit =
         this.limitMaxXVelocity(this.getMaxReverseVelocity())
+        ()
     
     abstract isOverXYMaxForwardVelocity : unit -> bool
     default this.isOverXYMaxForwardVelocity() : bool =
@@ -93,51 +99,54 @@ type VelocityProperties =
     default this.limitXYToForwardAndReverseMaxVelocity() : unit =
         this.limitMaxXYForwardVelocity()
         this.limitMaxXYReverseVelocity()
+        ()
     
     abstract limitMaxXYVelocity : maxVelocity: int -> unit
     default this.limitMaxXYVelocity(maxVelocity: int) : unit =
         this.limitMaxXVelocity(maxVelocity)
         this.limitMaxYVelocity(maxVelocity)
+        ()
     
     abstract limitMaxPositiveYVelocity : maxVelocity: int -> unit
     default this.limitMaxPositiveYVelocity(maxVelocity: int) : unit =
-        if this.velocityYBasicDecimal.getUnscaled() > int64 (maxVelocity) then
+        if this.velocityYBasicDecimal.getUnscaled() > int64 (int64 (maxVelocity)) then
             this.velocityYBasicDecimal.setint(maxVelocity)
     
     abstract limitMaxNegativeYVelocity : maxVelocity: int -> unit
     default this.limitMaxNegativeYVelocity(maxVelocity: int) : unit =
-        if this.velocityYBasicDecimal.getUnscaled() < (int64 (-(maxVelocity))) then
+        if this.velocityYBasicDecimal.getUnscaled() < int64 (int64 (-(maxVelocity))) then
             this.velocityYBasicDecimal.setint(-(maxVelocity))
     
     abstract limitMaxYVelocity : maxVelocity: int -> unit
     default this.limitMaxYVelocity(maxVelocity: int) : unit =
         this.limitMaxPositiveYVelocity(maxVelocity)
         this.limitMaxNegativeYVelocity(maxVelocity)
+        ()
     
     abstract limitMaxXVelocity : maxVelocity: int -> unit
     default this.limitMaxXVelocity(maxVelocity: int) : unit =
-        if this.velocityXBasicDecimal.getUnscaled() > int64 (maxVelocity) then
+        if this.velocityXBasicDecimal.getUnscaled() > int64 (int64 (maxVelocity)) then
             this.velocityXBasicDecimal.setint(maxVelocity)
-        if this.velocityXBasicDecimal.getUnscaled() < (int64 (-(maxVelocity))) then
+        if this.velocityXBasicDecimal.getUnscaled() < int64 (int64 (-(maxVelocity))) then
             this.velocityXBasicDecimal.setint(-(maxVelocity))
     
     abstract isOverXYMaxVelocity : maxVelocity: int -> bool
     default this.isOverXYMaxVelocity(maxVelocity: int) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        if this.velocityXBasicDecimal.getUnscaled() > int64 (maxVelocity) then
+        if this.velocityXBasicDecimal.getUnscaled() > int64 (int64 (maxVelocity)) then
             jret <- true
             jflow <- 1
         if jflow = 0 then
-            if this.velocityXBasicDecimal.getUnscaled() < (int64 (-(maxVelocity))) then
+            if this.velocityXBasicDecimal.getUnscaled() < int64 (int64 (-(maxVelocity))) then
                 jret <- true
                 jflow <- 1
             if jflow = 0 then
-                if this.velocityYBasicDecimal.getUnscaled() > int64 (maxVelocity) then
+                if this.velocityYBasicDecimal.getUnscaled() > int64 (int64 (maxVelocity)) then
                     jret <- true
                     jflow <- 1
                 if jflow = 0 then
-                    if this.velocityYBasicDecimal.getUnscaled() < (int64 (-(maxVelocity))) then
+                    if this.velocityYBasicDecimal.getUnscaled() < int64 (int64 (-(maxVelocity))) then
                         jret <- true
                         jflow <- 1
                     if jflow = 0 then
@@ -148,10 +157,12 @@ type VelocityProperties =
     override this.setVelocityi(magnitude: int64, angle: int, otherAngle: int) : unit =
         base.setVelocityi(magnitude, angle, otherAngle)
         this.limitXYToForwardAndReverseMaxVelocity()
+        ()
     
     override this.addVelocityi(magnitude: int64, angle: int, otherAngle: int) : unit =
         base.addVelocityi(magnitude, angle, otherAngle)
         this.limitXYToForwardAndReverseMaxVelocity()
+        ()
     interface VelocityInterface with
         member this.getMaxForwardVelocity() : int = this.getMaxForwardVelocity()
         member this.getMaxReverseVelocity() : int = this.getMaxReverseVelocity()

@@ -67,7 +67,7 @@ type AbFile =
     
     abstract getParentFile : unit -> obj
     default this.getParentFile() : obj =
-        this.file.getParentFile()
+        box (this.file.getParentFile())
     
     abstract getPath : unit -> string
     default this.getPath() : string =
@@ -83,7 +83,7 @@ type AbFile =
     
     abstract getAbsoluteFile : unit -> obj
     default this.getAbsoluteFile() : obj =
-        this.file.getAbsoluteFile()
+        box (this.file.getAbsoluteFile())
     
     abstract getCanonicalPath : unit -> string
     default this.getCanonicalPath() : string =
@@ -91,7 +91,7 @@ type AbFile =
     
     abstract getCanonicalFile : unit -> obj
     default this.getCanonicalFile() : obj =
-        this.file.getCanonicalFile()
+        box (this.file.getCanonicalFile())
     
     abstract toURI : unit -> URI
     default this.toURI() : URI =
@@ -140,6 +140,7 @@ type AbFile =
     abstract deleteOnExit : unit -> unit
     default this.deleteOnExit() : unit =
         this.file.deleteOnExit()
+        ()
     
     abstract list : unit -> string[]
     default this.list() : string[] =

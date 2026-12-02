@@ -81,10 +81,12 @@ type BasicEventHandler =
     abstract removeListenerSingleThreaded : eventListenerInterface: EventListenerInterface -> unit
     default this.removeListenerSingleThreaded(eventListenerInterface: EventListenerInterface) : unit =
         ignore (this.eventListenerInterfaceList.remove(eventListenerInterface))
+        ()
     
     abstract removeListener : eventListenerInterface: EventListenerInterface -> unit
     default this.removeListener(eventListenerInterface: EventListenerInterface) : unit =
         ignore (this.eventListenerInterfaceList.remove(eventListenerInterface))
+        ()
     
     abstract fireEvent : eventObject: AllBinaryEventObject -> unit
     default this.fireEvent(eventObject: AllBinaryEventObject) : unit =
@@ -104,6 +106,7 @@ type BasicEventHandler =
     abstract process_ : eventObject: AllBinaryEventObject * eventListenerInterface: EventListenerInterface -> unit
     default this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         eventListenerInterface.onEvent(eventObject)
+        ()
     
     abstract getEventListenerInterfaceListP : unit -> BasicArrayList
     default this.getEventListenerInterfaceListP() : BasicArrayList =

@@ -82,13 +82,16 @@ type NullGameCanvas =
     
     override this.pause() : unit =
         this.setPaused(true)
+        ()
     
     override this.unPause() : unit =
         this.setPaused(false)
+        ()
     
     override this.initCommands(cmdListener: CommandListener) : unit =
         this.removeAllCommands()
         this.setCommandListener(cmdListener)
+        ()
     
     override this.buildGameInit(isProgress: bool) : unit =
         ()

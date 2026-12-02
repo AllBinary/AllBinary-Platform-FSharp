@@ -37,5 +37,6 @@ type FontDebugFactory =
     abstract setFont : font: Font * graphics: Graphics -> unit
     default this.setFont(font: Font, graphics: Graphics) : unit =
         graphics.setFont(font)
+        ()
 
 

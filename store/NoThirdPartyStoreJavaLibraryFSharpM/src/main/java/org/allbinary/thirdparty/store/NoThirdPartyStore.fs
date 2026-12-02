@@ -32,5 +32,6 @@ type NoThirdPartyStore =
     
     override this.authorize(clientInformationInterface: AbeClientInformationInterface) : unit =
         this.setAuthorized(true)
+        ()
 
 

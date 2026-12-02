@@ -38,5 +38,6 @@ type ProgressPaintable =
     
     override this.paint(graphics: Graphics) : unit =
         this.progressCanvas.paint2(graphics)
+        ()
 
 

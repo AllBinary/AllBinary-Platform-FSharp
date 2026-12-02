@@ -39,5 +39,6 @@ type BasicGravityConstantVelocityMovement =
     override this.process_(layer: AllBinaryGameLayer) : unit =
         base.process_(layer)
         this.gravityUtil.process_(this.getVelocityProperties(), this.gravityUtil.GAME_GRAVITY_VELOCITY)
+        ()
 
 

@@ -52,6 +52,7 @@ type ImageArraySpecialAnimation =
     abstract setLastFrame : unit -> unit
     default this.setLastFrame() : unit =
         this.circularIndexUtil.setIndex((this.circularIndexUtil.getSize() - 1))
+        ()
     
     override this.reset() : unit =
         this.setFrame((this.getSize() - 1))
@@ -82,6 +83,7 @@ type ImageArraySpecialAnimation =
         x <- DisplayInfoSingleton.getInstance().getLastHalfWidth() - (this.getImage(this.circularIndexUtil.getIndex()).getWidth() >>> 1)
         y <- 5
         base.paintXY(graphics, x, y)
+        ()
     interface SpecialAnimationInterface with
         member this.setLastFrame() : unit = this.setLastFrame()
         member this.isComplete() : bool = this.isComplete()

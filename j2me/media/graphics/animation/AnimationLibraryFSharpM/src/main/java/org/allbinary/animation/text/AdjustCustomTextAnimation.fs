@@ -53,5 +53,6 @@ type AdjustCustomTextAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         base.paintXY(graphics, (x + this.dx), (y + this.dy))
+        ()
 
 

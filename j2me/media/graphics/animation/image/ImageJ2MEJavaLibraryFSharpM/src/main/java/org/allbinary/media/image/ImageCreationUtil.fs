@@ -42,7 +42,7 @@ type ImageCreationUtil =
     
     abstract createImage : width: int * height: int * maxScaleX: float32 * maxScaleY: float32 -> Image
     default this.createImage(width: int, height: int, maxScaleX: float32, maxScaleY: float32) : Image =
-        let mutable image : Image = GameFeatureImageCacheFactory.getInstance().get(JR.getClass(this), (JR.d2i(float ((float32 (width) * maxScaleX))) + 1), (JR.d2i(float ((float32 (height) * maxScaleY))) + 1))
+        let mutable image : Image = GameFeatureImageCacheFactory.getInstance().get(JR.getClass(this), (JR.d2i(float ((float32 (float32 (width)) * maxScaleX))) + 1), (JR.d2i(float ((float32 (float32 (height)) * maxScaleY))) + 1))
         image
 
 

@@ -61,6 +61,7 @@ type HorizontaRotationManeuverAI =
         rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue())
         let mutable allbinaryLayer : AllBinaryLayer = this.getOwnerLayerInterface()
         allbinaryLayer.setPosition(allbinaryLayer.getXP(), 1, allbinaryLayer.getZP())
+        ()
     
     override this.processAI(allBinaryLayerManager: AllBinaryLayerManager) : unit =
         let mutable rotationAnimationInterface : RotationAnimationInterface = ((box (this.rotationAnimationInterface) :?> RotationAnimationInterface))
@@ -112,6 +113,7 @@ type HorizontaRotationManeuverAI =
         else
             y <- y + (ownerLayerInterface.getHeight() + 1)
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
+        ()
     
     override this.getId() : int =
         ArtificialIntelligence.AI_ID

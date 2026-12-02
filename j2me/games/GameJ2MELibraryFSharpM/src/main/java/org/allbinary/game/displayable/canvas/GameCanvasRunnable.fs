@@ -59,5 +59,6 @@ type GameCanvasRunnable =
     
     override this.processLoopSleep() : unit =
         this.allBinaryGameCanvas.processLoopSleep()
+        ()
 
 

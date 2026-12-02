@@ -45,11 +45,13 @@ type AllBinaryMediaManager =
         logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
         ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
         (new Sounds(soundsFactoryInterface)).init()
+        ()
     
     static member shutdown(soundsFactoryInterface: SoundsFactoryInterface) : unit =
         (new Sounds(soundsFactoryInterface)).stopAll()
         (new Sounds(soundsFactoryInterface)).closeAll()
         TsUtil.getInstance().gc()
+        ()
     
     static member createPlayer(resource: string) : Player =
         let mutable jflow = 0

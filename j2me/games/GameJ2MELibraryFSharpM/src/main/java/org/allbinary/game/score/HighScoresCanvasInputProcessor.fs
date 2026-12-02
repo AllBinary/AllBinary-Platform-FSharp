@@ -48,14 +48,17 @@ type HighScoresCanvasInputProcessor =
     override this.onPressGameKeyEvent(gameKeyEvent: GameKeyEvent) : unit =
         base.onPressGameKeyEvent(gameKeyEvent)
         this.update()
+        ()
     
     override this.onDownGameKeyEvent(gameKeyEvent: GameKeyEvent) : unit =
         base.onDownGameKeyEvent(gameKeyEvent)
         this.update()
+        ()
     
     override this.onUpGameKeyEvent(gameKeyEvent: GameKeyEvent) : unit =
         base.onUpGameKeyEvent(gameKeyEvent)
         this.update()
+        ()
     
     abstract paint : graphics: Graphics -> unit
     default this.paint(graphics: Graphics) : unit =

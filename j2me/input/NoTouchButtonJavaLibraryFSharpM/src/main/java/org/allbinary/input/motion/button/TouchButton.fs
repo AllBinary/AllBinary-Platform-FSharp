@@ -61,6 +61,7 @@ type TouchButton =
     
     override this.paint(graphics: Graphics) : unit =
         this.animationInterface.paintXY(graphics, this.animationX, this.animationY)
+        ()
     
     abstract updateRectangle : unit -> unit
     default this.updateRectangle() : unit =

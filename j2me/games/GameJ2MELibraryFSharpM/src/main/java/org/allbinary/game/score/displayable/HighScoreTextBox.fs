@@ -57,11 +57,13 @@ type HighScoreTextBox =
         PostGameCommandFactory.getInstance().addCommands(this)
         this.addCommand(HighScoreUtil.SUBMIT_TEXTBOX_COMMAND)
         this.setCommandListener(cmdListener)
+        ()
     
     override this.open_() : unit =
         this.virtualKeyboardEventHandler.open_()
         this.paintable <- NullPaintable.getInstance()
         base.open_()
+        ()
     
     override this.close() : unit =
         this.virtualKeyboardEventHandler.close()
@@ -76,21 +78,26 @@ type HighScoreTextBox =
             ()
         this.paintable <- NullPaintable.getInstance()
         this.repaintBehavior.onChangeRepaint(this)
+        ()
     
     override this.update() : unit =
         let mutable name : string = this.getTextFieldItem().getString()
         this.highScoreUtil.update(name)
         base.update()
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         base.paint(graphics)
         ignore (this.paintable.paint(graphics))
+        ()
     
     abstract saveHighScore : unit -> unit
     default this.saveHighScore() : unit =
         this.highScoreUtil.saveHighScore()
+        ()
     
     override this.submit() : unit =
         this.highScoreUtil.submit(this)
+        ()
 
 

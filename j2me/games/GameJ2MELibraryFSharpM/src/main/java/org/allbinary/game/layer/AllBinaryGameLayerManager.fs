@@ -102,6 +102,7 @@ type AllBinaryGameLayerManager =
             layerProcessorInterfaceArray.[index] <- (box (list_.objectArray.[index]) :?> LayerProcessor)
             index <- index + 1
         this.setLayerProcessorArray(layerProcessorInterfaceArray)
+        ()
     
     abstract setPlayerGameInputCompositeInterface : playerGameInputCompositeInterface: PlayerGameInputCompositeInterface -> unit
     default this.setPlayerGameInputCompositeInterface(playerGameInputCompositeInterface: PlayerGameInputCompositeInterface) : unit =

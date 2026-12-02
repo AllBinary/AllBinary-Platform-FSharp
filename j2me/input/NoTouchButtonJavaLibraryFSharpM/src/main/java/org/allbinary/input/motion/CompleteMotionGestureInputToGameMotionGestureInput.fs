@@ -43,5 +43,6 @@ type CompleteMotionGestureInputToGameMotionGestureInput =
     abstract init : unit -> unit
     default this.init() : unit =
         PreLogUtil.put("No Touch Button = No Compound Motion Gestures", this, this.commonStrings.INIT)
+        ()
 
 

@@ -83,7 +83,7 @@ type GameFeatureFormUtil =
         let mutable size : int = form.size()
         let mutable index : int = 0
         while index < size do
-            let mutable item : LcduiItem = form.get(index)
+            let mutable item : LcduiItem = (box (form.get(index)) :?> LcduiItem)
             if (box (item) :? GameConfigurationGauge) then
                 GameConfigurationUtil.getInstance().setDefault((box (item) :?> GameConfigurationGauge))
             elif (box (item) :? ChoiceGroup) then

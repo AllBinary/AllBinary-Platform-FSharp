@@ -80,5 +80,6 @@ type LurchAI =
         else
             y <- y + (ownerLayerInterface.getHeight() + 1)
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
+        ()
 
 

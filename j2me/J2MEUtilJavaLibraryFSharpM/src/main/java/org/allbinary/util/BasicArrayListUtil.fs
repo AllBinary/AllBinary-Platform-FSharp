@@ -47,7 +47,7 @@ type BasicArrayListUtil =
     abstract getRandom : list_: BasicArrayList -> obj
     default this.getRandom(list_: BasicArrayList) : obj =
         let mutable i_random : int = this.getRandomIndex(list_)
-        list_.objectArray.[i_random]
+        box (list_.objectArray.[i_random])
     
     abstract getRandomIndex : list_: BasicArrayList -> int
     default this.getRandomIndex(list_: BasicArrayList) : int =
@@ -100,5 +100,6 @@ type BasicArrayListUtil =
         ignore (list_.add(commonPhoneStrings.NINE))
         BasicArrayListUtil.getInstance().reverse(list_)
         JSystem.out.println(list_.ToString())
+        ()
 
 

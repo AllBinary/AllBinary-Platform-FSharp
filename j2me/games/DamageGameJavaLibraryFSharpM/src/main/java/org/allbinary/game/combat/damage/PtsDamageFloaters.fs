@@ -67,6 +67,7 @@ type PtsDamageFloaters =
         this.lastDamageString.[index] <- this.primitiveLongUtil.getCharArray(this.lastDamage.[index])
         this.lastDamageStringSizeArray.[index] <- this.primitiveLongUtil.getCurrentTotalDigits()
         ignore (this.circularIndexUtil.next())
+        ()
     
     override this.paint(graphics: Graphics) : unit =
         let mutable viewPosition : ViewPositionBase = this.layerInterface.getViewPosition()

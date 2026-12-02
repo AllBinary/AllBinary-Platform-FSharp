@@ -39,5 +39,6 @@ type TrackingEventHandler =
     override this.process_(eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) : unit =
         let mutable trackingEventListenerInterface : TrackingEventListenerInterface = (box (eventListenerInterface) :?> TrackingEventListenerInterface)
         trackingEventListenerInterface.onMovement((box (eventObject) :?> TrackingEvent))
+        ()
 
 

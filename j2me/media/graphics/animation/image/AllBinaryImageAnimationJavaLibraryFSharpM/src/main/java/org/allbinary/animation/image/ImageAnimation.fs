@@ -68,6 +68,7 @@ type ImageAnimation =
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         graphics.drawImage(this.image, x, y, this.anchor)
+        ()
     
     abstract getImage : unit -> Image
     default this.getImage() : Image =
@@ -76,9 +77,11 @@ type ImageAnimation =
     abstract close : unit -> unit
     default this.close() : unit =
         DisposalUtil.getInstance().disposeImage(this.image)
+        ()
     
     abstract finalize : unit -> unit
     default this.finalize() : unit =
         DisposalUtil.getInstance().disposeImage(this.image)
+        ()
 
 

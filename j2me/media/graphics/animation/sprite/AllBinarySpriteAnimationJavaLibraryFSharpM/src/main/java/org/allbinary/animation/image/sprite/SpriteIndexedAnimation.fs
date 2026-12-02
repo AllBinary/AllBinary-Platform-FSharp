@@ -73,26 +73,32 @@ type SpriteIndexedAnimation =
         this.setFrame(frame)
         this.sprite.setPosition(x, y)
         this.sprite.paint(graphics)
+        ()
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =
         this.sprite.setPosition(x, y)
         this.sprite.paint(graphics)
+        ()
     
     abstract paint : graphics: Graphics -> unit
     default this.paint(graphics: Graphics) : unit =
         this.sprite.paint(graphics)
+        ()
     
     override this.nextFrame() : unit =
         this.sprite.nextFrame()
+        ()
     
     override this.previousFrame() : unit =
         this.sprite.prevFrame()
+        ()
     
     override this.getSize() : int =
         this.sprite.getRawFrameCount()
     
     override this.setFrame(frame: int) : unit =
         this.sprite.setFrame(frame)
+        ()
     
     override this.getFrame() : int =
         this.sprite.getFrame()

@@ -67,5 +67,6 @@ type ThreadFactoryUtil =
     abstract start : thread: Thread -> unit
     default this.start(thread: Thread) : unit =
         thread.start()
+        ()
 
 

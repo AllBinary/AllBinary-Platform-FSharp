@@ -74,6 +74,7 @@ type OwnershipPaintable =
         let mutable halfWidth : int = this.displayInfo.getLastHalfWidth()
         let mutable height : int = this.displayInfo.getLastHeight()
         graphics.drawString(this.COPYRIGHT, (halfWidth - this.beginWidth), (height - this.COPYRIGHT_Y), this.anchor)
+        ()
     interface UpdateMyFontInterface with
         member this.updateMeasurement(jp0: Graphics) : unit = this.updateMeasurement(jp0)
 

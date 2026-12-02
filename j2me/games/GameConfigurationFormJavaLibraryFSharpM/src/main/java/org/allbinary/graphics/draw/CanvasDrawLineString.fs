@@ -59,6 +59,7 @@ type CanvasDrawLineString =
     default this.paint(graphics: Graphics, string_: string, line: int) : unit =
         this.myFontProcessor.process_(graphics)
         this.drawStringUtil.drawCenterString(graphics, string_, 0, JString.length(string_), this.x, (this.y + (line * this.fontHeight)))
+        ()
     interface UpdateMyFontInterface with
         member this.updateMeasurement(jp0: Graphics) : unit = this.updateMeasurement(jp0)
 

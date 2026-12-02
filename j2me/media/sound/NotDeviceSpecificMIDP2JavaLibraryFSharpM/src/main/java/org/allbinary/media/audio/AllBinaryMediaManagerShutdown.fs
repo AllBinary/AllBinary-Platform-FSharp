@@ -36,5 +36,6 @@ type AllBinaryMediaManagerShutdown =
         let mutable commonStrings : CommonStrings = CommonStrings.getInstance()
         logUtil.putF(commonStrings.START, AllBinaryMediaManagerShutdown.instance, "shutdown")
         AllBinaryMediaManager.shutdown(soundsFactoryInterface)
+        ()
 
 
