@@ -247,7 +247,7 @@ type SVGAsJSONSimpleLoader =
             let mutable size2 : int = points.[index].Length
             let mutable index2 : int = 0
             while index2 < size2 do
-                ignore (stringBuilder.appendint(int (points.[index].[index2])))
+                ignore (stringBuilder.appendint(points.[index].[index2]))
                 ignore (stringBuilder.append(CommonSeps.getInstance().COMMA))
                 index2 <- index2 + 1
             index <- index + 1

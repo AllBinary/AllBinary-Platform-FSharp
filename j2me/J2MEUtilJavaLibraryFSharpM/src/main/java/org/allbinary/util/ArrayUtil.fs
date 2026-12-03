@@ -125,7 +125,7 @@ type ArrayUtil =
             ignore (stringBuffer.append(commonSeps.BRACE_OPEN))
             let mutable index2 : int = 0
             while index2 < endIndex2 do
-                ignore (stringBuffer.appendint(int (twoDimensionalIntArray.[index].[index2])))
+                ignore (stringBuffer.appendint(twoDimensionalIntArray.[index].[index2]))
                 ignore (stringBuffer.append(commonSeps.COMMA_SEP))
                 index2 <- index2 + 1
             ignore (stringBuffer.append(commonSeps.BRACE_CLOSE))

@@ -133,7 +133,7 @@ type RTSFormInput =
         let mutable cellPoint : GPoint = geographicMapCellPosition.getPoint()
         if not (JR.same(layerInterfaceFactoryInterface, null)) then
             ignore (this.hashtable.put(AllBinaryGameLayerManager.ID, layerManager))
-            jret <- (box (layerInterfaceFactoryInterface.getNextInstance(this.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ())) :?> RTSLayer)
+            jret <- (box ((box (layerInterfaceFactoryInterface.getNextInstance(this.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ())) :?> RTSLayer)) :?> CollidableDestroyableDamageableLayer)
             jflow <- 1
         if jflow = 0 then
             jret <- CollidableDestroyableDamageableLayer.getNullInstance()

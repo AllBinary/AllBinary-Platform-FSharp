@@ -352,16 +352,17 @@ type DemoCanvas =
         ()
     
     override this.paint(graphics: Graphics) : unit =
-        ignore (this.paintableInterface.paint(graphics))
+        this.paintableInterface.paint(graphics)
         this.paintedSpecialAnimationInterface.paintXY(graphics, 0, 0)
-        ignore (this.highScoresPaintable.paint(graphics))
-        ignore (this.getBasicGameDemoPaintable().paint(graphics))
-        ignore (this.overlayPaintable.paint(graphics))
-        ignore (this.fullscreenPaintable.paint(graphics))
-        ignore (this.progressPaintable.paint(graphics))
+        this.highScoresPaintable.paint(graphics)
+        this.getBasicGameDemoPaintable().paint(graphics)
+        this.overlayPaintable.paint(graphics)
+        this.fullscreenPaintable.paint(graphics)
+        this.progressPaintable.paint(graphics)
         ()
     
-    override this.paintThreed(graphics: Graphics) : unit =
+    abstract paintThreed : graphics: Graphics -> unit
+    default this.paintThreed(graphics: Graphics) : unit =
         this.paintableInterface.paintThreed(graphics)
         this.paintedSpecialAnimationInterface.paintThreedXYZ(graphics, 0, 0, 0)
         ()

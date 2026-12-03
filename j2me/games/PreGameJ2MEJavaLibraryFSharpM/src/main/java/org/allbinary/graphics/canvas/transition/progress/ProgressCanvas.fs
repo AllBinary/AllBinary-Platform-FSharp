@@ -201,7 +201,8 @@ type ProgressCanvas =
         this.gauge.paintXY(graphics, 0, 0)
         this.hasPainted <- true
     
-    override this.paintThreed(graphics: Graphics) : unit =
+    abstract paintThreed : graphics: Graphics -> unit
+    default this.paintThreed(graphics: Graphics) : unit =
         ()
     
     abstract getValue : unit -> float32

@@ -33,7 +33,7 @@ type GeologicalGameResources =
     static member getInstance() : BasicGameResources =
         if (JR.same(GeologicalGameResources.instance, NullUtil.getInstance().NULL_OBJECT)) then
             GeologicalGameResources.instance <- (new GeologicalGameResources())
-        (box (GeologicalGameResources.instance) :?> GeologicalGameResources)
+        (box ((box (GeologicalGameResources.instance) :?> GeologicalGameResources)) :?> BasicGameResources)
     
     new () as this =
         { inherit BasicGameResources() }

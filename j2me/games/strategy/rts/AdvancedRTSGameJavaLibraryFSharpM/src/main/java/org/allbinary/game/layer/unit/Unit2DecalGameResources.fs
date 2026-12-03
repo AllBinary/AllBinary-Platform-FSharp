@@ -33,7 +33,7 @@ type Unit2DecalGameResources =
     static member getInstance() : BasicGameResources =
         if (JR.same(Unit2DecalGameResources.instance, NullUtil.getInstance().NULL_OBJECT)) then
             Unit2DecalGameResources.instance <- (new Unit2DecalGameResources())
-        (box (Unit2DecalGameResources.instance) :?> Unit2DecalGameResources)
+        (box ((box (Unit2DecalGameResources.instance) :?> Unit2DecalGameResources)) :?> BasicGameResources)
     
     new () as this =
         { inherit BasicGameResources() }

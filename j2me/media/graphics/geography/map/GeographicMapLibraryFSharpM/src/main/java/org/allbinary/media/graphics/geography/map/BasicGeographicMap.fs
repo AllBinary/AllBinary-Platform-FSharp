@@ -215,7 +215,7 @@ type BasicGeographicMap =
                 let mutable x : int = xPortion * index
                 let mutable y : int = yPortion * index
                 cellPositionArray.[index].[index2] <- this.getCellPositionAtXY(x, y)
-                if currentCellPositionArray.[index].[index2] <> cellPositionArray.[index].[index2] then
+                if not (JR.same(currentCellPositionArray.[index].[index2], cellPositionArray.[index].[index2])) then
                     hasChanged <- true
                 index2 <- index2 + 1
             index <- index + 1

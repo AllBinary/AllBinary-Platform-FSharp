@@ -88,7 +88,7 @@ type VisibleCellPositionsSingleton =
         let mutable index : int = list_.size() - 1
         while index >= 0 do
             let mutable cellPosition : CellPosition = (box (list_.get(index)) :?> CellPosition)
-            this.stationaryVisibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] <- this.stationaryVisibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] + 1
+            this.stationaryVisibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] <- this.stationaryVisibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] + 1s
             index <- index - 1
     
     abstract removeStationaryCellPositions : list_: BasicArrayList -> unit
@@ -96,7 +96,7 @@ type VisibleCellPositionsSingleton =
         let mutable index : int = list_.size() - 1
         while index >= 0 do
             let mutable cellPosition : CellPosition = (box (list_.get(index)) :?> CellPosition)
-            this.stationaryVisibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] <- this.stationaryVisibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] - 1
+            this.stationaryVisibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] <- this.stationaryVisibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] - 1s
             index <- index - 1
     
     abstract update : unit -> unit
@@ -133,14 +133,14 @@ type VisibleCellPositionsSingleton =
         let mutable index : int = list_.size() - 1
         while index >= 0 do
             let mutable cellPosition : CellPosition = (box (list_.get(index)) :?> CellPosition)
-            this.visibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] <- this.visibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] + 1
+            this.visibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] <- this.visibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] + 1s
             index <- index - 1
     
     abstract isVisible : cellPosition: CellPosition -> bool
     default this.isVisible(cellPosition: CellPosition) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        if this.visibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()] > 0 then
+        if int (int (this.visibleCellPositions.[cellPosition.getRow()].[cellPosition.getColumn()])) > 0 then
             jret <- true
             jflow <- 1
         else

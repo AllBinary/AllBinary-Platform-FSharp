@@ -203,9 +203,9 @@ type GameInputMappingCanvas =
         ()
     
     override this.paint(graphics: Graphics) : unit =
-        ignore (this.colorFillPaintable.paint(graphics))
-        ignore (this.helpPaintable.paint(graphics))
-        ignore (this.paintable.paint(graphics))
+        this.colorFillPaintable.paint(graphics)
+        this.helpPaintable.paint(graphics)
+        this.paintable.paint(graphics)
         base.paint(graphics)
         ()
     interface InputMappingInterface with

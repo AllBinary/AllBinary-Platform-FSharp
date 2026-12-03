@@ -524,10 +524,12 @@ type GameMidlet =
     default this.getLoadGameForm() : CommandForm =
         this.loadGameForm
     
-    override this.setResized(resized: bool) : unit =
+    abstract setResized : resized: bool -> unit
+    default this.setResized(resized: bool) : unit =
         this.resized <- resized
     
-    override this.isResized() : bool =
+    abstract isResized : unit -> bool
+    default this.isResized() : bool =
         this.resized
     
     abstract isDemoLoading : unit -> bool

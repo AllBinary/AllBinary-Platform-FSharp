@@ -109,16 +109,16 @@ type OpenGLESGL10Image_jAnon1 =
         this.regionRectangleFloatArray.[4] <- this.regionRectangleFloatArray.[1]
         this.regionRectangleFloatArray.[9] <- this.regionRectangleFloatArray.[3]
         this.regionRectangleFloatArray.[10] <- this.regionRectangleFloatArray.[7]
-        this.regionTextureRectangleFloatArray.[0] <- x_src / imageWidth
-        this.regionTextureRectangleFloatArray.[1] <- (y_src + height) / imageHeight
-        this.regionTextureRectangleFloatArray.[2] <- (x_src + width) / imageWidth
+        this.regionTextureRectangleFloatArray.[0] <- x_src / float32 (float32 (imageWidth))
+        this.regionTextureRectangleFloatArray.[1] <- (y_src + height) / float32 (float32 (imageHeight))
+        this.regionTextureRectangleFloatArray.[2] <- (x_src + width) / float32 (float32 (imageWidth))
         this.regionTextureRectangleFloatArray.[3] <- this.regionTextureRectangleFloatArray.[1]
         this.regionTextureRectangleFloatArray.[4] <- this.regionTextureRectangleFloatArray.[0]
-        this.regionTextureRectangleFloatArray.[5] <- y_src / imageHeight
+        this.regionTextureRectangleFloatArray.[5] <- y_src / float32 (float32 (imageHeight))
         this.regionTextureRectangleFloatArray.[6] <- this.regionTextureRectangleFloatArray.[2]
         this.regionTextureRectangleFloatArray.[7] <- this.regionTextureRectangleFloatArray.[5]
-        let mutable u_center : float32 = float32 ((this.regionTextureRectangleFloatArray.[0] + this.regionTextureRectangleFloatArray.[2])) / 2.0f
-        let mutable v_center : float32 = float32 ((this.regionTextureRectangleFloatArray.[5] + this.regionTextureRectangleFloatArray.[1])) / 2.0f
+        let mutable u_center : float32 = (this.regionTextureRectangleFloatArray.[0] + this.regionTextureRectangleFloatArray.[2]) / 2.0f
+        let mutable v_center : float32 = (this.regionTextureRectangleFloatArray.[5] + this.regionTextureRectangleFloatArray.[1]) / 2.0f
         this.glUtil.rotateUVs(this.regionTextureRectangleFloatArray, float32 (-(this.openGLESImageProperties.angle)), u_center, v_center)
         gl.glPushMatrix()
         let mutable imageProcessor : OpenGLESImageProcessor = this.jouter.imageProcessor
@@ -146,7 +146,7 @@ type OpenGLESGL10Image_jAnon1 =
         let mutable width : int = this.jouter.getWidth()
         let mutable height : int = this.jouter.getHeight()
         this.regionRectangleFloatArray.[7] <- float32 (this.displayInfoSingleton.getLastHeight())
-        this.regionRectangleFloatArray.[1] <- this.regionRectangleFloatArray.[7] - height
+        this.regionRectangleFloatArray.[1] <- this.regionRectangleFloatArray.[7] - float32 (float32 (height))
         this.regionRectangleFloatArray.[3] <- float32 (width)
         this.regionRectangleFloatArray.[4] <- this.regionRectangleFloatArray.[1]
         this.regionRectangleFloatArray.[9] <- this.regionRectangleFloatArray.[3]

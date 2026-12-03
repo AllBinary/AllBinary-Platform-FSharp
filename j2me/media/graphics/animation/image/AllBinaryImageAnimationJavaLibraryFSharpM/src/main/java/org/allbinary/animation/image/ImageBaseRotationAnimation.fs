@@ -70,8 +70,7 @@ type ImageBaseRotationAnimation =
         DisposalUtil.getInstance().disposeImage(this.image)
         ()
     
-    abstract finalize : unit -> unit
-    default this.finalize() : unit =
+    member this.finalize() : unit =
         DisposalUtil.getInstance().disposeImage(this.image)
         ()
 

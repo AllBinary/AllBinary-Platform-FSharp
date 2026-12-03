@@ -33,7 +33,8 @@ type WorkWaypoint =
     new (ownerLayer: PathFindingLayerInterface) =
         { inherit Waypoint(ownerLayer, WorkSound.getInstance()) }
     
-    override this.visit(unitLayer: UnitLayer) : unit =
+    abstract visit : unitLayer: UnitLayer -> unit
+    default this.visit(unitLayer: UnitLayer) : unit =
         let mutable jflow = 0
         if unitLayer.getGroupInterface().[0] <> this.ownerLayer.getGroupInterface().[0] then
             jflow <- 1

@@ -88,10 +88,10 @@ type HighScoresCanvas =
         ()
     
     override this.paint(graphics: Graphics) : unit =
-        ignore (this.colorFillPaintable.paint(graphics))
-        ignore (this.paintable.paint(graphics))
+        this.colorFillPaintable.paint(graphics)
+        this.paintable.paint(graphics)
         if not (JR.same(this.waitPaintable, this.paintable)) then
-            ignore (this.highScoresCanvasInputProcessor.paint(graphics))
+            this.highScoresCanvasInputProcessor.paint(graphics)
         base.paint(graphics)
         this.hasPainted <- true
     

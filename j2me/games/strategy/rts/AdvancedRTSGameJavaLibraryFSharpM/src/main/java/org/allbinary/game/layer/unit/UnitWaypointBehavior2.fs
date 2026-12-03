@@ -71,7 +71,7 @@ type UnitWaypointBehavior2 =
         this.progressTimeDelayHelper <- (new TimeDelayHelper(5000))
         this.wanderPathsList <- (new BasicArrayListD())
         let mutable features : Features = Features.getInstance()
-        this.waypointPathRunnable <- (if J2MEUtil.isHTML() then (new MultipassWaypointPathRunnable()) else (new WaypointPathRunnable()))
+        this.waypointPathRunnable <- (if J2MEUtil.isHTML() then ((new MultipassWaypointPathRunnable()) :> WaypointPathRunnableBase) else ((new WaypointPathRunnable()) :> WaypointPathRunnableBase))
         ()
     
     override this.initRange(weaponRange: int) : unit =

@@ -70,10 +70,10 @@ type PathFindingNodeCostInfo =
     default this.compareTo(pathFindingNodeCostInfo: PathFindingNodeCostInfo) : int =
         let mutable jflow = 0
         let mutable jret : int = Unchecked.defaultof<int>
-        if this.totalCostP < int64 (pathFindingNodeCostInfo.totalCostP) then
+        if this.totalCostP < pathFindingNodeCostInfo.totalCostP then
             jret <- -1
             jflow <- 1
-        elif this.totalCostP > int64 (pathFindingNodeCostInfo.totalCostP) then
+        elif this.totalCostP > pathFindingNodeCostInfo.totalCostP then
             jret <- 1
             jflow <- 1
         if jflow = 0 then

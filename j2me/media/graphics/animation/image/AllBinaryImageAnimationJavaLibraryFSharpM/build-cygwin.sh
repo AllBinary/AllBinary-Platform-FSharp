@@ -217,6 +217,9 @@ variant_group "$artifact"
 own_group="$group"
 if [ -d "$dep_libs" ]; then
     pom="$(cd "$source_dir/../../.." 2>/dev/null && pwd)/pom.xml"
+    # 12-02 s7: a module whose sources are in a sibling folder (microemu <X>FSharp/src/main/java, swt) has no pom there:
+    # the pom next to this script (the module basedir) gives the direct dependencies (avian J2MEOnly TsUtil wins)
+    [ -f "$pom" ] || pom="$(cd "$(dirname "$0")" 2>/dev/null && pwd)/pom.xml"
     direct=""
     if [ -f "$pom" ]; then
         direct="$(perl -0ne 's/<!--.*?-->//gs; s/<build>.*//s; while (/<dependency>.*?<artifactId>([^<]+)<\/artifactId>.*?<\/dependency>/gs) { print "$1\n"; }' "$pom" | awk '!seen[$0]++' | tac)"

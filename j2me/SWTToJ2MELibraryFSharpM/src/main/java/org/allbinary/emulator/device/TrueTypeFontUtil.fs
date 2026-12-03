@@ -183,7 +183,7 @@ type TrueTypeFontUtil =
                     this._characterWidth.[index] <- this._characterWidth.[index] - 4
                 if (this.characterArray.[0] >= 'A') && (this.characterArray.[0] <= 'Z') then
                     this._characterWidth.[index] <- this._characterWidth.[index] - 2
-            this._characterWidth.[index] <- int ((float32 (this._characterWidth.[index]) * this.widthScale))
+            this._characterWidth.[index] <- JR.d2i(float ((float32 (float32 (this._characterWidth.[index])) * this.widthScale)))
             index <- index + 1
         this._characterWidth
 

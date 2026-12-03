@@ -853,7 +853,8 @@ type AllBinaryGameCanvas =
         ignore (this.progressPaintable.paint(graphics))
         ()
     
-    override this.paintThreed(graphics: Graphics) : unit =
+    abstract paintThreed : graphics: Graphics -> unit
+    default this.paintThreed(graphics: Graphics) : unit =
         ()
     
     abstract processEndLevelIntermissionGameState : unit -> unit

@@ -64,7 +64,7 @@ type GameInputMappingInstructionsCanvas =
     
     override this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
-        ignore (this.colorFillPaintable.paint(graphics))
+        this.colorFillPaintable.paint(graphics)
         let mutable halfWidth : int = this.displayInfo.getLastHalfWidth()
         let mutable beginWidth : int = (graphics.getFont().stringWidth(this.TITLE) >>> 1)
         graphics.setColor(this.foregroundColor)

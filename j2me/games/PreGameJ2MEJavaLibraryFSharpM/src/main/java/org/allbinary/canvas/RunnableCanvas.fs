@@ -175,7 +175,8 @@ type RunnableCanvas =
         this.repaint()
         ()
     
-    override this.waitOnNotify(wait: int64) : unit =
+    abstract waitOnNotify : wait: int64 -> unit
+    default this.waitOnNotify(wait: int64) : unit =
         if not (this.notified) then
             if wait > int64 (0L) then
                 this.threadObjectUtil.waitObjectFor(this, wait)

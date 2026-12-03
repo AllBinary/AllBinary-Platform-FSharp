@@ -126,7 +126,7 @@ type UnitLayer =
         ignore (hashtable.put(AllBinaryGameLayerManager.ID, this.allBinaryGameLayerManagerP))
         this.setWaypointBehavior((new UnitWaypointBehavior2(this, (box (this.waypointLayerInterfaceFactoryInterface.getNextInstance(hashtable, this.x, this.y, this.z)) :?> AdvancedRTSGameLayer))))
         let mutable features : Features = Features.getInstance()
-        let mutable waypoint : WaypointBase = (if J2MEUtil.isHTML() then (new MultipassNoCacheWaypoint(this, AttackSound.getInstance())) else (new NoCacheWaypoint(this, AttackSound.getInstance())))
+        let mutable waypoint : WaypointBase = (if J2MEUtil.isHTML() then ((new MultipassNoCacheWaypoint(this, AttackSound.getInstance())) :> WaypointBase) else ((new NoCacheWaypoint(this, AttackSound.getInstance())) :> WaypointBase))
         this.getWaypointBehavior().setWaypoint(waypoint)
         base.updateWaypointBehavior(geographicMapInterface)
         this.initRangeHack()
@@ -442,7 +442,7 @@ type UnitLayer =
                         this.handleDeltalX(dx, dy)
                     else
                         this.handleDeltalY(dx, dy)
-                let mutable deltaAngle2 : int = this.movementAngle.getValue() - angle
+                let mutable deltaAngle2 : int = int (int (this.movementAngle.getValue())) - angle
                 if deltaAngle2 > 0 then
                     this.rtsLogHelper.rotateRight(this)
                     ignore (this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT)))

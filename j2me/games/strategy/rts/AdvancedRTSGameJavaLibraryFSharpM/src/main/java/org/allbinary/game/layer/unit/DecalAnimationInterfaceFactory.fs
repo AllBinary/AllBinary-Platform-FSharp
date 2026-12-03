@@ -38,7 +38,7 @@ type DecalAnimationInterfaceFactory =
     default this.getAnimationFactory(basicGameResources: BasicGameResources, basicColor: BasicColor) : AnimationInterfaceFactoryInterface =
         let mutable animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface = null
         if (JR.same(basicColor, BasicColorFactory.getInstance().RED)) then
-            animationInterfaceFactoryInterface <- FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(basicGameResources.RESOURCE)
+            animationInterfaceFactoryInterface <- (box (FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(basicGameResources.RESOURCE)) :?> AnimationInterfaceFactoryInterface)
         else
             animationInterfaceFactoryInterface <- NullRotationAnimationFactory.getFactoryInstance()
         animationInterfaceFactoryInterface
