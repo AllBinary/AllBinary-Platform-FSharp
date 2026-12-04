@@ -53,8 +53,7 @@ type OwnershipPaintable =
         then
             this.jfields_OwnershipPaintable()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.COPYRIGHT_Y <- 2 * font.getHeight()
         this.beginWidth <- (font.stringWidth(this.COPYRIGHT) >>> 1)

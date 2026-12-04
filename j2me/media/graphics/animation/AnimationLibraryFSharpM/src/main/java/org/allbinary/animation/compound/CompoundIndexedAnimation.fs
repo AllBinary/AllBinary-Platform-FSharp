@@ -75,26 +75,22 @@ type CompoundIndexedAnimation =
         this.animationInterfaceArray.[this.circularIndexUtil.getIndex()].paintThreedXYZ(graphics, x, y, z)
         ()
     
-    abstract getCurrentAnimation : unit -> IndexedAnimation
-    default this.getCurrentAnimation() : IndexedAnimation =
+    member this.getCurrentAnimation() : IndexedAnimation =
         (box (this.animationInterfaceArray.[this.circularIndexUtil.getIndex()]) :?> IndexedAnimation)
     
-    abstract nextAnimation : unit -> unit
-    default this.nextAnimation() : unit =
+    member this.nextAnimation() : unit =
         let mutable frame : int = this.getFrame()
         ignore (this.circularIndexUtil.next())
         this.setFrame(frame)
         ()
     
-    abstract previousAnimation : unit -> unit
-    default this.previousAnimation() : unit =
+    member this.previousAnimation() : unit =
         let mutable frame : int = this.getFrame()
         ignore (this.circularIndexUtil.previous())
         this.setFrame(frame)
         ()
     
-    abstract setAnimation : index: int -> unit
-    default this.setAnimation(index: int) : unit =
+    member this.setAnimation(index: int) : unit =
         let mutable frame : int = this.getFrame()
         this.circularIndexUtil.setIndex(index)
         this.setFrame(frame)

@@ -33,8 +33,7 @@ type HealLayer =
     override this.paint(graphics: Graphics) : unit =
         ()
     
-    abstract visit : healthInterface: HealthInterface -> unit
-    default this.visit(healthInterface: HealthInterface) : unit =
+    member this.visit(healthInterface: HealthInterface) : unit =
         if healthInterface.isAlive() then
             healthInterface.healMax()
         else

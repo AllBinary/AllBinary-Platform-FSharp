@@ -43,10 +43,10 @@ type ImageRotationUtil =
         then
             this.jfields_ImageRotationUtil()
     
-    abstract rotateImage : originalImage: Image * image: Image * totalAngle: int -> unit
-    default this.rotateImage(originalImage: Image, image: Image, totalAngle: int) : unit =
+    abstract rotateImage : originalImage: MidpImage * image: MidpImage * totalAngle: int -> unit
+    default this.rotateImage(originalImage: MidpImage, image: MidpImage, totalAngle: int) : unit =
         let mutable jflow = 0
-        let mutable originalImage2 : Image = originalImage
+        let mutable originalImage2 : MidpImage = originalImage
         if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL) then
             if image.getType() >= OpenGLESImage.TYPE then
                 let mutable openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
@@ -66,8 +66,8 @@ type ImageRotationUtil =
             else
                 PreLogUtil.put((JR.nn("No rotation for: ") + JR.nn(image.ToString())), this, "rotateImage")
     
-    abstract createRotatedImage : originalImage: Image * rotationInDegrees: int -> Image
-    default this.createRotatedImage(originalImage: Image, rotationInDegrees: int) : Image =
+    abstract createRotatedImage : originalImage: MidpImage * rotationInDegrees: int -> MidpImage
+    default this.createRotatedImage(originalImage: MidpImage, rotationInDegrees: int) : MidpImage =
         originalImage
 
 

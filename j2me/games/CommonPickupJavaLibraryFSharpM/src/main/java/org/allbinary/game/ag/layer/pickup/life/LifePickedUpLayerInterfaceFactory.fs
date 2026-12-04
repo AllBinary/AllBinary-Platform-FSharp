@@ -49,8 +49,7 @@ type LifePickedUpLayerInterfaceFactory =
     static member getInstance() : PickedUpLayerInterfaceFactoryInterface =
         LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
     
-    abstract process_ : sourceLayerInterface: AllBinaryLayer -> unit
-    default this.process_(sourceLayerInterface: AllBinaryLayer) : unit =
+    member this.process_(sourceLayerInterface: AllBinaryLayer) : unit =
         this.pool.visit(sourceLayerInterface)
         ()
     interface PickupProcessorInterface with

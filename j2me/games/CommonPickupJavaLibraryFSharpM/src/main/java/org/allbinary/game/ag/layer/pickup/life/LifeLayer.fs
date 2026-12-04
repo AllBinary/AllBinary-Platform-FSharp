@@ -33,8 +33,7 @@ type LifeLayer =
     override this.paint(graphics: Graphics) : unit =
         ()
     
-    abstract visit : lifeInterface: Life -> unit
-    default this.visit(lifeInterface: Life) : unit =
+    member this.visit(lifeInterface: Life) : unit =
         lifeInterface.add(int16 (1))
         ()
     interface LifeVisitorInterface with

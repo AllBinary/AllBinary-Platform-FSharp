@@ -60,15 +60,13 @@ type LivesHudWidget =
         base.setX(x)
         this.myFontProcessor <- this.updateMyFontProcessor
     
-    abstract paint : graphics: Graphics -> unit
-    default this.paint(graphics: Graphics) : unit =
+    member this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
         let mutable index : int = int (this.getLifeInterface().get())
         while ((index <- index - 1; index)) >= 0 do
             this.animationInterface.paintXY(graphics, this.xArray.[index], this.getY())
     
-    abstract paintThreed : graphics: Graphics -> unit
-    default this.paintThreed(graphics: Graphics) : unit =
+    member this.paintThreed(graphics: Graphics) : unit =
         ()
     
     abstract getLifeInterface : unit -> Life

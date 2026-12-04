@@ -69,8 +69,7 @@ type NoZBasicConstantVelocityMovement =
         this.velocityProperties.zero()
         ()
     
-    abstract getVelocityProperties : unit -> BasicVelocityProperties
-    default this.getVelocityProperties() : BasicVelocityProperties =
+    member this.getVelocityProperties() : BasicVelocityProperties =
         this.velocityProperties
     
     abstract setVelocityProperties : velocityProperties: BasicVelocityProperties -> unit

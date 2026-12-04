@@ -62,8 +62,7 @@ type PressStartMenuPaintable =
             this.startString <- this.MENU_START
         ()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.beginWidth <- (graphics.getFont().stringWidth(this.startString) >>> 1)
         this.line <- (4 * MyFontProcessor.defaultCharWidth(font)) + (font.getHeight() >>> 1)

@@ -44,8 +44,7 @@ type GamePerformanceInitUpdatePaintable =
         this.RED <- BasicColorFactory.getInstance().RED.intValue()
         ()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.defaultStringWidth <- MyFontProcessor.defaultStringWidth(font, 2)
         this.myFontProcessor <- MyFontProcessor.getInstance()

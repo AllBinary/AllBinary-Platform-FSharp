@@ -44,8 +44,7 @@ type AllBinaryVisualDebugVibration =
         this.anchor <- Anchor.TOP_LEFT
         ()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.width <- font.stringWidth(this.VIBRATING)
         this.myFontProcessor <- MyFontProcessor.getInstance()

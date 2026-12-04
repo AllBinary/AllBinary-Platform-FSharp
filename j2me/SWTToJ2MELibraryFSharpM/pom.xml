@@ -201,6 +201,18 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- 2026-12-03 s17: the library of org.allbinary.graphics.Rectangle as a direct dependency (last: F# references the direct
+             dependencies after the transitive ones, the first pom dependency last), so TrueTypeFontUtil's Rectangle is the
+             AllBinary one and not the swt Rectangle of the transitive org.eclipse.swt.win32.win32.x86_64FSharp library -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>AllBinaryJ2MELibraryFSharp</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

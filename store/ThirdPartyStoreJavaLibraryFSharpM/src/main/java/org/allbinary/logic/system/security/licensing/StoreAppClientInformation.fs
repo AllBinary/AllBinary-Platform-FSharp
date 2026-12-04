@@ -37,8 +37,7 @@ type StoreAppClientInformation =
         this.longArrayIdentifier <- longArrayIdentifier
         ()
     
-    abstract getLongArrayIdentifier : unit -> int64[]
-    default this.getLongArrayIdentifier() : int64[] =
+    member this.getLongArrayIdentifier() : int64[] =
         this.longArrayIdentifier
     interface LongArrayIdentifierInterface with
         member this.getLongArrayIdentifier() : int64[] = this.getLongArrayIdentifier()

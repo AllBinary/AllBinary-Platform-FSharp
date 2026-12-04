@@ -62,8 +62,7 @@ type TechnologyRTSInterfaceImageItem =
         this.update()
         ()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         let mutable fontHeight : int = font.getHeight()
         let mutable imageHeight : int = 0

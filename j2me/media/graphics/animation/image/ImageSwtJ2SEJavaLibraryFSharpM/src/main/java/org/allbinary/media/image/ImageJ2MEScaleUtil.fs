@@ -35,17 +35,17 @@ type ImageJ2MEScaleUtil =
     new () =
         {  }
     
-    abstract scaleArray : images: Image[] * width: int * height: int -> Image[]
-    default this.scaleArray(images: Image[], width: int, height: int) : Image[] =
-        let mutable scaledImages : Image[] = (Array.zeroCreate<Image> (images.Length))
+    abstract scaleArray : images: MidpImage[] * width: int * height: int -> MidpImage[]
+    default this.scaleArray(images: MidpImage[], width: int, height: int) : MidpImage[] =
+        let mutable scaledImages : MidpImage[] = (Array.zeroCreate<MidpImage> (images.Length))
         let mutable index : int = images.Length
         while ((index <- index - 1; index)) >= 0 do
             scaledImages.[index] <- this.scale(images.[index], width, height)
         scaledImages
     
-    abstract scale : image: Image * width: int * height: int -> Image
-    default this.scale(image: Image, width: int, height: int) : Image =
-        let mutable scaledImage : Image = ImageCopyUtil.getInstance().createImageWH(image, width, height, true)
+    abstract scale : image: MidpImage * width: int * height: int -> MidpImage
+    default this.scale(image: MidpImage, width: int, height: int) : MidpImage =
+        let mutable scaledImage : MidpImage = ImageCopyUtil.getInstance().createImageWH(image, width, height, true)
         scaledImage
 
 

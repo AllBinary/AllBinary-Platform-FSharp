@@ -46,8 +46,7 @@ type ColorCompositeSpriteIndexedAnimationFactory =
         let mutable sprite : Sprite = this.animationFactorySpriteScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         (new SpriteIndexedAnimation(sprite, this.getImage(), this.basicColorArray, this.animationBehaviorFactory.getOrCreateInstance()))
     
-    abstract getInstanceAnimation : animationInterface: Animation -> Animation
-    default this.getInstanceAnimation(animationInterface: Animation) : Animation =
+    member this.getInstanceAnimation(animationInterface: Animation) : Animation =
         this.getInstance(0)
     interface ProceduralAnimationInterfaceFactoryInterface with
         member this.getInstanceAnimation(jp0: Animation) : Animation = this.getInstanceAnimation(jp0)

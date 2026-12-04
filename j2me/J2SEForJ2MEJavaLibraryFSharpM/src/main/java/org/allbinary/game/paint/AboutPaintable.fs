@@ -60,8 +60,7 @@ type AboutPaintable =
         this.developersBeginWidth <- (Array.zeroCreate<int> (this.developers.Length))
         ()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.charHeight <- font.getHeight()
         this.aboutBeginWidth <- (font.stringWidth(this.ABOUT) >>> 1)

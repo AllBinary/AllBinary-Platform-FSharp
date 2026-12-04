@@ -128,7 +128,8 @@ type SpriteIndexedAnimation =
     default this.close() : unit =
         ()
     
-    member this.finalize() : unit =
+    abstract finalize : unit -> unit
+    default this.finalize() : unit =
         ()
     interface ColorCompositeInterface with
         member this.getBasicColorP() : BasicColor = this.getBasicColorP()

@@ -35,64 +35,49 @@ type NullRTSLayer =
     override this.getName() : string =
         raise ((new JRuntimeException()))
     
-    abstract processInput : layerManager: AllBinaryLayerManager -> unit
-    default this.processInput(layerManager: AllBinaryLayerManager) : unit =
+    member this.processInput(layerManager: AllBinaryLayerManager) : unit =
         raise ((new JRuntimeException()))
     
-    abstract initInputProcessors : unit -> unit
-    default this.initInputProcessors() : unit =
+    member this.initInputProcessors() : unit =
         raise ((new JRuntimeException()))
     
-    abstract getGameNotificationHud : unit -> GameNotificationHud
-    default this.getGameNotificationHud() : GameNotificationHud =
+    member this.getGameNotificationHud() : GameNotificationHud =
         raise ((new JRuntimeException()))
     
-    abstract getCurrentScrollSelectionForm : unit -> ScrollSelectionForm
-    default this.getCurrentScrollSelectionForm() : ScrollSelectionForm =
+    member this.getCurrentScrollSelectionForm() : ScrollSelectionForm =
         raise ((new JRuntimeException()))
     
-    abstract setCurrentScrollSelectionForm : currentScrollSelectionForm: ScrollSelectionForm -> unit
-    default this.setCurrentScrollSelectionForm(currentScrollSelectionForm: ScrollSelectionForm) : unit =
+    member this.setCurrentScrollSelectionForm(currentScrollSelectionForm: ScrollSelectionForm) : unit =
         raise ((new JRuntimeException()))
     
-    abstract getBuildingScrollSelectionForm : unit -> ScrollSelectionForm
-    default this.getBuildingScrollSelectionForm() : ScrollSelectionForm =
+    member this.getBuildingScrollSelectionForm() : ScrollSelectionForm =
         raise ((new JRuntimeException()))
     
-    abstract getPlayerGameInput : unit -> PlayerGameInput
-    default this.getPlayerGameInput() : PlayerGameInput =
+    member this.getPlayerGameInput() : PlayerGameInput =
         raise ((new JRuntimeException()))
     
-    abstract onEvent : eventObject: AllBinaryEventObject -> unit
-    default this.onEvent(eventObject: AllBinaryEventObject) : unit =
+    member this.onEvent(eventObject: AllBinaryEventObject) : unit =
         raise ((new JRuntimeException()))
     
-    abstract onDestroyed : destroyedEvent: DestroyedEvent -> unit
-    default this.onDestroyed(destroyedEvent: DestroyedEvent) : unit =
+    member this.onDestroyed(destroyedEvent: DestroyedEvent) : unit =
         raise ((new JRuntimeException()))
     
-    abstract processTick : allBinaryLayerManager: AllBinaryLayerManager -> unit
-    default this.processTick(allBinaryLayerManager: AllBinaryLayerManager) : unit =
+    member this.processTick(allBinaryLayerManager: AllBinaryLayerManager) : unit =
         raise ((new JRuntimeException()))
     
-    abstract getCapital : unit -> Capital
-    default this.getCapital() : Capital =
+    member this.getCapital() : Capital =
         raise ((new JRuntimeException()))
     
-    abstract getRTSFormInput : unit -> RTSFormInput
-    default this.getRTSFormInput() : RTSFormInput =
+    member this.getRTSFormInput() : RTSFormInput =
         NullRTSFormInputFactory.getInstance()
     
-    abstract add : sound: Sound -> unit
-    default this.add(sound: Sound) : unit =
+    member this.add(sound: Sound) : unit =
         raise ((new JRuntimeException()))
     
-    abstract getPlayerOwnedRTSLayers : unit -> PlayerOwnedRTSLayers
-    default this.getPlayerOwnedRTSLayers() : PlayerOwnedRTSLayers =
+    member this.getPlayerOwnedRTSLayers() : PlayerOwnedRTSLayers =
         raise ((new JRuntimeException()))
     
-    abstract implmentsArtificialIntelligenceCompositeInterface : unit -> bool
-    default this.implmentsArtificialIntelligenceCompositeInterface() : bool =
+    member this.implmentsArtificialIntelligenceCompositeInterface() : bool =
         raise ((new JRuntimeException()))
     interface RTSPlayerLayerInterface with
         member this.getCapital() : Capital = this.getCapital()

@@ -283,13 +283,11 @@ type HumanRTSPlayerGameInput =
                 rectY1 <- this.endPoint.getY()
             graphics.drawRect(rectX1, rectY1, (rectX2 - rectX1), (rectY2 - rectY1))
     
-    abstract onMotionGestureEvent : motionGestureEvent: MotionGestureEvent -> unit
-    default this.onMotionGestureEvent(motionGestureEvent: MotionGestureEvent) : unit =
+    member this.onMotionGestureEvent(motionGestureEvent: MotionGestureEvent) : unit =
         ignore (this.getMotionGestureInputList().add(motionGestureEvent))
         ()
     
-    abstract onScrolledMotionGestureEvent : motionGestureEvent: MotionGestureEvent -> unit
-    default this.onScrolledMotionGestureEvent(motionGestureEvent: MotionGestureEvent) : unit =
+    member this.onScrolledMotionGestureEvent(motionGestureEvent: MotionGestureEvent) : unit =
         ()
     
     member this.getSelectedRtsLayer() : CollidableDestroyableDamageableLayer =

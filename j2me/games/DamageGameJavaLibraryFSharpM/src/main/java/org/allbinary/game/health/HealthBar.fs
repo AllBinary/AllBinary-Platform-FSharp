@@ -42,8 +42,7 @@ type HealthBar =
         this.onHealthChange()
         ()
     
-    abstract onHealthChange : unit -> unit
-    default this.onHealthChange() : unit =
+    member this.onHealthChange() : unit =
         this.animationInterface.onHealthChange(((this.healthInterface.getHealth() * this.allbinaryLayer.getWidth()) / this.healthInterface.getMaxHealth()))
         ()
     

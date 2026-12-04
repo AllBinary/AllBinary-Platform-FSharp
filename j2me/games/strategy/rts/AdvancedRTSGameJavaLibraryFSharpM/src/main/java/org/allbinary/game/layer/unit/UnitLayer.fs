@@ -568,8 +568,7 @@ type UnitLayer =
             this.pathAnimation.paintXY(graphics, viewX, viewY)
             this.resourceAnimation.paintXY(graphics, viewX, viewY)
     
-    abstract onBuildingEvent : event_: RTSLayerEvent -> unit
-    default this.onBuildingEvent(event_: RTSLayerEvent) : unit =
+    member this.onBuildingEvent(event_: RTSLayerEvent) : unit =
         let mutable buildingLayer : BuildingLayer = (box (event_.getRtsLayer()) :?> BuildingLayer)
         this.getUnitWaypointBehavior().moveAwayFromBuilding(buildingLayer)
         ()

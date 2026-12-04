@@ -63,8 +63,7 @@ type MultipleScrollSelectionHorizontalForm =
         else
             raise ((new JException(formTypeFactory.UNK)))
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.fontHeight <- font.getHeight()
         this.myFontProcessor <- MyFontProcessor.getInstance()

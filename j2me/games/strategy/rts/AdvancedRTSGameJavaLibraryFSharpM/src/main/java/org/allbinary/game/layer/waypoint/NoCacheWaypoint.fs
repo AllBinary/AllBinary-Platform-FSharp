@@ -107,8 +107,7 @@ type NoCacheWaypoint =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
         ()
     
-    abstract onBuildingEvent : event_: RTSLayerEvent -> unit
-    default this.onBuildingEvent(event_: RTSLayerEvent) : unit =
+    member this.onBuildingEvent(event_: RTSLayerEvent) : unit =
         ()
     
     override this.reset() : unit =

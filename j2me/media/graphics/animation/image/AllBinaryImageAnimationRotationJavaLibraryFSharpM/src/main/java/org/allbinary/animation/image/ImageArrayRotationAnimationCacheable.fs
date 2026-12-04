@@ -30,8 +30,7 @@ type ImageArrayRotationAnimationCacheable =
     new (anyType: obj, animationBehavior: AnimationBehavior) =
         { inherit AdjustedImageArrayRotationAnimation(((box (anyType) :?> ImageArrayRotationAnimationInfo)).getImageArray(), ((box (anyType) :?> ImageArrayRotationAnimationInfo)).getAngleInfoP(), ((box (anyType) :?> ImageArrayRotationAnimationInfo)).getTotalAngle(), ((box (anyType) :?> ImageArrayRotationAnimationInfo)).getDx(), ((box (anyType) :?> ImageArrayRotationAnimationInfo)).getDy(), animationBehavior) }
     
-    abstract getKey : unit -> obj
-    default this.getKey() : obj =
+    member this.getKey() : obj =
         box (NullUtil.getInstance().NULL_OBJECT)
     
     override this.ToString() : string =

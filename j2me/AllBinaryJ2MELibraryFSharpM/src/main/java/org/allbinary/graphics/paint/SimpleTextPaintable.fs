@@ -53,8 +53,7 @@ type SimpleTextPaintable =
         this.basicColor <- basicColor
         ()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.topScoresWidth <- (font.stringWidth(this.text) >>> 1)
         this.fontHeight <- font.getHeight()

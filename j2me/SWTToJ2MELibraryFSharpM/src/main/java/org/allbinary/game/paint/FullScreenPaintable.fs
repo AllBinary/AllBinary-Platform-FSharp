@@ -47,8 +47,7 @@ type FullScreenPaintable =
         then
             this.jfields_FullScreenPaintable()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.Y <- 4 * font.getHeight()
         this.beginWidth <- (font.stringWidth(this.FULLSCREEN_TEXT) >>> 1)

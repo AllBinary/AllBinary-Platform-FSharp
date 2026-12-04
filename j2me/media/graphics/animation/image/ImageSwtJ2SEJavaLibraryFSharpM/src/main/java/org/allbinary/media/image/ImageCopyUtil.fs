@@ -61,12 +61,12 @@ type ImageCopyUtil =
         then
             this.jfields_ImageCopyUtil()
     
-    abstract createImageForRotation : originalImage: Image -> Image
-    default this.createImageForRotation(originalImage: Image) : Image =
+    abstract createImageForRotation : originalImage: MidpImage -> MidpImage
+    default this.createImageForRotation(originalImage: MidpImage) : MidpImage =
         let mutable jflow = 0
-        let mutable jret : Image = Unchecked.defaultof<Image>
+        let mutable jret : MidpImage = Unchecked.defaultof<MidpImage>
         if this.features.isFeature(this.openGLFeatureFactory.OPENGL) then
-            let mutable image : Image = originalImage
+            let mutable image : MidpImage = originalImage
             image <- SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
             jret <- image
             jflow <- 1
@@ -75,21 +75,21 @@ type ImageCopyUtil =
             jflow <- 1
         jret
     
-    abstract createImage : originalImage: Image -> Image
-    default this.createImage(originalImage: Image) : Image =
+    abstract createImage : originalImage: MidpImage -> MidpImage
+    default this.createImage(originalImage: MidpImage) : MidpImage =
         let mutable jflow = 0
-        let mutable jret : Image = Unchecked.defaultof<Image>
+        let mutable jret : MidpImage = Unchecked.defaultof<MidpImage>
         if not (this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             jret <- originalImage
             jflow <- 1
         if jflow = 0 then
-            let mutable originalImage2 : Image = originalImage
+            let mutable originalImage2 : MidpImage = originalImage
             if this.features.isFeature(this.openGLFeatureFactory.OPENGL) then
                 if originalImage.getType() >= OpenGLESImage.TYPE then
                     let mutable openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
                     originalImage2 <- SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
-            let mutable image : Image = null
+            let mutable image : MidpImage = null
             if originalImage2.isMutable() then
                 let mutable originalMutableImage : SwtMutableImage = (box (originalImage2) :?> SwtMutableImage)
                 image <- (new SwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.image.getImageData())))
@@ -101,11 +101,11 @@ type ImageCopyUtil =
             jflow <- 1
         jret
     
-    abstract createImageWH : originalImage: Image * width: int * height: int * mutable_: bool -> Image
-    default this.createImageWH(originalImage: Image, width: int, height: int, mutable_: bool) : Image =
+    abstract createImageWH : originalImage: MidpImage * width: int * height: int * mutable_: bool -> MidpImage
+    default this.createImageWH(originalImage: MidpImage, width: int, height: int, mutable_: bool) : MidpImage =
         let mutable jflow = 0
-        let mutable jret : Image = Unchecked.defaultof<Image>
-        let mutable originalImage2 : Image = originalImage
+        let mutable jret : MidpImage = Unchecked.defaultof<MidpImage>
+        let mutable originalImage2 : MidpImage = originalImage
         if not (this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             jret <- originalImage
@@ -120,7 +120,7 @@ type ImageCopyUtil =
                         let mutable openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
                         originalImage2 <- SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
             if jflow = 0 then
-                let mutable image : Image = null
+                let mutable image : MidpImage = null
                 if originalImage2.isMutable() && mutable_ then
                     let mutable originalMutableImage : SwtMutableImage = (box (originalImage2) :?> SwtMutableImage)
                     if not (JR.same(originalMutableImage.getImage(), null)) then
@@ -146,17 +146,17 @@ type ImageCopyUtil =
                 jflow <- 1
         jret
     
-    abstract createImage2 : originalImage: Image * width: int * height: int * mutable_: bool -> Image
-    default this.createImage2(originalImage: Image, width: int, height: int, mutable_: bool) : Image =
+    abstract createImage2 : originalImage: MidpImage * width: int * height: int * mutable_: bool -> MidpImage
+    default this.createImage2(originalImage: MidpImage, width: int, height: int, mutable_: bool) : MidpImage =
         let mutable jflow = 0
-        let mutable jret : Image = Unchecked.defaultof<Image>
-        let mutable originalImage2 : Image = originalImage
+        let mutable jret : MidpImage = Unchecked.defaultof<MidpImage>
+        let mutable originalImage2 : MidpImage = originalImage
         if not (this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             jret <- originalImage
             jflow <- 1
         if jflow = 0 then
-            let mutable image : Image = null
+            let mutable image : MidpImage = null
             if this.features.isFeature(this.openGLFeatureFactory.OPENGL) then
                 let mutable displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
                 if originalImage.getType() >= OpenGLESImage.TYPE then
@@ -224,10 +224,10 @@ type ImageCopyUtil =
             jflow <- 1
         jret
     
-    abstract createImageScale : originalImage: Image * canvasScale: float32 * resize: bool -> Image
-    default this.createImageScale(originalImage: Image, canvasScale: float32, resize: bool) : Image =
+    abstract createImageScale : originalImage: MidpImage * canvasScale: float32 * resize: bool -> MidpImage
+    default this.createImageScale(originalImage: MidpImage, canvasScale: float32, resize: bool) : MidpImage =
         let mutable jflow = 0
-        let mutable jret : Image = Unchecked.defaultof<Image>
+        let mutable jret : MidpImage = Unchecked.defaultof<MidpImage>
         if not (this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             jret <- originalImage
@@ -240,7 +240,7 @@ type ImageCopyUtil =
                     newWidth <- newHeight
                 if newHeight < newWidth then
                     newHeight <- newWidth
-            let mutable image : Image = this.createImageWH(originalImage, newWidth, newHeight, true)
+            let mutable image : MidpImage = this.createImageWH(originalImage, newWidth, newHeight, true)
             if image.isMutable() then
                 let mutable originalImageData : ImageData = ((box (originalImage.getImage()) :?> Image)).getImageData()
                 let mutable mutableImage2 : SwtMutableImage = (box (image) :?> SwtMutableImage)
@@ -252,7 +252,7 @@ type ImageCopyUtil =
                 let mutable height : int = originalImage.getHeight()
                 let mutable i : int = 0
                 while i < height do
-                    ignore (originalImageData.getPixels(0, i, width, originalPixelArray, (i * width)))
+                    originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
                     i <- i + 1
                 let mutable index : int = halfWidthDelta
                 while index < width do
@@ -261,7 +261,7 @@ type ImageCopyUtil =
                         newPixelArray.[index + (index2 * width)] <- originalPixelArray.[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
                         index2 <- index2 + 1
                     index <- index + 1
-                ignore (((box (mutableImage2.getImage()) :?> Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0))
+                ((box (mutableImage2.getImage()) :?> Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
                 jret <- image
                 jflow <- 1
             else
@@ -275,7 +275,7 @@ type ImageCopyUtil =
                 let mutable height : int = originalImage.getHeight()
                 let mutable i : int = 0
                 while i < height do
-                    ignore (originalImageData.getPixels(0, i, width, originalPixelArray, (i * width)))
+                    originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
                     i <- i + 1
                 let mutable index : int = halfWidthDelta
                 while index < width do
@@ -284,7 +284,7 @@ type ImageCopyUtil =
                         newPixelArray.[index + (index2 * width)] <- originalPixelArray.[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
                         index2 <- index2 + 1
                     index <- index + 1
-                ignore (((box (originalImmutableImage.getImage()) :?> Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0))
+                ((box (originalImmutableImage.getImage()) :?> Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
                 jret <- image
                 jflow <- 1
         jret

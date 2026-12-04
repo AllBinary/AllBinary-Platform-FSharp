@@ -49,8 +49,7 @@ type HealPickedUpLayerInterfaceFactory =
     static member getInstance() : PickedUpLayerInterfaceFactoryInterface =
         HealPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
     
-    abstract process_ : sourceLayerInterface: AllBinaryLayer -> unit
-    default this.process_(sourceLayerInterface: AllBinaryLayer) : unit =
+    member this.process_(sourceLayerInterface: AllBinaryLayer) : unit =
         this.pool.visit(sourceLayerInterface)
         ()
     interface PickupProcessorInterface with

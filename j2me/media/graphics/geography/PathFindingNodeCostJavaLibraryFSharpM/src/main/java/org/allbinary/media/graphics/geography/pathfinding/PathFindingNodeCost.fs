@@ -57,8 +57,7 @@ type PathFindingNodeCost =
     default this.setPathFindingNodeCostInfo(pathFindingNodeCostInfo: PathFindingNodeCostInfo) : unit =
         this.pathFindingNodeCostInfoP <- pathFindingNodeCostInfo
     
-    abstract compareTo : pathFindingNodeCost: PathFindingNodeCost -> int
-    default this.compareTo(pathFindingNodeCost: PathFindingNodeCost) : int =
+    member this.compareTo(pathFindingNodeCost: PathFindingNodeCost) : int =
         this.pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
     
     override this.ToString() : string =

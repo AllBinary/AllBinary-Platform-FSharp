@@ -138,19 +138,19 @@ type ImageUtil =
         let mutable newBufferedImage : Image = (new Image(BareMain.shell.getDisplay(), newWidth, newHeight))
         let mutable gc : GC = (new GC(newBufferedImage))
         let mutable affineTransform : Transform = (new Transform(gc.getDevice()))
-        ignore (affineTransform.scale(ratioX, ratioY))
+        affineTransform.scale(ratioX, ratioY)
         affineTransform.translate(dx, dy)
-        ignore (gc.setTransform(affineTransform))
-        ignore (gc.setAntialias(SWT.ON))
-        ignore (gc.setInterpolation(SWT.HIGH))
-        ignore (gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, 0, 0, newWidth, newHeight))
-        ignore (gc.dispose())
+        gc.setTransform(affineTransform)
+        gc.setAntialias(SWT.ON)
+        gc.setInterpolation(SWT.HIGH)
+        gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, 0, 0, newWidth, newHeight)
+        gc.dispose()
         newBufferedImage
     
     abstract drawTransformedImage : image: Image * parent: Composite * dx: int * dy: int * width: int * height: int -> Canvas
     default this.drawTransformedImage(image: Image, parent: Composite, dx: int, dy: int, width: int, height: int) : Canvas =
         let mutable imageCanvas : Canvas = (new Canvas(parent, SWT.NONE))
-        ignore (imageCanvas.addPaintListener((new ImageUtil_jAnon1(this, dx, dy, image, width, height))))
+        imageCanvas.addPaintListener((new ImageUtil_jAnon1(this, dx, dy, image, width, height)))
         imageCanvas
     
     abstract toString : bufferedImage: Image -> string
@@ -164,13 +164,12 @@ type ImageUtil =
         ignore (stringBuffer.append(commonLabels.HEIGHT_LABEL))
         ignore (stringBuffer.appendint(imageData.height))
         ignore (stringBuffer.append(" Type: "))
-        ignore (stringBuffer.appendint(int (imageData.type_)))
+        ignore (stringBuffer.appendint(imageData.type_))
         stringBuffer.ToString()
 
 
 [<AllowNullLiteral>]
 type ImageUtil_jAnon1 =
-    inherit PaintListener
     [<DefaultValue(false)>] val mutable jouter : ImageUtil
     [<DefaultValue(false)>] val mutable jc_dx : int
     [<DefaultValue(false)>] val mutable jc_dy : int
@@ -178,7 +177,7 @@ type ImageUtil_jAnon1 =
     [<DefaultValue(false)>] val mutable jc_width : int
     [<DefaultValue(false)>] val mutable jc_height : int
     new (jouter: ImageUtil, jc_dx: int, jc_dy: int, jc_image: Image, jc_width: int, jc_height: int) as this =
-        { inherit PaintListener() }
+        {  }
         then
             this.jouter <- jouter
             this.jc_dx <- jc_dx
@@ -190,10 +189,14 @@ type ImageUtil_jAnon1 =
     member this.paintControl(event_: PaintEvent) : unit =
         let mutable gc : GC = event_.gc
         let mutable affineTransform : Transform = (new Transform(gc.getDevice()))
-        affineTransform.translate(this.jc_dx, this.jc_dy)
-        ignore (gc.setAntialias(SWT.ON))
-        ignore (gc.setInterpolation(SWT.HIGH))
-        ignore (gc.drawImage(this.jc_image, 0, 0, this.jc_image.getBounds().width, this.jc_image.getBounds().height, 0, 0, this.jc_width, this.jc_height))
+        affineTransform.translate(float32 (this.jc_dx), float32 (this.jc_dy))
+        gc.setAntialias(SWT.ON)
+        gc.setInterpolation(SWT.HIGH)
+        gc.drawImage(this.jc_image, 0, 0, this.jc_image.getBounds().width, this.jc_image.getBounds().height, 0, 0, this.jc_width, this.jc_height)
         ()
+    interface PaintListener with
+        member this.paintControl(jp0: PaintEvent) : unit = this.paintControl(jp0)
+    interface SWTEventListener
+    interface EventListener
 
 

@@ -34,8 +34,8 @@ type ImageCompleteUtil =
     static member getInstance() : ImageCompleteUtil =
         ImageCompleteUtil.instance
     
-    abstract waitForImage : image: Image * name: string -> unit
-    default this.waitForImage(image: Image, name: string) : unit =
+    abstract waitForImage : image: MidpImage * name: string -> unit
+    default this.waitForImage(image: MidpImage, name: string) : unit =
         ()
 
 

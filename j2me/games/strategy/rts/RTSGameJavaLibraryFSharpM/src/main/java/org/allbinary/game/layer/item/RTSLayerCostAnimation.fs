@@ -56,20 +56,17 @@ type RTSLayerCostAnimation =
         this.update()
         ()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.fontHeight <- font.getHeight()
         this.adjustedCostX <- font.stringWidth(this.DOLLAR)
         this.myFontProcessor <- MyFontProcessor.getInstance()
     
-    abstract onEvent : event_: AllBinaryEventObject -> unit
-    default this.onEvent(event_: AllBinaryEventObject) : unit =
+    member this.onEvent(event_: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
         ()
     
-    abstract onTechEvent : event_: AllBinaryEventObject -> unit
-    default this.onTechEvent(event_: AllBinaryEventObject) : unit =
+    member this.onTechEvent(event_: AllBinaryEventObject) : unit =
         try
             this.update()
         with jex ->

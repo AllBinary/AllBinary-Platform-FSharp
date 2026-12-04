@@ -110,8 +110,8 @@ type ImageSwtRotationUtil =
         let mutable imageData : ImageData = firstBufferedImage.getImageData()
         let mutable bufferedImage : Image = this.imageUtil.create((imageData.width * columns), (imageData.height * rows))
         let mutable gc : GC = (new GC(bufferedImage))
-        ignore (gc.setAntialias(SWT.ON))
-        ignore (gc.setInterpolation(SWT.HIGH))
+        gc.setAntialias(SWT.ON)
+        gc.setInterpolation(SWT.HIGH)
         let mutable columnIndex : int = 0
         let mutable rowIndex : int = 0
         let mutable nextBufferedImage : Image = null
@@ -122,10 +122,10 @@ type ImageSwtRotationUtil =
                 columnIndex <- 0
             nextBufferedImage <- bufferedImageArray.[index]
             imageData <- nextBufferedImage.getImageData()
-            ignore (gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, (imageData.width * columnIndex), (imageData.height * rowIndex), imageData.width, imageData.height))
+            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, (imageData.width * columnIndex), (imageData.height * rowIndex), imageData.width, imageData.height)
             columnIndex <- columnIndex + 1
             index <- index + 1
-        ignore (gc.dispose())
+        gc.dispose()
         bufferedImage
 
 

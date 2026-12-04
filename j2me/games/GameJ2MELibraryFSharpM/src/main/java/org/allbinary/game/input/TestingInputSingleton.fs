@@ -49,8 +49,7 @@ type TestingInputSingleton =
         GameInputProcessorUtil.init(this.inputProcessorArray)
         ()
     
-    abstract initInputProcessors : unit -> unit
-    default this.initInputProcessors() : unit =
+    member this.initInputProcessors() : unit =
         ()
     
     abstract initInputProcessorsForTestInput : aTestInputInterface: TestInputInterface -> unit

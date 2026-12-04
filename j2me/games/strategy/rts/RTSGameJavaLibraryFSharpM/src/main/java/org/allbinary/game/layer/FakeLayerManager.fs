@@ -37,17 +37,14 @@ type FakeLayerManager =
         then
             this.jfields_FakeLayerManager()
     
-    abstract getGeographicMapInterface : unit -> BasicGeographicMap[]
-    default this.getGeographicMapInterface() : BasicGeographicMap[] =
+    member this.getGeographicMapInterface() : BasicGeographicMap[] =
         this.geographicMapInterfaceArray
     
-    abstract setGeographicMapInterface : geographicMapInterfaceArray: BasicGeographicMap[] -> unit
-    default this.setGeographicMapInterface(geographicMapInterfaceArray: BasicGeographicMap[]) : unit =
+    member this.setGeographicMapInterface(geographicMapInterfaceArray: BasicGeographicMap[]) : unit =
         this.geographicMapInterfaceArray <- geographicMapInterfaceArray
         this.cachedGeographicMapCellTypes <- (Array.zeroCreate<GeographicMapCellType> (this.geographicMapInterfaceArray.Length))
     
-    abstract geographicMapCellTypeArray : unit -> GeographicMapCellType[]
-    default this.geographicMapCellTypeArray() : GeographicMapCellType[] =
+    member this.geographicMapCellTypeArray() : GeographicMapCellType[] =
         this.cachedGeographicMapCellTypes
     interface GeographicMapCompositeInterface with
         member this.geographicMapCellTypeArray() : GeographicMapCellType[] = this.geographicMapCellTypeArray()

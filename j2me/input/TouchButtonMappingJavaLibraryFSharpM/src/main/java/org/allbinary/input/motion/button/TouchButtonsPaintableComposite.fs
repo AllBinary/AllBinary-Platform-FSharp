@@ -58,13 +58,11 @@ type TouchButtonsPaintableComposite =
         this.touchButtonsPaintable <- (new TouchButtonsMappingPaintable(basicColor))
         ()
     
-    abstract onEvent : eventObject: AllBinaryEventObject -> unit
-    default this.onEvent(eventObject: AllBinaryEventObject) : unit =
+    member this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
         ()
     
-    abstract onCompleteMotionGestureInputEvent : completeMotionGestureInputEvent: CompleteMotionGestureInputEvent -> unit
-    default this.onCompleteMotionGestureInputEvent(completeMotionGestureInputEvent: CompleteMotionGestureInputEvent) : unit =
+    member this.onCompleteMotionGestureInputEvent(completeMotionGestureInputEvent: CompleteMotionGestureInputEvent) : unit =
         let mutable jflow = 0
         try
             this.logUtil.putF(this.commonStrings.START, this, "onCompleteMotionGestureInputEvent")

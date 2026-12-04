@@ -42,7 +42,7 @@ type ScoreComparator =
     
     abstract getBestScore : unit -> int64
     default this.getBestScore() : int64 =
-        (if this.isHighestBest then Long.MAX_VALUE else 0)
+        (if this.isHighestBest then Long.MAX_VALUE else int64 (0))
     
     abstract compare : recordOne: sbyte[] * recordTwo: sbyte[] -> int
     default this.compare(recordOne: sbyte[], recordTwo: sbyte[]) : int =

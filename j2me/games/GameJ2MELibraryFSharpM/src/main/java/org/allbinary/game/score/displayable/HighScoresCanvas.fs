@@ -108,8 +108,7 @@ type HighScoresCanvas =
     member this.getHighScoresPaintable() : HighScoresPaintable =
         this.highScoresPaintable
     
-    abstract setHighScoresArray : highScoresArray: HighScores[] -> unit
-    default this.setHighScoresArray(highScoresArray: HighScores[]) : unit =
+    member this.setHighScoresArray(highScoresArray: HighScores[]) : unit =
         try
             if not (JR.same(highScoresArray, null)) then
                 this.logUtil.putF((new StringMaker()).append(this.commonStrings.START).appendint(highScoresArray.Length).ToString(), this, "setHighScoresArray")

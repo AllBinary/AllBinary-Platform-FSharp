@@ -74,8 +74,7 @@ type HealthHudWidget =
         this.update()
         ()
     
-    abstract onHealthChange : unit -> unit
-    default this.onHealthChange() : unit =
+    member this.onHealthChange() : unit =
         this.max <- (this.healthInterface.getHealth() / this.healthScale)
         this.timeDelayHelper <- NoTimeDelayHelper.SINGLETON
         if (this.max <= 1) && this.healthInterface.isAlive() then
@@ -87,8 +86,7 @@ type HealthHudWidget =
             else
                 this.timeDelayHelper <- this.fastBeatTimeDelayHelper
     
-    abstract paint : graphics: Graphics -> unit
-    default this.paint(graphics: Graphics) : unit =
+    member this.paint(graphics: Graphics) : unit =
         this.myFontProcessor.process_(graphics)
         let mutable index : int = 0
         while index < this.max do
@@ -96,8 +94,7 @@ type HealthHudWidget =
                 this.animationInterface.paintXY(graphics, this.xArray.[index], this.getY())
             index <- index + 1
     
-    abstract paintThreed : graphics: Graphics -> unit
-    default this.paintThreed(graphics: Graphics) : unit =
+    member this.paintThreed(graphics: Graphics) : unit =
         ()
     interface PaintableInterface with
         member this.paint(jp0: Graphics) : unit = this.paint(jp0)

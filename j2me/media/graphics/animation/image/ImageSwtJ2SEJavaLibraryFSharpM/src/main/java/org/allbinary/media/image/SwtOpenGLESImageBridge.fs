@@ -15,19 +15,19 @@ type SwtOpenGLESImageBridge =
     new () =
         {  }
     
-    static member addImage(util: OpenGLUtil, image: Image) : Image =
+    static member addImage(util: OpenGLUtil, image: MidpImage) : MidpImage =
         util.addImage(image)
     
-    static member isCustomScaling(util: OpenGLESImageExclusionUtil, image: Image) : bool =
+    static member isCustomScaling(util: OpenGLESImageExclusionUtil, image: MidpImage) : bool =
         util.isCustomScaling(image)
     
-    static member getOpenGLESImage(image: Image) : OpenGLESImage =
+    static member getOpenGLESImage(image: MidpImage) : OpenGLESImage =
         (box (image) :?> OpenGLESImage)
     
-    static member getBitmapImage(image: OpenGLESImage) : Image =
+    static member getBitmapImage(image: OpenGLESImage) : MidpImage =
         image.openGLBitmap.getImage()
     
-    static member asImage(image: OpenGLESImage) : Image =
+    static member asImage(image: OpenGLESImage) : MidpImage =
         image
 
 

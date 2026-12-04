@@ -49,8 +49,7 @@ type ImageArraySpecialAnimation =
     default this.getLoopCount() : int =
         this.loopCount
     
-    abstract setLastFrame : unit -> unit
-    default this.setLastFrame() : unit =
+    member this.setLastFrame() : unit =
         this.circularIndexUtil.setIndex((this.circularIndexUtil.getSize() - 1))
         ()
     
@@ -65,8 +64,7 @@ type ImageArraySpecialAnimation =
                 if this.getFrame() = 0 then
                     this.loopCount <- this.loopCount + 1
     
-    abstract isComplete : unit -> bool
-    default this.isComplete() : bool =
+    member this.isComplete() : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         if (this.loopCount < this.loopCountTotal) || (this.getFrame() <> 0) then

@@ -48,8 +48,8 @@ type ImageModifierUtil =
     default this.setBasicColorP(basicColor: BasicColor) : unit =
         ()
     
-    abstract setColor : unusedOriginalImage: Image * image: Image * imageIndex: int * basicColor: BasicColor -> unit
-    default this.setColor(unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) : unit =
+    abstract setColor : unusedOriginalImage: MidpImage * image: MidpImage * imageIndex: int * basicColor: BasicColor -> unit
+    default this.setColor(unusedOriginalImage: MidpImage, image: MidpImage, imageIndex: int, basicColor: BasicColor) : unit =
         let mutable newBufferedImage : Image = null
         if image.isMutable() then
             let mutable swtImage : SwtMutableImage = (box (image) :?> SwtMutableImage)
@@ -73,9 +73,9 @@ type ImageModifierUtil =
                 let mutable index2 : int = 0
                 while index2 < height do
                     index3 <- (index2 * imageData.bytesPerLine) + (index * 4)
-                    rx <- (imageData.data.[index3] &&& 0xFF) <<< 16
-                    gx <- (imageData.data.[index3 + 1] &&& 0xFF) <<< 8
-                    bx <- (imageData.data.[index3 + 2] &&& 0xFF)
+                    rx <- (int (int (imageData.data.[index3])) &&& 0xFF) <<< 16
+                    gx <- (int (int (imageData.data.[index3 + 1])) &&& 0xFF) <<< 8
+                    bx <- (int (int (imageData.data.[index3 + 2])) &&& 0xFF)
                     if ((rx <> 0) || (gx <> 0)) || (bx <> 0) then
                         imageData.data.[index3] <- sbyte (r)
                         imageData.data.[index3 + 1] <- sbyte (g)
@@ -83,8 +83,8 @@ type ImageModifierUtil =
                     index2 <- index2 + 1
                 index <- index + 1
     
-    abstract changeColor : unusedOriginalImage: Image * image: Image * imageIndex: int * basicColor: BasicColor -> unit
-    default this.changeColor(unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) : unit =
+    abstract changeColor : unusedOriginalImage: MidpImage * image: MidpImage * imageIndex: int * basicColor: BasicColor -> unit
+    default this.changeColor(unusedOriginalImage: MidpImage, image: MidpImage, imageIndex: int, basicColor: BasicColor) : unit =
         let mutable jflow = 0
         if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL) then
             if image.getType() >= OpenGLESImage.TYPE then
@@ -114,9 +114,9 @@ type ImageModifierUtil =
                 let mutable size : int = imageData.data.Length
                 let mutable index : int = 0
                 while index < size do
-                    rx <- (imageData.data.[index] &&& 0xFF) <<< 16
-                    gx <- (imageData.data.[index + 1] &&& 0xFF) <<< 8
-                    bx <- (imageData.data.[index + 2] &&& 0xFF)
+                    rx <- (int (int (imageData.data.[index])) &&& 0xFF) <<< 16
+                    gx <- (int (int (imageData.data.[index + 1])) &&& 0xFF) <<< 8
+                    bx <- (int (int (imageData.data.[index + 2])) &&& 0xFF)
                     rx <- JR.d2i(float (float32 (rx) * r))
                     gx <- JR.d2i(float (float32 (gx) * g))
                     bx <- JR.d2i(float (float32 (bx) * b))
@@ -125,8 +125,8 @@ type ImageModifierUtil =
                     imageData.data.[index + 2] <- sbyte (bx)
                     index <- index + 4
     
-    abstract setAlpha : unusedOriginalImage: Image * image: Image * imageIndex: int * alphaInt: int -> unit
-    default this.setAlpha(unusedOriginalImage: Image, image: Image, imageIndex: int, alphaInt: int) : unit =
+    abstract setAlpha : unusedOriginalImage: MidpImage * image: MidpImage * imageIndex: int * alphaInt: int -> unit
+    default this.setAlpha(unusedOriginalImage: MidpImage, image: MidpImage, imageIndex: int, alphaInt: int) : unit =
         let mutable jflow = 0
         if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL) then
             if image.getType() >= OpenGLESImage.TYPE then
@@ -138,8 +138,8 @@ type ImageModifierUtil =
             this.setAlphaSWT(image, alphaInt)
         ()
     
-    abstract setAlphaSWT : image: Image * alphaInt: int -> unit
-    default this.setAlphaSWT(image: Image, alphaInt: int) : unit =
+    abstract setAlphaSWT : image: MidpImage * alphaInt: int -> unit
+    default this.setAlphaSWT(image: MidpImage, alphaInt: int) : unit =
         let mutable alpha : sbyte = sbyte (alphaInt)
         let mutable newBufferedImage : Image = null
         if image.isMutable() then
@@ -148,20 +148,20 @@ type ImageModifierUtil =
         else
             let mutable swtImage : SwtImmutableImage = (box (image) :?> SwtImmutableImage)
             newBufferedImage <- (box (swtImage.getImage()) :?> Image)
-        newBufferedImage.getImageData().alpha <- alpha
+        newBufferedImage.getImageData().alpha <- int (alpha)
     
-    abstract getImageArray : originalImageArray: Image[] -> Image[]
-    default this.getImageArray(originalImageArray: Image[]) : Image[] =
+    abstract getImageArray : originalImageArray: MidpImage[] -> MidpImage[]
+    default this.getImageArray(originalImageArray: MidpImage[]) : MidpImage[] =
         let mutable jflow = 0
-        let mutable jret : Image[] = Unchecked.defaultof<Image[]>
+        let mutable jret : MidpImage[] = Unchecked.defaultof<MidpImage[]>
         try
-            let mutable newImageArray : Image[] = (Array.zeroCreate<Image> (originalImageArray.Length))
+            let mutable newImageArray : MidpImage[] = (Array.zeroCreate<MidpImage> (originalImageArray.Length))
             let mutable size : int = newImageArray.Length
-            let mutable originalImage : Image = null
+            let mutable originalImage : MidpImage = null
             let mutable index : int = 0
             while index < size do
                 originalImage <- originalImageArray.[index]
-                let mutable image : Image = this.imageCopyUtil.createImage(originalImage)
+                let mutable image : MidpImage = this.imageCopyUtil.createImage(originalImage)
                 newImageArray.[index] <- image
                 index <- index + 1
             jret <- newImageArray
@@ -176,8 +176,8 @@ type ImageModifierUtil =
             | _ -> reraise ()
         jret
     
-    abstract handleImage : imageArray: Image[] * index: int * image: Image -> unit
-    default this.handleImage(imageArray: Image[], index: int, image: Image) : unit =
+    abstract handleImage : imageArray: MidpImage[] * index: int * image: MidpImage -> unit
+    default this.handleImage(imageArray: MidpImage[], index: int, image: MidpImage) : unit =
         ()
     
     abstract reset : unit -> unit

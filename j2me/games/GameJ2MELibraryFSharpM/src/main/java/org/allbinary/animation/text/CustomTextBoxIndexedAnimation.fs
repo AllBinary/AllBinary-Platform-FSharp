@@ -54,35 +54,29 @@ type CustomTextBoxIndexedAnimation =
         this.customTextBox.getTextFieldItem().setBackgroundBasicColorP(basicColor)
         ()
     
-    abstract setTextWithOnMeasure : text: string * textChangeListener: TextChangeListener -> unit
-    default this.setTextWithOnMeasure(text: string, textChangeListener: TextChangeListener) : unit =
+    member this.setTextWithOnMeasure(text: string, textChangeListener: TextChangeListener) : unit =
         this.setText(text)
         this.textChangeListener <- textChangeListener
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.textChangeListener.onMeasure()
         this.textChangeListener <- TextChangeListener.getInstance()
     
-    abstract setText : text: string -> unit
-    default this.setText(text: string) : unit =
+    member this.setText(text: string) : unit =
         if not (JR.sameString(this.lastText, text)) then
             this.hasChanged <- true
             this.lastText <- text
             this.customTextBox.getTextFieldItem().setString(text)
     
-    abstract getText : unit -> string
-    default this.getText() : string =
+    member this.getText() : string =
         this.customTextBox.getTextFieldItem().getString()
     
-    abstract onEventRaw : keyCode: int * deviceId: int * repeated: bool -> unit
-    default this.onEventRaw(keyCode: int, deviceId: int, repeated: bool) : unit =
+    member this.onEventRaw(keyCode: int, deviceId: int, repeated: bool) : unit =
         this.customTextBox.onEventRaw(keyCode, deviceId, repeated)
         ()
     
-    abstract getFontHeight : unit -> int
-    default this.getFontHeight() : int =
+    member this.getFontHeight() : int =
         this.customTextBox.getTextFieldItem().getFontHeight()
     
     override this.paintXY(graphics: Graphics, x: int, y: int) : unit =

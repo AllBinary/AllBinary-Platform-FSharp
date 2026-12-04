@@ -57,8 +57,7 @@ type PreGameSelectionGameInputProcessor =
         this.getPlayerGameInput().update()
         ()
     
-    abstract onInput : list_: BasicArrayList -> unit
-    default this.onInput(list_: BasicArrayList) : unit =
+    member this.onInput(list_: BasicArrayList) : unit =
         let mutable jflow = 0
         let mutable size : int = list_.size()
         let mutable index : int = 0
@@ -90,20 +89,16 @@ type PreGameSelectionGameInputProcessor =
     default this.getPreGameSelectorPaintable() : PreGameSelectorPaintable =
         this.preGameSelectorPaintable
     
-    abstract processInput : layerManager: AllBinaryLayerManager -> unit
-    default this.processInput(layerManager: AllBinaryLayerManager) : unit =
+    member this.processInput(layerManager: AllBinaryLayerManager) : unit =
         ()
     
-    abstract initInputProcessors : unit -> unit
-    default this.initInputProcessors() : unit =
+    member this.initInputProcessors() : unit =
         ()
     
-    abstract getName : unit -> string
-    default this.getName() : string =
+    member this.getName() : string =
         this.ToString()
     
-    abstract getPlayerGameInput : unit -> PlayerGameInput
-    default this.getPlayerGameInput() : PlayerGameInput =
+    member this.getPlayerGameInput() : PlayerGameInput =
         this.playerGameInput
     interface GameInputProcessorInterface with
         member this.onInput(jp0: BasicArrayList) : unit = this.onInput(jp0)

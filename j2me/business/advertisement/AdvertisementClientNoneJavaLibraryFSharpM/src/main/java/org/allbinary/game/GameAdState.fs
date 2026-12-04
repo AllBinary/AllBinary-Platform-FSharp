@@ -36,8 +36,7 @@ type GameAdState =
         VirtualKeyboardEventHandler.getInstance().addListenerInterface(this)
         ()
     
-    abstract onVirtualKeyboardEvent : virtualKeyboardEvent: VirtualKeyboardEvent -> unit
-    default this.onVirtualKeyboardEvent(virtualKeyboardEvent: VirtualKeyboardEvent) : unit =
+    member this.onVirtualKeyboardEvent(virtualKeyboardEvent: VirtualKeyboardEvent) : unit =
         ()
     
     override this.onEvent(eventObject: AllBinaryEventObject) : unit =

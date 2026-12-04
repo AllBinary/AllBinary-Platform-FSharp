@@ -119,8 +119,7 @@ type PCClipWavPlayer =
     override this.getDuration() : int64 =
         this.clip.getMicrosecondLength() / int64 (1000L)
     
-    abstract update : event_: LineEvent -> unit
-    default this.update(event_: LineEvent) : unit =
+    member this.update(event_: LineEvent) : unit =
         if JR.equals(event_.getType(), LineEvent.Type.STOP) then
             let mutable size : int = this.listenersList.size()
             let mutable index : int = 0

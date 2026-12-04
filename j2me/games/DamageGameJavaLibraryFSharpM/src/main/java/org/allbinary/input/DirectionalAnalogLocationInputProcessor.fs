@@ -95,8 +95,7 @@ type DirectionalAnalogLocationInputProcessor =
                 this.logUtil.put("Unable to process analog input", this, commonStrings.PROCESS, e)
             | _ -> reraise ()
     
-    abstract getSourceId : unit -> int
-    default this.getSourceId() : int =
+    member this.getSourceId() : int =
         0
     interface GameKeyEventSourceInterface with
         member this.getSourceId() : int = this.getSourceId()

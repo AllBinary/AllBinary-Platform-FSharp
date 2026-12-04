@@ -53,7 +53,7 @@ type ByteUtil =
         let mutable size : int = array_.Length
         let mutable index : int = 0
         while index < size do
-            bytes.[index] <- sbyte (~~~(array_.[index]))
+            bytes.[index] <- sbyte (~~~(int (array_.[index])))
             index <- index + 1
         bytes
     

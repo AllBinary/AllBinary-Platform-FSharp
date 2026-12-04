@@ -47,23 +47,21 @@
         </dependency>
         
         <!-- 4.3 is on maven apache server -->
-        <!-- The SWT jar has no FSharp sources so the NoSWT org.eclipse.swt.widgets.Display stub is used like Lua and Go (PlannedLanguageSwtPomFixer) -->
+        <!-- 2026-12-03: the converted SWT (AllBinary-Platform-Integrationfsharp graphics/swt, 4.4.2.0) like C# and Clojure; the NoSWT stub is kept below in a comment
+             (with the stub, microemu-javase-swt saw two AllBinary.EclipseDisplay types: the swt dll one and the NoSWT one in SWTProcessor)
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NoSWTJavaLibraryFSharp</artifactId>
-            <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
-            <!-- AllBinary Platform Version End -->
-            <optional>true</optional>
-        </dependency>
-<!-- PlannedLanguageSwtPomFixer: the SWT jar has no planned language version
-        <dependency>
-            <groupId>org.eclipse.swt</groupId>
-            <artifactId>org.eclipse.swt.win32.win32.x86_64FSharp</artifactId>
-            <version>4.3</version>
             <optional>true</optional>
         </dependency>
         -->
+        <dependency>
+            <groupId>org.eclipse.swt</groupId>
+            <artifactId>org.eclipse.swt.win32.win32.x86_64FSharp</artifactId>
+            <version>4.4.2.0</version>
+            <optional>true</optional>
+        </dependency>
         
     </dependencies>
 

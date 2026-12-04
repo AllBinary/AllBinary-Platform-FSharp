@@ -53,8 +53,7 @@ type HorizontaRotationManeuverAI =
         rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue())
         ()
     
-    abstract transition : unit -> unit
-    default this.transition() : unit =
+    member this.transition() : unit =
         let mutable rotationAnimationInterface : RotationAnimationInterface = (box (this.rotationAnimationInterface) :?> RotationAnimationInterface)
         let mutable angleIncrementInfo : AngleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo()
         let mutable rotationAnimationInterfaceCompositeInterface : RotationAnimationInterfaceCompositeInterface = (box (this.getOwnerLayerInterface()) :?> RotationAnimationInterfaceCompositeInterface)

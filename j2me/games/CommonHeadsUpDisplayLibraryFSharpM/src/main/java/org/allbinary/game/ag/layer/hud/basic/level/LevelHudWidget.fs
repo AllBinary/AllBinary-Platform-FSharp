@@ -99,13 +99,11 @@ type LevelHudWidget =
             jflow <- 1
         jret
     
-    abstract paint : graphics: Graphics -> unit
-    default this.paint(graphics: Graphics) : unit =
+    member this.paint(graphics: Graphics) : unit =
         base.paintDX(graphics, this.levelString, 0, this.levelString.Length, this.levelNumberCharArray, 0, this.levelNumberTotalDigits, this.offset)
         ()
     
-    abstract paintThreed : graphics: Graphics -> unit
-    default this.paintThreed(graphics: Graphics) : unit =
+    member this.paintThreed(graphics: Graphics) : unit =
         ()
     interface PaintableInterface with
         member this.paint(jp0: Graphics) : unit = this.paint(jp0)

@@ -39,12 +39,10 @@ type PlayerGameInputGameLayer =
         this.logUtil.putF("Danger Danger Danger: Should Not Be Called Except For Testing Input", this, canvasStrings.PAINT)
         ()
     
-    abstract getPlayerGameInput : unit -> PlayerGameInput
-    default this.getPlayerGameInput() : PlayerGameInput =
+    member this.getPlayerGameInput() : PlayerGameInput =
         this.playerGameInput
     
-    abstract initInputProcessors : unit -> unit
-    default this.initInputProcessors() : unit =
+    member this.initInputProcessors() : unit =
         ()
     
     override this.processInput(myManager: AllBinaryLayerManager) : unit =

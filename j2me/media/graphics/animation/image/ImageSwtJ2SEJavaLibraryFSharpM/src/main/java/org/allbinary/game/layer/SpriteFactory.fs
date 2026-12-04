@@ -40,10 +40,10 @@ type SpriteFactory =
     static member getInstance() : SpriteFactory =
         SpriteFactory.instance
     
-    abstract createSprite : image: Image * frameWidth: int * frameHeight: int -> Sprite
-    default this.createSprite(image: Image, frameWidth: int, frameHeight: int) : Sprite =
+    abstract createSprite : image: MidpImage * frameWidth: int * frameHeight: int -> Sprite
+    default this.createSprite(image: MidpImage, frameWidth: int, frameHeight: int) : Sprite =
         (new Sprite(image, frameWidth, frameHeight))
     interface SpriteFactoryInterface with
-        member this.createSprite(jp0: Image, jp1: int, jp2: int) : Sprite = this.createSprite(jp0, jp1, jp2)
+        member this.createSprite(jp0: MidpImage, jp1: int, jp2: int) : Sprite = this.createSprite(jp0, jp1, jp2)
 
 

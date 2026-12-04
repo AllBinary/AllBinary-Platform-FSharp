@@ -79,7 +79,8 @@ type ImageAnimation =
         DisposalUtil.getInstance().disposeImage(this.image)
         ()
     
-    member this.finalize() : unit =
+    abstract finalize : unit -> unit
+    default this.finalize() : unit =
         DisposalUtil.getInstance().disposeImage(this.image)
         ()
 

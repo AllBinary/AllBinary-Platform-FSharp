@@ -44,8 +44,7 @@ type HighScoresCanvasLevelChangeInputProcessor =
         then
             this.jfields_HighScoresCanvasLevelChangeInputProcessor()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.fontHeight <- font.getHeight()
         this.myFontProcessor <- MyFontProcessor.getInstance()

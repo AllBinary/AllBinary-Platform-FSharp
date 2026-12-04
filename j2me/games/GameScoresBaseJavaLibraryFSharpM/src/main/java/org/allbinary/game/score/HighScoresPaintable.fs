@@ -45,14 +45,12 @@ type HighScoresPaintable =
         then
             this.jfields_HighScoresPaintable()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.charHeight <- font.getHeight()
         this.myFontProcessor <- MyFontProcessor.getInstance()
     
-    abstract onEvent : eventObject: AllBinaryEventObject -> unit
-    default this.onEvent(eventObject: AllBinaryEventObject) : unit =
+    member this.onEvent(eventObject: AllBinaryEventObject) : unit =
         let mutable colorChangeEvent : ColorChangeEvent = (box (eventObject) :?> ColorChangeEvent)
         this.basicColor <- colorChangeEvent.getBasicColorP()
     

@@ -51,14 +51,14 @@ type ImageScaleUtil =
         then
             this.jfields_ImageScaleUtil()
     
-    abstract createImage2 : imageCache: ImageCache * originalImage: Image * scaleNominatorX: float32 * scaleDenominatorX: float32 * scaleNominatorY: float32 * scaleDenominatorY: float32 * cached: bool -> Image
-    default this.createImage2(imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool) : Image =
+    abstract createImage2 : imageCache: ImageCache * originalImage: MidpImage * scaleNominatorX: float32 * scaleDenominatorX: float32 * scaleNominatorY: float32 * scaleDenominatorY: float32 * cached: bool -> MidpImage
+    default this.createImage2(imageCache: ImageCache, originalImage: MidpImage, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool) : MidpImage =
         this.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
     
-    abstract createImage3 : imageCache: ImageCache * originalImage: Image * scaleNominatorX: float32 * scaleDenominatorX: float32 * scaleNominatorY: float32 * scaleDenominatorY: float32 * cached: bool * mutable_: bool -> Image
-    default this.createImage3(imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable_: bool) : Image =
+    abstract createImage3 : imageCache: ImageCache * originalImage: MidpImage * scaleNominatorX: float32 * scaleDenominatorX: float32 * scaleNominatorY: float32 * scaleDenominatorY: float32 * cached: bool * mutable_: bool -> MidpImage
+    default this.createImage3(imageCache: ImageCache, originalImage: MidpImage, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable_: bool) : MidpImage =
         let mutable jflow = 0
-        let mutable jret : Image = Unchecked.defaultof<Image>
+        let mutable jret : MidpImage = Unchecked.defaultof<MidpImage>
         if not (this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) then
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             jret <- originalImage
@@ -68,21 +68,21 @@ type ImageScaleUtil =
             let mutable height : int = originalImage.getHeight()
             let mutable scaleX : float32 = scaleNominatorX / scaleDenominatorX
             let mutable scaleY : float32 = scaleNominatorY / scaleDenominatorY
-            let mutable scaledImage : Image = this.imageCopyUtil.createImageWH(originalImage, JR.d2i(float ((scaleX * float32 (float32 (width))))), JR.d2i(float ((scaleY * float32 (float32 (height))))), mutable_)
+            let mutable scaledImage : MidpImage = this.imageCopyUtil.createImageWH(originalImage, JR.d2i(float ((scaleX * float32 (float32 (width))))), JR.d2i(float ((scaleY * float32 (float32 (height))))), mutable_)
             jret <- scaledImage
             jflow <- 1
         jret
     
-    abstract scale2 : originalImage: Image * originalImageArray: Image[] * ximageToShowArray: Image[] * unused: int * scaleX: float32 * scaleY: float32 * maxScaleX: float32 * maxScaleY: float32 -> unit
-    default this.scale2(originalImage: Image, originalImageArray: Image[], ximageToShowArray: Image[], unused: int, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) : unit =
+    abstract scale2 : originalImage: MidpImage * originalImageArray: MidpImage[] * ximageToShowArray: MidpImage[] * unused: int * scaleX: float32 * scaleY: float32 * maxScaleX: float32 * maxScaleY: float32 -> unit
+    default this.scale2(originalImage: MidpImage, originalImageArray: MidpImage[], ximageToShowArray: MidpImage[], unused: int, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) : unit =
         this.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true)
         ()
     
-    abstract scale : originalImage: Image * originalImageArray: Image[] * ximageToShowArray: Image[] * unused: int * scaleX: float32 * scaleY: float32 * maxScaleX: float32 * maxScaleY: float32 * mutable_: bool -> unit
-    default this.scale(originalImage: Image, originalImageArray: Image[], ximageToShowArray: Image[], unused: int, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable_: bool) : unit =
+    abstract scale : originalImage: MidpImage * originalImageArray: MidpImage[] * ximageToShowArray: MidpImage[] * unused: int * scaleX: float32 * scaleY: float32 * maxScaleX: float32 * maxScaleY: float32 * mutable_: bool -> unit
+    default this.scale(originalImage: MidpImage, originalImageArray: MidpImage[], ximageToShowArray: MidpImage[], unused: int, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable_: bool) : unit =
         let mutable width : int = originalImage.getWidth()
         let mutable height : int = originalImage.getHeight()
-        let mutable scaledImage : Image = this.imageCopyUtil.createImageWH(originalImage, JR.d2i(float ((scaleX * float32 (float32 (width))))), JR.d2i(float ((scaleY * float32 (float32 (height))))), mutable_)
+        let mutable scaledImage : MidpImage = this.imageCopyUtil.createImageWH(originalImage, JR.d2i(float ((scaleX * float32 (float32 (width))))), JR.d2i(float ((scaleY * float32 (float32 (height))))), mutable_)
         originalImageArray.[0] <- scaledImage
 
 

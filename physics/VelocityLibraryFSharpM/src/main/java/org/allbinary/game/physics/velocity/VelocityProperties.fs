@@ -41,29 +41,23 @@ type VelocityProperties =
         this.setMaxReverseVelocity(maxReverseVelocity)
         ()
     
-    abstract getMaxForwardVelocity : unit -> int
-    default this.getMaxForwardVelocity() : int =
+    member this.getMaxForwardVelocity() : int =
         this.maxForwardVelocity
     
-    abstract setMaxForwardVelocity : maxForwardVelocity: int -> unit
-    default this.setMaxForwardVelocity(maxForwardVelocity: int) : unit =
+    member this.setMaxForwardVelocity(maxForwardVelocity: int) : unit =
         this.maxForwardVelocity <- maxForwardVelocity
     
-    abstract getMaxReverseVelocity : unit -> int
-    default this.getMaxReverseVelocity() : int =
+    member this.getMaxReverseVelocity() : int =
         this.maxReverseVelocity
     
-    abstract setMaxReverseVelocity : maxReverseVelocity: int -> unit
-    default this.setMaxReverseVelocity(maxReverseVelocity: int) : unit =
+    member this.setMaxReverseVelocity(maxReverseVelocity: int) : unit =
         this.maxReverseVelocity <- maxReverseVelocity
     
-    abstract limitMaxXYForwardVelocity : unit -> unit
-    default this.limitMaxXYForwardVelocity() : unit =
+    member this.limitMaxXYForwardVelocity() : unit =
         this.limitMaxXYVelocity(this.getMaxForwardVelocity())
         ()
     
-    abstract limitMaxXYReverseVelocity : unit -> unit
-    default this.limitMaxXYReverseVelocity() : unit =
+    member this.limitMaxXYReverseVelocity() : unit =
         this.limitMaxXYVelocity(this.getMaxReverseVelocity())
         ()
     
@@ -95,14 +89,12 @@ type VelocityProperties =
     default this.isOverXYMaxReverseVelocity() : bool =
         this.isOverXYMaxVelocity(this.getMaxReverseVelocity())
     
-    abstract limitXYToForwardAndReverseMaxVelocity : unit -> unit
-    default this.limitXYToForwardAndReverseMaxVelocity() : unit =
+    member this.limitXYToForwardAndReverseMaxVelocity() : unit =
         this.limitMaxXYForwardVelocity()
         this.limitMaxXYReverseVelocity()
         ()
     
-    abstract limitMaxXYVelocity : maxVelocity: int -> unit
-    default this.limitMaxXYVelocity(maxVelocity: int) : unit =
+    member this.limitMaxXYVelocity(maxVelocity: int) : unit =
         this.limitMaxXVelocity(maxVelocity)
         this.limitMaxYVelocity(maxVelocity)
         ()

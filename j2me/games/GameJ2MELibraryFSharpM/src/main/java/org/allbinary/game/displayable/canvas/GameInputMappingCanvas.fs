@@ -111,8 +111,7 @@ type GameInputMappingCanvas =
                 this.logUtil.put("Key Event Error", this, this.gameInputStrings.ADD_KEY_EVENT, e)
             | _ -> reraise ()
     
-    abstract processInputMapping : gameKey: GameKey * input: Input -> unit
-    default this.processInputMapping(gameKey: GameKey, input: Input) : unit =
+    member this.processInputMapping(gameKey: GameKey, input: Input) : unit =
         let mutable stringBuffer : StringMaker = (new StringMaker())
         ignore (stringBuffer.append("Start Passed GameKey: "))
         ignore (stringBuffer.append(this.stringUtil.toString(gameKey)))

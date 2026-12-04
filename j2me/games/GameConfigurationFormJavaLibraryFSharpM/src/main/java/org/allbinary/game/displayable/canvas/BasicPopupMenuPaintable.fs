@@ -59,8 +59,7 @@ type BasicPopupMenuPaintable =
         this.init(rectangle)
         ()
     
-    abstract updateMeasurement : graphics: Graphics -> unit
-    default this.updateMeasurement(graphics: Graphics) : unit =
+    member this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         let mutable features : Features = Features.getInstance()
         let mutable isOpenGL : bool = features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)

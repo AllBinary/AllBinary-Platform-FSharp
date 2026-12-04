@@ -110,7 +110,8 @@ type ImageArrayBaseRotationAnimation =
         disposalUtil.disposeImage(this.currentImage)
         ()
     
-    member this.finalize() : unit =
+    abstract finalize : unit -> unit
+    default this.finalize() : unit =
         let mutable disposalUtil : DisposalUtil = DisposalUtil.getInstance()
         let mutable size2 : int = this.imageArray.Length
         let mutable index : int = 0

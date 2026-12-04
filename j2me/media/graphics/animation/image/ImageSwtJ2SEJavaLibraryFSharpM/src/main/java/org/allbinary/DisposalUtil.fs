@@ -40,8 +40,8 @@ type DisposalUtil =
     static member getInstance() : DisposalUtil =
         DisposalUtil.instance
     
-    abstract disposeImage : image: Image -> unit
-    default this.disposeImage(image: Image) : unit =
+    abstract disposeImage : image: MidpImage -> unit
+    default this.disposeImage(image: MidpImage) : unit =
         let mutable jflow = 0
         if (JR.same(image, null)) then
             jflow <- 1

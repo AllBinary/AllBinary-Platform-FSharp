@@ -150,6 +150,10 @@ cp "$runtime_dll" "$output_dir/lib/"
 dep_libs="$short_tree/dependency_libraries"
 mkdir -p "$dep_libs"
 [ -d "$dependency_dir/closure" ] && cp "$dependency_dir"/closure/*.dll "$dep_libs/" 2>/dev/null
+# The libraries Maven resolved for this project (" name name "): a library only in closure/ (a dependency of an optional
+# dependency) is not on the Java class path, so a resolved one is the choice of its variant group (TouchButton over a
+# closure-only NoTouchButton: AdvancedRTSGame TouchButtonLocationHelper)
+resolved=" "
 # The unpack folder keeps the files of earlier builds: a library of lib/ is used only when its jar was unpacked by this
 # build (a marker of the dependency plugin for its artifactId), else a closure/ copy is used.
 markers_dir="$(cd "$dependency_dir/../../.." 2>/dev/null && pwd)/dependency-maven-plugin-markers"
@@ -164,6 +168,7 @@ if [ -d "$dependency_dir/lib" ]; then
         name="${name%.dll}"
         if [ "$name" = "AllBinaryJava" ] || [ ! -d "$markers_dir" ] || [[ "$markers" == *"-$name-jar-"* ]]; then
             chosen_libraries+=("$library")
+            resolved="$resolved$name "
         fi
     done
     [ "${#chosen_libraries[@]}" -gt 0 ] && cp "${chosen_libraries[@]}" "$dep_libs/"
@@ -195,6 +200,8 @@ variant_group() {
         BasicPlayerJavaLibraryFSharp|BasicPlayerMIDP2JavaLibraryFSharp) group="AllBinaryVariantBasicPlayer" ;;
         GameInputPCKeyOnlyJavaLibraryFSharp|GameInputPCMotionJavaLibraryFSharp|GameInputMEKeyOnlyJavaLibraryFSharp|GameInputMEMotionJavaLibraryFSharp) group="AllBinaryVariantGameInput" ;;
         FileLicenseInitInfoJavaLibraryFSharp|HardCodedLicenseInitInfoJavaLibraryFSharp) group="AllBinaryVariantLicenseInitInfo" ;;
+        # 12-02 s6: ABCustomItem and the other CustomUIPre classes (root NullCustomUIPre, integration microemu one)
+        NullCustomUIPreJavaLibraryFSharp|MicroEmulatorCustomUIPreJavaLibraryFSharp) group="AllBinaryVariantCustomUIPre" ;;
         *) group="$1" ;;
     esac
 }
@@ -234,13 +241,17 @@ if [ -d "$dep_libs" ]; then
         unchoose "$group"
         chosen="$chosen $group=$name "
     done
-    for library in "$dep_libs"/*.dll; do
-        [ -f "$library" ] || continue
-        name="${library##*/}"
-        name="${name%.dll}"
-        variant_group "$name"
-        [ "$group" = "$name" ] && continue
-        [[ "$chosen" == *" $group="* ]] || chosen="$chosen$group=$name "
+    # else the first resolved library of the group, else the first one
+    for pass in resolved other; do
+        for library in "$dep_libs"/*.dll; do
+            [ -f "$library" ] || continue
+            name="${library##*/}"
+            name="${name%.dll}"
+            if [ "$pass" = resolved ] && [[ "$resolved" != *" $name "* ]]; then continue; fi
+            variant_group "$name"
+            [ "$group" = "$name" ] && continue
+            [[ "$chosen" == *" $group="* ]] || chosen="$chosen$group=$name "
+        done
     done
     # J2SEForJ2ME has every class of ForJ2ME a library of another project uses (TsUtil.gc of the J2SE TsUtil); the
     # libraries of the J2ME only classes (ChoiceGroupImageFactory, RatioProcessor) are not part of a public signature

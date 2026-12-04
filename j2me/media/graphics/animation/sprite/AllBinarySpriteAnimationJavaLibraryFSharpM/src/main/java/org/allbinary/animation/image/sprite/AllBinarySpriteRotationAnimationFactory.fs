@@ -88,8 +88,7 @@ type AllBinarySpriteRotationAnimationFactory =
             jflow <- 1
         jret
     
-    abstract getInstanceAnimation : animationInterface: Animation -> Animation
-    default this.getInstanceAnimation(animationInterface: Animation) : Animation =
+    member this.getInstanceAnimation(animationInterface: Animation) : Animation =
         this.getInstance(0)
     interface ProceduralAnimationInterfaceFactoryInterface with
         member this.getInstanceAnimation(jp0: Animation) : Animation = this.getInstanceAnimation(jp0)

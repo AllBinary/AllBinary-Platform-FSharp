@@ -117,13 +117,11 @@ type StartCanvas =
         DisplayChangeEventHandler.getInstance().addListenerInterface(this)
         ()
     
-    abstract onEvent : eventObject: AllBinaryEventObject -> unit
-    default this.onEvent(eventObject: AllBinaryEventObject) : unit =
+    member this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
         ()
     
-    abstract onDisplayChangeEvent : displayChangeEvent: DisplayChangeEvent -> unit
-    default this.onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent) : unit =
+    member this.onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent) : unit =
         try
             let mutable scrollSelectionForm : ScrollSelectionForm = this.getMenuForm()
             if not (JR.same(scrollSelectionForm, null)) then
@@ -195,8 +193,7 @@ type StartCanvas =
         AllBinaryMediaManager.init(EarlySoundsFactory.getInstance())
         ()
     
-    abstract itemStateChanged : item: LcduiItem -> unit
-    default this.itemStateChanged(item: LcduiItem) : unit =
+    member this.itemStateChanged(item: LcduiItem) : unit =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)
         ()
     
@@ -206,20 +203,17 @@ type StartCanvas =
         this.open_()
         ()
     
-    abstract open_ : unit -> unit
-    default this.open_() : unit =
+    member this.open_() : unit =
         BasicMotionGesturesHandler.getInstance().addListenerInterface(this.getMenuInputProcessor())
         GameKeyEventHandler.getInstance().addListener(this.getMenuInputProcessor())
         ()
     
-    abstract close : unit -> unit
-    default this.close() : unit =
+    member this.close() : unit =
         BasicMotionGesturesHandler.getInstance().removeListener(this.getMenuInputProcessor())
         GameKeyEventHandler.getInstance().removeListener(this.getMenuInputProcessor())
         ()
     
-    abstract getSourceId : unit -> int
-    default this.getSourceId() : int =
+    member this.getSourceId() : int =
         StartCanvas.id
     
     override this.keyPressed(keyCode: int) : unit =
@@ -295,28 +289,23 @@ type StartCanvas =
             jflow <- 1
         jret
     
-    abstract isGameOver : unit -> bool
-    default this.isGameOver() : bool =
+    member this.isGameOver() : bool =
         this.logUtil.putF((new StringMaker()).append(this.commonStrings.NOT_IMPLEMENTED).append(" since not a game").ToString(), this, "isGameOver")
         false
     
-    abstract setLoadStateHashtable : hashtable: ABHashtable -> unit
-    default this.setLoadStateHashtable(hashtable: ABHashtable) : unit =
+    member this.setLoadStateHashtable(hashtable: ABHashtable) : unit =
         this.logUtil.putF("Trying to continue a demo lol - only continue a game canvas not the demo", this, "setLoadStateHashtable")
         ()
     
-    abstract getLoadStateHashtable : unit -> ABHashtable
-    default this.getLoadStateHashtable() : ABHashtable =
+    member this.getLoadStateHashtable() : ABHashtable =
         this.logUtil.putF("Trying to continue a demo lol - only continue a game canvas not the demo", this, "getLoadStateHashtable")
         this.stdUtil.NULL_TABLE
     
-    abstract getCurrentStateHashtable : unit -> ABHashtable
-    default this.getCurrentStateHashtable() : ABHashtable =
+    member this.getCurrentStateHashtable() : ABHashtable =
         this.logUtil.putF("Trying to save the AI lol", this, "getCurrentStateHashtable")
         this.stdUtil.NULL_TABLE
     
-    abstract setHighScoreSubmitted : isNotUsed: bool -> unit
-    default this.setHighScoreSubmitted(isNotUsed: bool) : unit =
+    member this.setHighScoreSubmitted(isNotUsed: bool) : unit =
         ()
     
     override this.paint(graphics: Graphics) : unit =
@@ -328,14 +317,12 @@ type StartCanvas =
         this.progressPaintable.paint(graphics)
         ()
     
-    abstract paintThreed : graphics: Graphics -> unit
-    default this.paintThreed(graphics: Graphics) : unit =
+    member this.paintThreed(graphics: Graphics) : unit =
         this.paintableInterface.paintThreed(graphics)
         this.paintedSpecialAnimationInterface.paintThreedXYZ(graphics, 0, 0, 0)
         ()
     
-    abstract processGameOver : unit -> unit
-    default this.processGameOver() : unit =
+    member this.processGameOver() : unit =
         this.logUtil.putF("Not Implemented since not a game", this, "setGameOver")
         ()
     
@@ -478,12 +465,10 @@ type StartCanvas =
         DisplayChangeEventHandler.getInstance().removeListener(this)
         ()
     
-    abstract setGameState : gameState: GameState -> unit
-    default this.setGameState(gameState: GameState) : unit =
+    member this.setGameState(gameState: GameState) : unit =
         ()
     
-    abstract getGameState : unit -> GameState
-    default this.getGameState() : GameState =
+    member this.getGameState() : GameState =
         this.gameStateFactory.PLAYING_GAME_STATE
     
     abstract getState : unit -> int
@@ -494,8 +479,7 @@ type StartCanvas =
     default this.setState(state: int) : unit =
         this.state <- state
     
-    abstract isHighScoreSubmitted : unit -> bool
-    default this.isHighScoreSubmitted() : bool =
+    member this.isHighScoreSubmitted() : bool =
         this.logUtil.putF("Wow the AI got a high score!", this, "isHighScoreSubmitted")
         false
     
@@ -548,8 +532,7 @@ type StartCanvas =
     default this.setMenuForm(menuForm: ScrollSelectionForm) : unit =
         this.menuForm <- menuForm
     
-    abstract isInitialized : unit -> bool
-    default this.isInitialized() : bool =
+    member this.isInitialized() : bool =
         this.initialized
     
     abstract getOverlayPaintable : unit -> Paintable

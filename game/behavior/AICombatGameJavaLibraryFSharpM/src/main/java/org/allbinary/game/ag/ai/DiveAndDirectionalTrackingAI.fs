@@ -227,18 +227,15 @@ type DiveAndDirectionalTrackingAI =
             jflow <- 1
         jret
     
-    abstract onEvent : eventObject: AllBinaryEventObject -> unit
-    default this.onEvent(eventObject: AllBinaryEventObject) : unit =
+    member this.onEvent(eventObject: AllBinaryEventObject) : unit =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
         ()
     
-    abstract onMovement : trackingEvent: TrackingEvent -> unit
-    default this.onMovement(trackingEvent: TrackingEvent) : unit =
+    member this.onMovement(trackingEvent: TrackingEvent) : unit =
         ignore (this.list.add(trackingEvent))
         ()
     
-    abstract onDestroyed : destroyedEvent: DestroyedEvent -> unit
-    default this.onDestroyed(destroyedEvent: DestroyedEvent) : unit =
+    member this.onDestroyed(destroyedEvent: DestroyedEvent) : unit =
         if (JR.same(this.getOwnerLayerInterface(), destroyedEvent.getLayerInterface())) then
             TrackingEventHandler.getInstance().removeListener(this)
             DestroyedEventHandler.getInstance().removeListener(this)

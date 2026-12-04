@@ -54,8 +54,7 @@ type LineAnimation =
         this.line <- this.newLine
         this.newLine <- this.tempLine
     
-    abstract setPosition : x: int * y: int * z: int -> unit
-    default this.setPosition(x: int, y: int, z: int) : unit =
+    member this.setPosition(x: int, y: int, z: int) : unit =
         this.newLine.[0].[0] <- this.line.[1].[0]
         this.newLine.[0].[1] <- this.line.[1].[1]
         this.newLine.[1].[0] <- x

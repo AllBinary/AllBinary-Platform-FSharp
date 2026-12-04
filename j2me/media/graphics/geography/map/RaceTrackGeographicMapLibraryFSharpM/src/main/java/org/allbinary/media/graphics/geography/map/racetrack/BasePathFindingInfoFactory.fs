@@ -37,7 +37,7 @@ type BasePathFindingInfoFactory =
     abstract init : geographicMapInterface: BasicGeographicMap * pathFindingInfo: PathFindingInfo * mapArray: int[][] -> unit
     default this.init(geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: int[][]) : unit =
         () (* Java local class RaceTrackGeographicMapCellPositionFactoryInitVisitor is not converted *)
-        ignore (geographicMapInterface.getGeographicMapCellPositionFactory().visit((new RaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray))))
+        ignore (geographicMapInterface.getGeographicMapCellPositionFactory().visit((let jlocal = new RaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray) in (jlocal.jc_geographicMapInterface <- geographicMapInterface; jlocal.jc_pathFindingInfo <- pathFindingInfo; jlocal.jc_mapArray <- mapArray; jlocal))))
         ()
     
     member this.addStartPathFindingNode(pathFindingInfo: PathFindingInfo, startGeographicMapCellPosition: GeographicMapCellPosition) : unit =
@@ -61,6 +61,9 @@ type RaceTrackGeographicMapCellPositionFactoryInitVisitor =
     [<DefaultValue(false)>] val mutable geographicMapInterface : BasicGeographicMap
     [<DefaultValue(false)>] val mutable pathFindingInfo : PathFindingInfo
     [<DefaultValue(false)>] val mutable mapArray : int[][]
+    [<DefaultValue(false)>] val mutable jc_geographicMapInterface : BasicGeographicMap
+    [<DefaultValue(false)>] val mutable jc_pathFindingInfo : PathFindingInfo
+    [<DefaultValue(false)>] val mutable jc_mapArray : int[][]
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
         if not RaceTrackGeographicMapCellPositionFactoryInitVisitor.jclinitDone then
