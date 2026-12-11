@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.logic.system.security.licensing.AbeClientInformation")>]
 [<AllowNullLiteral>]
 type AbeClientInformation =
     inherit ClientInformation
@@ -33,8 +34,9 @@ type AbeClientInformation =
     
     new (name: string, version: string, specialName: string, shortName: string) as this =
         { inherit ClientInformation(name, version, specialName, shortName) }
-        then
+        then JR.javaConstructor(this, typeof<AbeClientInformation>, fun () ->
             this.jfields_AbeClientInformation()
+            ())
     
     override this.init() : unit =
         try

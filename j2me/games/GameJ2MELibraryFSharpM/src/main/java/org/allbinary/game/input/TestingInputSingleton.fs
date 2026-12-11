@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.input.TestingInputSingleton")>]
 [<AllowNullLiteral>]
 type TestingInputSingleton =
     inherit AllBinaryGameLayer
@@ -41,15 +42,17 @@ type TestingInputSingleton =
     
     new () as this =
         { inherit AllBinaryGameLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPosition.getInstanceD()) }
-        then
+        then JR.javaConstructor(this, typeof<TestingInputSingleton>, fun () ->
             this.jfields_TestingInputSingleton()
             this.jctor1()
+            ())
     member this.jctor1() : unit =
         ()
         GameInputProcessorUtil.init(this.inputProcessorArray)
         ()
     
-    member this.initInputProcessors() : unit =
+    abstract initInputProcessors : unit -> unit
+    default this.initInputProcessors() : unit =
         ()
     
     abstract initInputProcessorsForTestInput : aTestInputInterface: TestInputInterface -> unit

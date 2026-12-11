@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent")>]
 [<AllowNullLiteral>]
 type GameKeyCompleteMotionGestureInputEvent =
     inherit CompleteMotionGestureInputEvent
@@ -35,8 +36,9 @@ type GameKeyCompleteMotionGestureInputEvent =
     
     new (name: string, motionGestureInput: MotionGestureInput, inputToGameKeyMapping: InputToGameKeyMapping) as this =
         { inherit CompleteMotionGestureInputEvent(name, motionGestureInput) }
-        then
+        then JR.javaConstructor(this, typeof<GameKeyCompleteMotionGestureInputEvent>, fun () ->
             this.jfields_GameKeyCompleteMotionGestureInputEvent()
+            ())
     
     abstract getSourceId : unit -> int
     default this.getSourceId() : int =

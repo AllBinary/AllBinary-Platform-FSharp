@@ -16,6 +16,7 @@ namespace rec AllBinary
  * 
  *)
 
+[<JavaTypeName("org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")>]
 [<AllowNullLiteral>]
 type AllBinaryGameCanvas =
     inherit RunnableCanvas
@@ -180,9 +181,10 @@ type AllBinaryGameCanvas =
     
     new (commandListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool) as this =
         { inherit RunnableCanvas(commandListener, CanvasStrings.getInstance().EMPTY_CHILD_NAME_LIST, true) }
-        then
+        then JR.javaConstructor(this, typeof<AllBinaryGameCanvas>, fun () ->
             this.jfields_AllBinaryGameCanvas()
             this.jctor1(commandListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
+            ())
     member this.jctor1(commandListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool) : unit =
         ()
         this.highScoresHelper <- highScoresFactoryInterface.createHighScoresHelper()

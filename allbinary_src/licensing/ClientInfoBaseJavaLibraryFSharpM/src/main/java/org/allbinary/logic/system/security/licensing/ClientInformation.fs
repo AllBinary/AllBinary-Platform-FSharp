@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.logic.system.security.licensing.ClientInformation")>]
 [<AllowNullLiteral>]
 type ClientInformation =
     [<DefaultValue(false)>] val mutable operatingSystemInterface : GenericOperatingSystem
@@ -44,9 +45,10 @@ type ClientInformation =
     
     new (name: string, version: string, specialName: string, shortName: string) as this =
         {  }
-        then
+        then JR.javaConstructor(this, typeof<ClientInformation>, fun () ->
             this.jfields_ClientInformation()
             this.jctor1(name, version, specialName, shortName)
+            ())
     member this.jctor1(name: string, version: string, specialName: string, shortName: string) : unit =
         this.name <- name
         this.version <- version

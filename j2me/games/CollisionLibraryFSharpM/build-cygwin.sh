@@ -48,7 +48,7 @@ fi
 reference_dir="$(ls -d "$dotnet_root"/packs/Microsoft.NETCore.App.Ref/8.0.*/ref/net8.0 2>/dev/null | tail -1)"
 fsharp_core="$(dirname "$fsc")/FSharp.Core.dll"
 
-short_tree="$(mktemp -d /tmp/fscheckXXXXXX)"
+short_tree="$(mktemp -d "${TMPDIR:-/tmp}/fscheckXXXXXX")"
 trap 'rm -rf "$short_tree"' EXIT
 {
     echo "--noframework"
@@ -129,7 +129,7 @@ compiler_failed() {
 runtime_joined="$short_tree/AllBinaryJava.fs"
 join_files "$runtime_dir" "$runtime_joined" "$short_tree/runtime.map"
 runtime_hash="$(md5sum "$runtime_joined" | cut -d' ' -f1)"
-runtime_cache="/tmp/fsharp_runtime_cache/$runtime_hash"
+runtime_cache="${TMPDIR:-/tmp}/fsharp_runtime_cache/$runtime_hash"
 runtime_dll="$runtime_cache/AllBinaryJava.dll"
 if [ ! -f "$runtime_dll" ]; then
     mkdir -p "$runtime_cache"
@@ -200,6 +200,7 @@ variant_group() {
         BasicPlayerJavaLibraryFSharp|BasicPlayerMIDP2JavaLibraryFSharp) group="AllBinaryVariantBasicPlayer" ;;
         GameInputPCKeyOnlyJavaLibraryFSharp|GameInputPCMotionJavaLibraryFSharp|GameInputMEKeyOnlyJavaLibraryFSharp|GameInputMEMotionJavaLibraryFSharp) group="AllBinaryVariantGameInput" ;;
         FileLicenseInitInfoJavaLibraryFSharp|HardCodedLicenseInitInfoJavaLibraryFSharp) group="AllBinaryVariantLicenseInitInfo" ;;
+        NotDeviceSpecificNoMediaMIDP1LibraryFSharp|J2SEMediaMIDPMinimalJavaLibraryFSharp) group="AllBinaryVariantMediaManager" ;;
         # 12-02 s6: ABCustomItem and the other CustomUIPre classes (root NullCustomUIPre, integration microemu one)
         NullCustomUIPreJavaLibraryFSharp|MicroEmulatorCustomUIPreJavaLibraryFSharp) group="AllBinaryVariantCustomUIPre" ;;
         *) group="$1" ;;

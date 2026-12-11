@@ -200,6 +200,7 @@ variant_group() {
         BasicPlayerJavaLibraryFSharp|BasicPlayerMIDP2JavaLibraryFSharp) group="AllBinaryVariantBasicPlayer" ;;
         GameInputPCKeyOnlyJavaLibraryFSharp|GameInputPCMotionJavaLibraryFSharp|GameInputMEKeyOnlyJavaLibraryFSharp|GameInputMEMotionJavaLibraryFSharp) group="AllBinaryVariantGameInput" ;;
         FileLicenseInitInfoJavaLibraryFSharp|HardCodedLicenseInitInfoJavaLibraryFSharp) group="AllBinaryVariantLicenseInitInfo" ;;
+        NotDeviceSpecificNoMediaMIDP1LibraryFSharp|J2SEMediaMIDPMinimalJavaLibraryFSharp) group="AllBinaryVariantMediaManager" ;;
         # 12-02 s6: ABCustomItem and the other CustomUIPre classes (root NullCustomUIPre, integration microemu one)
         NullCustomUIPreJavaLibraryFSharp|MicroEmulatorCustomUIPreJavaLibraryFSharp) group="AllBinaryVariantCustomUIPre" ;;
         *) group="$1" ;;

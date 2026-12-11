@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.weapon.WeaponLayer")>]
 [<AllowNullLiteral>]
 type WeaponLayer =
     inherit MultiPlayerGameLayer
@@ -49,9 +50,10 @@ type WeaponLayer =
     
     new (name: string, remoteInfo: RemoteInfo, multiPlayerType: int, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase) as this =
         { inherit MultiPlayerGameLayer(remoteInfo, BasicGroupFactory.getInstance().NONE_ARRAY, name, rectangle, viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<WeaponLayer>, fun () ->
             this.jfields_WeaponLayer()
             this.jctor1(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
+            ())
     member this.jctor1(name: string, remoteInfo: RemoteInfo, multiPlayerType: int, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase) : unit =
         ()
         this.initAnimationInterface <- animationInterface

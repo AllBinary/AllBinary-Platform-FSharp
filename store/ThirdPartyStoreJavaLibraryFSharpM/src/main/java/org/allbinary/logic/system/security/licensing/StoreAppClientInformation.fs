@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.logic.system.security.licensing.StoreAppClientInformation")>]
 [<AllowNullLiteral>]
 type StoreAppClientInformation =
     inherit AbeClientInformation
@@ -30,14 +31,16 @@ type StoreAppClientInformation =
     
     new (name: string, version: string, specialName: string, shortName: string, longArrayIdentifier: int64[]) as this =
         { inherit AbeClientInformation(name, version, specialName, shortName) }
-        then
+        then JR.javaConstructor(this, typeof<StoreAppClientInformation>, fun () ->
             this.jctor1(name, version, specialName, shortName, longArrayIdentifier)
+            ())
     member this.jctor1(name: string, version: string, specialName: string, shortName: string, longArrayIdentifier: int64[]) : unit =
         ()
         this.longArrayIdentifier <- longArrayIdentifier
         ()
     
-    member this.getLongArrayIdentifier() : int64[] =
+    abstract getLongArrayIdentifier : unit -> int64[]
+    default this.getLongArrayIdentifier() : int64[] =
         this.longArrayIdentifier
     interface LongArrayIdentifierInterface with
         member this.getLongArrayIdentifier() : int64[] = this.getLongArrayIdentifier()

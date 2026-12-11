@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.combat.canvas.CombatGameCanvas")>]
 [<AllowNullLiteral>]
 type CombatGameCanvas =
     inherit AllBinaryGameCanvas
@@ -30,8 +31,10 @@ type CombatGameCanvas =
         CombatGameCanvas.jcell_basicLayerProcessor <- (Array.zeroCreate<BasicLayerProcessor> (0))
         ()
     
-    new (cmdListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool) =
+    new (cmdListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool) as this =
         { inherit AllBinaryGameCanvas(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered) }
+        then JR.javaConstructor(this, typeof<CombatGameCanvas>, fun () ->
+            ())
     
     member this.CombatGameCanvas_init() : unit =
         DestroyEventCircularStaticPool.getInstance().init(this)

@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.ag.layer.pickup.health.HealLayer")>]
 [<AllowNullLiteral>]
 type HealLayer =
     inherit AllBinaryLayer
@@ -27,13 +28,16 @@ type HealLayer =
     static member private jclinitBody() : unit =
         ()
     
-    new () =
+    new () as this =
         { inherit AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, (new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)), ViewPosition.getInstanceD()) }
+        then JR.javaConstructor(this, typeof<HealLayer>, fun () ->
+            ())
     
     override this.paint(graphics: Graphics) : unit =
         ()
     
-    member this.visit(healthInterface: HealthInterface) : unit =
+    abstract visit : healthInterface: HealthInterface -> unit
+    default this.visit(healthInterface: HealthInterface) : unit =
         if healthInterface.isAlive() then
             healthInterface.healMax()
         else

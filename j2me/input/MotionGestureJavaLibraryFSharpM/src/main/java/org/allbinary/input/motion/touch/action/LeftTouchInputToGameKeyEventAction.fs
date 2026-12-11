@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.input.motion.touch.action.LeftTouchInputToGameKeyEventAction")>]
 [<AllowNullLiteral>]
 type LeftTouchInputToGameKeyEventAction =
     inherit GameKeyCompleteMotionGestureInputEvent
@@ -35,7 +36,9 @@ type LeftTouchInputToGameKeyEventAction =
             LeftTouchInputToGameKeyEventAction.instance <- (new LeftTouchInputToGameKeyEventAction())
         (box (LeftTouchInputToGameKeyEventAction.instance) :?> GameKeyCompleteMotionGestureInputEvent)
     
-    new () =
+    new () as this =
         { inherit GameKeyCompleteMotionGestureInputEvent("Left Action", TouchMotionGestureFactory.getInstance().LEFT, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping()) }
+        then JR.javaConstructor(this, typeof<LeftTouchInputToGameKeyEventAction>, fun () ->
+            ())
 
 

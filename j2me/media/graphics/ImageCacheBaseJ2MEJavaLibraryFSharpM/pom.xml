@@ -76,19 +76,21 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- F# 12-10: midp before NullJ2ME, so NullImage binds to the microemu midp one like ImageCacheJ2ME does
+        (two NullImage types made ImageCache.getWithKey return NULL_IMAGE (0x0) instead of loading the PNG) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-midp-for-polyglotFSharp</artifactId>
+            <version>2.0.4</version>
+            <optional>true</optional>
+        </dependency>
+
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NullJ2MELibraryFSharp</artifactId>
             <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->
-        </dependency>
-
-        <dependency>
-            <groupId>org.microemu</groupId>
-            <artifactId>microemu-midp-for-polyglotFSharp</artifactId>
-            <version>2.0.4</version>
-            <optional>true</optional>
         </dependency>
         <!--
         Public microemu

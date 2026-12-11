@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction")>]
 [<AllowNullLiteral>]
 type ReleaseTouchInputToGameKeyEventAction =
     inherit GameKeyCompleteMotionGestureInputEvent
@@ -41,9 +42,10 @@ type ReleaseTouchInputToGameKeyEventAction =
     
     new () as this =
         { inherit GameKeyCompleteMotionGestureInputEvent("Release Action", TouchMotionGestureFactory.getInstance().RELEASED, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping()) }
-        then
+        then JR.javaConstructor(this, typeof<ReleaseTouchInputToGameKeyEventAction>, fun () ->
             this.jfields_ReleaseTouchInputToGameKeyEventAction()
             this.jctor1()
+            ())
     member this.jctor1() : unit =
         ()
         try

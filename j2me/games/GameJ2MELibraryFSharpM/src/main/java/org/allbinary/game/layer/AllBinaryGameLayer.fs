@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.AllBinaryGameLayer")>]
 [<AllowNullLiteral>]
 type AllBinaryGameLayer =
     inherit AllBinaryLayer
@@ -52,8 +53,9 @@ type AllBinaryGameLayer =
     
     new (name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase) as this =
         { inherit AllBinaryLayer(name, layerInfo, viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<AllBinaryGameLayer>, fun () ->
             this.jfields_AllBinaryGameLayer()
+            ())
     
     abstract set : gl: GL -> unit
     default this.set(gl: GL) : unit =

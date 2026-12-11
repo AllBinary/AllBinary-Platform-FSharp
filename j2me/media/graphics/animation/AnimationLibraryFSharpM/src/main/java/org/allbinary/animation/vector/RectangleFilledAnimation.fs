@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.animation.vector.RectangleFilledAnimation")>]
 [<AllowNullLiteral>]
 type RectangleFilledAnimation =
     inherit Animation
@@ -31,8 +32,9 @@ type RectangleFilledAnimation =
     
     new (width: int, height: int, basicColor: BasicColor) as this =
         { inherit Animation() }
-        then
+        then JR.javaConstructor(this, typeof<RectangleFilledAnimation>, fun () ->
             this.jctor1(width, height, basicColor)
+            ())
     member this.jctor1(width: int, height: int, basicColor: BasicColor) : unit =
         this.widthP <- width
         this.heightP <- height

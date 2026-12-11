@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.PlayerGameInputGameLayer")>]
 [<AllowNullLiteral>]
 type PlayerGameInputGameLayer =
     inherit AllBinaryGameLayer
@@ -30,8 +31,9 @@ type PlayerGameInputGameLayer =
     
     new (playerInputId: int) as this =
         { inherit AllBinaryGameLayer(StringUtil.getInstance().EMPTY_STRING, (new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)), (new StaticViewPosition(0, 0, 0))) }
-        then
+        then JR.javaConstructor(this, typeof<PlayerGameInputGameLayer>, fun () ->
             this.jctor1(playerInputId)
+            ())
     member this.jctor1(playerInputId: int) : unit =
         ()
         this.playerGameInput <- (new PlayerGameInput(this.getGameKeyEventList(), (new BasicArrayListD()), playerInputId))
@@ -39,10 +41,12 @@ type PlayerGameInputGameLayer =
         this.logUtil.putF("Danger Danger Danger: Should Not Be Called Except For Testing Input", this, canvasStrings.PAINT)
         ()
     
-    member this.getPlayerGameInput() : PlayerGameInput =
+    abstract getPlayerGameInput : unit -> PlayerGameInput
+    default this.getPlayerGameInput() : PlayerGameInput =
         this.playerGameInput
     
-    member this.initInputProcessors() : unit =
+    abstract initInputProcessors : unit -> unit
+    default this.initInputProcessors() : unit =
         ()
     
     override this.processInput(myManager: AllBinaryLayerManager) : unit =

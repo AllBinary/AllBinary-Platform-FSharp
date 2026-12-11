@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.CollidableCompositeLayer")>]
 [<AllowNullLiteral>]
 type CollidableCompositeLayer =
     inherit AllBinaryGameLayer
@@ -41,9 +42,10 @@ type CollidableCompositeLayer =
     
     new (name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase, collidableBaseBehaviorFactory: CollidableBaseBehaviorFactory) as this =
         { inherit AllBinaryGameLayer(name, layerInfo, viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<CollidableCompositeLayer>, fun () ->
             this.jfields_CollidableCompositeLayer()
             this.jctor1(name, layerInfo, viewPosition, collidableBaseBehaviorFactory)
+            ())
     member this.jctor1(name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase, collidableBaseBehaviorFactory: CollidableBaseBehaviorFactory) : unit =
         ()
         if not (JR.same(collidableBaseBehaviorFactory, CollidableNeverCollideBehaviorFactory.getInstance())) then

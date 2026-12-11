@@ -137,7 +137,9 @@
 
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>PCResourceLibraryFSharp</artifactId>
+            <!-- F# 12-10: ResourceLibrary (class path resources, like the Java SWT apps at run time) instead of
+            PCResourceLibrary, whose ResourceUtil opened "/name.png" at the drive root (MiniSpaceWars Sprite images) -->
+            <artifactId>ResourceLibraryFSharp</artifactId>
 <!--
             <artifactId>ResourceJ2MEJavaLibraryFSharp</artifactId>
             <artifactId>PCResourceLibraryFSharp</artifactId>

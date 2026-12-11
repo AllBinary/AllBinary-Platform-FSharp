@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")>]
 [<AllowNullLiteral>]
 type CollidableDestroyableDamageableLayer =
     inherit CollidableCompositeLayer
@@ -58,9 +59,10 @@ type CollidableDestroyableDamageableLayer =
     
     new (groupInterface: Group[], name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase) as this =
         { inherit CollidableCompositeLayer(name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory.getInstance()) }
-        then
+        then JR.javaConstructor(this, typeof<CollidableDestroyableDamageableLayer>, fun () ->
             this.jfields_CollidableDestroyableDamageableLayer()
             this.jctor1(groupInterface, name, layerInfo, viewPosition)
+            ())
     member this.jctor1(groupInterface: Group[], name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase) : unit =
         ()
         this.initWidth <- layerInfo.getWidth()

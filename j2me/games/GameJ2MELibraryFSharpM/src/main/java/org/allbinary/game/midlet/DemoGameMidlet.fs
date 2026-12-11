@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.midlet.DemoGameMidlet")>]
 [<AllowNullLiteral>]
 type DemoGameMidlet =
     inherit GameMidlet
@@ -27,8 +28,10 @@ type DemoGameMidlet =
     static member private jclinitBody() : unit =
         ()
     
-    new (clientInformationFactory: ClientInformationFactory) =
+    new (clientInformationFactory: ClientInformationFactory) as this =
         { inherit GameMidlet(clientInformationFactory) }
+        then JR.javaConstructor(this, typeof<DemoGameMidlet>, fun () ->
+            ())
     
     abstract isContinue : unit -> bool
     default this.isContinue() : bool =

@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.midlet.GameMidlet")>]
 [<AllowNullLiteral>]
 type GameMidlet =
     inherit ProgressMidlet
@@ -83,9 +84,10 @@ type GameMidlet =
     
     new (clientInformationFactory: ClientInformationFactory) as this =
         { inherit ProgressMidlet(clientInformationFactory) }
-        then
+        then JR.javaConstructor(this, typeof<GameMidlet>, fun () ->
             this.jfields_GameMidlet()
             this.jctor1(clientInformationFactory)
+            ())
     member this.jctor1(clientInformationFactory: ClientInformationFactory) : unit =
         ()
         SmallIntegerSingletonFactory.getInstance().initWithRange(0x291, 6)

@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.input.motion.touch.action.DiagonalUpLeftTouchInputToGameKeyEventAction")>]
 [<AllowNullLiteral>]
 type DiagonalUpLeftTouchInputToGameKeyEventAction =
     inherit GameKeyCompleteMotionGestureInputEvent
@@ -35,7 +36,9 @@ type DiagonalUpLeftTouchInputToGameKeyEventAction =
             DiagonalUpLeftTouchInputToGameKeyEventAction.instance <- (new DiagonalUpLeftTouchInputToGameKeyEventAction())
         (box (DiagonalUpLeftTouchInputToGameKeyEventAction.instance) :?> GameKeyCompleteMotionGestureInputEvent)
     
-    new () =
+    new () as this =
         { inherit GameKeyCompleteMotionGestureInputEvent("Diagonal Up Left Action", TouchMotionGestureFactory.getInstance().DIAGONAL_UP_LEFT, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping()) }
+        then JR.javaConstructor(this, typeof<DiagonalUpLeftTouchInputToGameKeyEventAction>, fun () ->
+            ())
 
 

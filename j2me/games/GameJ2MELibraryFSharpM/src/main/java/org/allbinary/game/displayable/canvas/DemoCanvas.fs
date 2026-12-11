@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.displayable.canvas.DemoCanvas")>]
 [<AllowNullLiteral>]
 type DemoCanvas =
     inherit RunnableCanvas
@@ -108,9 +109,10 @@ type DemoCanvas =
     
     new (abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, highScoresFactoryInterface: HighScoresFactoryInterface, paintable: Paintable, overlayPaintable: InitUpdatePaintable, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, isContinue: bool) as this =
         { inherit RunnableCanvas(commandListener, CurrentDisplayableFactory.getInstance().DEFAULT_CHILD_NAME_LIST, true) }
-        then
+        then JR.javaConstructor(this, typeof<DemoCanvas>, fun () ->
             this.jfields_DemoCanvas()
             this.jctor1(abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue)
+            ())
     member this.jctor1(abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, highScoresFactoryInterface: HighScoresFactoryInterface, paintable: Paintable, overlayPaintable: InitUpdatePaintable, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, isContinue: bool) : unit =
         ()
         this.abeClientInformation <- abeClientInformation

@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.graphics.canvas.transition.progress.ProgressCanvas")>]
 [<AllowNullLiteral>]
 type ProgressCanvas =
     inherit RunnableCanvas
@@ -69,9 +70,10 @@ type ProgressCanvas =
     
     new (title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) as this =
         { inherit RunnableCanvas(NullCommandListener.NULL_COMMAND_LISTENER, CanvasStrings.getInstance().EMPTY_CHILD_NAME_LIST, false) }
-        then
+        then JR.javaConstructor(this, typeof<ProgressCanvas>, fun () ->
             this.jfields_ProgressCanvas()
             this.jctor1(title, backgroundBasicColor, foregroundBasicColor)
+            ())
     member this.jctor1(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) : unit =
         ()
         this.backgroundBasicColor <- backgroundBasicColor

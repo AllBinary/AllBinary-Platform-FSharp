@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.pickup.PickupLayer")>]
 [<AllowNullLiteral>]
 type PickupLayer =
     inherit MultiPlayerGameLayer
@@ -36,9 +37,10 @@ type PickupLayer =
     
     new (name: string, remoteInfo: RemoteInfo, total: int, pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase) as this =
         { inherit MultiPlayerGameLayer(remoteInfo, BasicGroupFactory.getInstance().NONE_ARRAY, name, rectangle, viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<PickupLayer>, fun () ->
             this.jfields_PickupLayer()
             this.jctor1(name, remoteInfo, total, pickedUpLayerInterfaceFactoryInterface, animationInterface, rectangle, viewPosition)
+            ())
     member this.jctor1(name: string, remoteInfo: RemoteInfo, total: int, pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase) : unit =
         ()
         this.setCollidableInferface(CollidableAlwaysPickupNeverCollideBehaviorFactory.getInstance().createBehavior())

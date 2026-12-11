@@ -125,7 +125,9 @@
 
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>PCResourceLibraryFSharp</artifactId>
+            <!-- F# 12-11: ResourceLibrary (class path resources) instead of PCResourceLibrary, whose ResourceUtil opened
+            "/wav/x.wav" at the drive root (no MiniSpaceWars audio); same change as ImageCacheJ2ME -->
+            <artifactId>ResourceLibraryFSharp</artifactId>
 <!--
             <artifactId>ResourceJ2MEJavaLibraryFSharp</artifactId>
             <artifactId>PCResourceLibraryFSharp</artifactId>

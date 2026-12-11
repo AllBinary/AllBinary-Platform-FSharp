@@ -16,6 +16,7 @@ namespace rec AllBinary
  *   
  *)
 
+[<JavaTypeName("org.allbinary.layer.AllBinaryLayer")>]
 [<AllowNullLiteral>]
 type AllBinaryLayer =
     inherit Layer
@@ -42,9 +43,10 @@ type AllBinaryLayer =
     
     new (name: string, rectangle: Rectangle, viewPosition: ViewPositionBase) as this =
         { inherit Layer(rectangle.getWidth(), rectangle.getHeight()) }
-        then
+        then JR.javaConstructor(this, typeof<AllBinaryLayer>, fun () ->
             this.jfields_AllBinaryLayer()
             this.jctor1(name, rectangle, viewPosition)
+            ())
     member this.jctor1(name: string, rectangle: Rectangle, viewPosition: ViewPositionBase) : unit =
         ()
         let mutable localName : string = null

@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.midlet.ProgressMidlet")>]
 [<AllowNullLiteral>]
 type ProgressMidlet =
     inherit AllBinaryMidlet
@@ -30,8 +31,9 @@ type ProgressMidlet =
     
     new (clientInformationFactory: ClientInformationFactory) as this =
         { inherit AllBinaryMidlet() }
-        then
+        then JR.javaConstructor(this, typeof<ProgressMidlet>, fun () ->
             this.jctor1(clientInformationFactory)
+            ())
     member this.jctor1(clientInformationFactory: ClientInformationFactory) : unit =
         this.preInit()
         this.abeClientInformation <- clientInformationFactory.getInstance()

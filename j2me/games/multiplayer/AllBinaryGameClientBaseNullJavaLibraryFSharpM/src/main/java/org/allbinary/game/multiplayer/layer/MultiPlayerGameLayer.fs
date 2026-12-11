@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer")>]
 [<AllowNullLiteral>]
 type MultiPlayerGameLayer =
     inherit CollidableDestroyableDamageableLayer
@@ -27,8 +28,10 @@ type MultiPlayerGameLayer =
     static member private jclinitBody() : unit =
         ()
     
-    new (remoteInfo: RemoteInfo, groupInterface: Group[], name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase) =
+    new (remoteInfo: RemoteInfo, groupInterface: Group[], name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase) as this =
         { inherit CollidableDestroyableDamageableLayer(groupInterface, name, layerInfo, viewPosition) }
+        then JR.javaConstructor(this, typeof<MultiPlayerGameLayer>, fun () ->
+            ())
     
     abstract getMultiplayerBehavior : unit -> MultiplayerBehavior
     default this.getMultiplayerBehavior() : MultiplayerBehavior =

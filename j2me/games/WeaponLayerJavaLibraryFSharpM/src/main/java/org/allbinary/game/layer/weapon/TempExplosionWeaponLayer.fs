@@ -2,6 +2,7 @@ namespace rec AllBinary
 
 // Generated Code Do Not Modify
 
+[<JavaTypeName("org.allbinary.game.layer.weapon.TempExplosionWeaponLayer")>]
 [<AllowNullLiteral>]
 type TempExplosionWeaponLayer =
     inherit SimpleWeaponLayer
@@ -21,9 +22,10 @@ type TempExplosionWeaponLayer =
     
     new (name: string, movement: Movement, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, timeDelay: int) as this =
         { inherit SimpleWeaponLayer(name, RemoteInfo.REMOTE_INFO, -1, movement, animationInterface, SimpleWeaponLayer.createDestroyed(), rectangle, viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<TempExplosionWeaponLayer>, fun () ->
             this.jfields_TempExplosionWeaponLayer()
             this.jctor1(name, movement, animationInterface, rectangle, viewPosition, timeDelay)
+            ())
     member this.jctor1(name: string, movement: Movement, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, timeDelay: int) : unit =
         ()
         this.timeDelayHelper.delay <- timeDelay

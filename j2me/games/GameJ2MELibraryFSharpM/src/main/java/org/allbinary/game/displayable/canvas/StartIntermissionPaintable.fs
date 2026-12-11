@@ -71,7 +71,8 @@ type StartIntermissionPaintable =
         this.font <- font
         ()
     
-    member this.updateMeasurement(graphics: Graphics) : unit =
+    abstract updateMeasurement : graphics: Graphics -> unit
+    default this.updateMeasurement(graphics: Graphics) : unit =
         let mutable font : Font = graphics.getFont()
         this.fontHeightP <- font.getHeight()
         this.myFontProcessor <- MyFontProcessor.getInstance()

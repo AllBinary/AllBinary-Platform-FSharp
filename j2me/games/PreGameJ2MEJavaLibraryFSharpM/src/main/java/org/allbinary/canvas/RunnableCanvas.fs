@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.canvas.RunnableCanvas")>]
 [<AllowNullLiteral>]
 type RunnableCanvas =
     inherit MyCanvas
@@ -72,9 +73,10 @@ type RunnableCanvas =
     
     new (commandListener: CommandListener, childNameList: BasicArrayList, hasParam: bool) as this =
         { inherit MyCanvas(CommonStrings.getInstance().UNKNOWN, childNameList) }
-        then
+        then JR.javaConstructor(this, typeof<RunnableCanvas>, fun () ->
             this.jfields_RunnableCanvas()
             this.jctor1(commandListener, childNameList, hasParam)
+            ())
     member this.jctor1(commandListener: CommandListener, childNameList: BasicArrayList, hasParam: bool) : unit =
         ()
         this.logUtil.putF((new StringMaker()).append("RunnableCanvas delay: ").appendint(this.loopTimeHelper.delay).ToString(), this, this.commonStrings.CONSTRUCTOR)

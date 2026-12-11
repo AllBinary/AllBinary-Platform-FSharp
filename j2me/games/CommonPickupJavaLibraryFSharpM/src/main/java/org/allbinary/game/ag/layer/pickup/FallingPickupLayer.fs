@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.ag.layer.pickup.FallingPickupLayer")>]
 [<AllowNullLiteral>]
 type FallingPickupLayer =
     inherit PickupLayer
@@ -28,8 +29,10 @@ type FallingPickupLayer =
     static member private jclinitBody() : unit =
         ()
     
-    new (remoteInfo: RemoteInfo) =
+    new (remoteInfo: RemoteInfo) as this =
         { inherit PickupLayer(FallingPickupLayer.NAME, remoteInfo, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), (new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)), ViewPosition.getInstanceD()) }
+        then JR.javaConstructor(this, typeof<FallingPickupLayer>, fun () ->
+            ())
     
     override this.processTick(allBinaryLayerManager: AllBinaryLayerManager) : unit =
         this.setPosition(this.x, (this.y + 1), this.z)

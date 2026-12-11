@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.midlet.SpecialDemoGameMidlet")>]
 [<AllowNullLiteral>]
 type SpecialDemoGameMidlet =
     inherit DemoGameMidlet
@@ -27,8 +28,10 @@ type SpecialDemoGameMidlet =
     static member private jclinitBody() : unit =
         ()
     
-    new (clientInformationFactory: ClientInformationFactory, licenseLoadingType: LicenseLoadingType, demoSetupFactory: LicensedDemoSetupFactory, licenseCheckRunnableFactory: LicenseCheckRunnableFactory) =
+    new (clientInformationFactory: ClientInformationFactory, licenseLoadingType: LicenseLoadingType, demoSetupFactory: LicensedDemoSetupFactory, licenseCheckRunnableFactory: LicenseCheckRunnableFactory) as this =
         { inherit DemoGameMidlet(clientInformationFactory) }
+        then JR.javaConstructor(this, typeof<SpecialDemoGameMidlet>, fun () ->
+            ())
     
     abstract initView : unit -> unit
     default this.initView() : unit =

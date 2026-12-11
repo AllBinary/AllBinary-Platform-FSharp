@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.ag.layer.pickup.points.PointsLayer")>]
 [<AllowNullLiteral>]
 type PointsLayer =
     inherit AllBinaryLayer
@@ -30,8 +31,9 @@ type PointsLayer =
     
     new (points: int) as this =
         { inherit AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, (new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)), ViewPosition.getInstanceD()) }
-        then
+        then JR.javaConstructor(this, typeof<PointsLayer>, fun () ->
             this.jctor1(points)
+            ())
     member this.jctor1(points: int) : unit =
         ()
         this.points <- points

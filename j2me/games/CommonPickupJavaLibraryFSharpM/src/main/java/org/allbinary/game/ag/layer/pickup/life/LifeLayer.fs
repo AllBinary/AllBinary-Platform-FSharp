@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.ag.layer.pickup.life.LifeLayer")>]
 [<AllowNullLiteral>]
 type LifeLayer =
     inherit AllBinaryLayer
@@ -27,13 +28,16 @@ type LifeLayer =
     static member private jclinitBody() : unit =
         ()
     
-    new () =
+    new () as this =
         { inherit AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, (new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)), ViewPosition.getInstanceD()) }
+        then JR.javaConstructor(this, typeof<LifeLayer>, fun () ->
+            ())
     
     override this.paint(graphics: Graphics) : unit =
         ()
     
-    member this.visit(lifeInterface: Life) : unit =
+    abstract visit : lifeInterface: Life -> unit
+    default this.visit(lifeInterface: Life) : unit =
         lifeInterface.add(int16 (1))
         ()
     interface LifeVisitorInterface with

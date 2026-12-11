@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.input.motion.trackball.action.UpTrackballInputToGameKeyEventAction")>]
 [<AllowNullLiteral>]
 type UpTrackballInputToGameKeyEventAction =
     inherit GameKeyCompleteMotionGestureInputEvent
@@ -35,7 +36,9 @@ type UpTrackballInputToGameKeyEventAction =
             UpTrackballInputToGameKeyEventAction.instance <- (new UpTrackballInputToGameKeyEventAction())
         (box (UpTrackballInputToGameKeyEventAction.instance) :?> GameKeyCompleteMotionGestureInputEvent)
     
-    new () =
+    new () as this =
         { inherit GameKeyCompleteMotionGestureInputEvent("Up Action", TrackballMotionGestureFactory.getInstance().UP, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping()) }
+        then JR.javaConstructor(this, typeof<UpTrackballInputToGameKeyEventAction>, fun () ->
+            ())
 
 

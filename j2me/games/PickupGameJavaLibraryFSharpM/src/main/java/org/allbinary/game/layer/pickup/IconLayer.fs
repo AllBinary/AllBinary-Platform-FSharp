@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.pickup.IconLayer")>]
 [<AllowNullLiteral>]
 type IconLayer =
     inherit AllBinaryLayer
@@ -33,8 +34,9 @@ type IconLayer =
     
     new (animationInterface: Animation, width: int, height: int) as this =
         { inherit AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, (new Rectangle(PointFactory.getInstance().ZERO_ZERO, width, height)), ViewPosition.getInstanceD()) }
-        then
+        then JR.javaConstructor(this, typeof<IconLayer>, fun () ->
             this.jctor1(animationInterface, width, height)
+            ())
     member this.jctor1(animationInterface: Animation, width: int, height: int) : unit =
         ()
         this.animationInterface <- animationInterface

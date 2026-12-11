@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.ag.layer.weapon.mine.MineLayer")>]
 [<AllowNullLiteral>]
 type MineLayer =
     inherit SimpleWeaponLayer
@@ -34,8 +35,9 @@ type MineLayer =
     
     new (viewPosition: ViewPositionBase) as this =
         { inherit SimpleWeaponLayer(MineLayer.NAME, RemoteInfo.REMOTE_INFO, -1, NoMovementFactory.getInstance().getMovmentInstance(), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(MineWeaponResources.getInstance().RESOURCE).getInstance(0), SimpleWeaponLayer.createDestroyed(), (new Rectangle(PointFactory.getInstance().ZERO_ZERO, 10, 10)), viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<MineLayer>, fun () ->
             this.jfields_MineLayer()
+            ())
     
     override this.initXYZ(x: int, y: int, z: int) : unit =
         this.setPosition((x + 5), (y + 5), z)

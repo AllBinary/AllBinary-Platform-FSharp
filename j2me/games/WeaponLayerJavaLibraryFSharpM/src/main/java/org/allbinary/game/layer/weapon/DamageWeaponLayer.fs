@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.weapon.DamageWeaponLayer")>]
 [<AllowNullLiteral>]
 type DamageWeaponLayer =
     inherit WeaponLayer
@@ -29,8 +30,9 @@ type DamageWeaponLayer =
     
     new (name: string, remoteInfo: RemoteInfo, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, username: string, actorSessionId: int, id_: int, multiPlayerType: int) as this =
         { inherit WeaponLayer(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<DamageWeaponLayer>, fun () ->
             this.jctor1(name, remoteInfo, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition, username, actorSessionId, id_, multiPlayerType)
+            ())
     member this.jctor1(name: string, remoteInfo: RemoteInfo, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, username: string, actorSessionId: int, id_: int, multiPlayerType: int) : unit =
         ()
         this.setCollidableInferface((new CollidableDamageWeaponBehavior(true)))
