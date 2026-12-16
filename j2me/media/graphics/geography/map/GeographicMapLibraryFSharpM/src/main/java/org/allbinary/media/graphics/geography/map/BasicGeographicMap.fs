@@ -16,6 +16,7 @@ namespace rec AllBinary
  *   
  *)
 
+[<JavaTypeName("org.allbinary.media.graphics.geography.map.BasicGeographicMap")>]
 [<AllowNullLiteral>]
 type BasicGeographicMap =
     inherit SimpleGeographicMap
@@ -39,9 +40,10 @@ type BasicGeographicMap =
     
     new (id_: Integer, name: string, cellTypeIdToGeographicMapCellType: int[], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory) as this =
         { inherit SimpleGeographicMap(id_, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor) }
-        then
+        then JR.javaConstructor(this, typeof<BasicGeographicMap>, fun () ->
             this.jfields_BasicGeographicMap()
             this.jctor1(id_, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+            ())
     member this.jctor1(id_: Integer, name: string, cellTypeIdToGeographicMapCellType: int[], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory) : unit =
         ()
         this.geographicMapCellPositionFactoryInterface <- geographicMapCellPositionFactoryInterface

@@ -16,6 +16,7 @@ namespace rec AllBinary
  *   
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.geographic.map.MiniMapLayer")>]
 [<AllowNullLiteral>]
 type MiniMapLayer =
     inherit AllBinaryLayer
@@ -35,8 +36,9 @@ type MiniMapLayer =
     
     new (geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase) as this =
         { inherit AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, (new Rectangle(PointFactory.getInstance().createXY(0, viewPosition.getY()), geographicMapInterface.getAllBinaryTiledLayer().getWidth(), geographicMapInterface.getAllBinaryTiledLayer().getHeight())), viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<MiniMapLayer>, fun () ->
             this.jctor1(geographicMapInterface, viewPosition)
+            ())
     member this.jctor1(geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase) : unit =
         ()
         this.allBinaryTiledLayer <- geographicMapInterface.getAllBinaryTiledLayer()

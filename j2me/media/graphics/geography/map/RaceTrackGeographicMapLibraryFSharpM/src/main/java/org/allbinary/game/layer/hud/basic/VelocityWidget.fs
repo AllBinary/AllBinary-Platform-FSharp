@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.hud.basic.VelocityWidget")>]
 [<AllowNullLiteral>]
 type VelocityWidget =
     inherit BasicHud
@@ -47,9 +48,10 @@ type VelocityWidget =
     
     new (powerOfTenVelocity: int, location: int, direction: int, basicColor: BasicColor) as this =
         { inherit BasicHud(location, direction, 2, basicColor) }
-        then
+        then JR.javaConstructor(this, typeof<VelocityWidget>, fun () ->
             this.jfields_VelocityWidget()
             this.jctor1(powerOfTenVelocity, location, direction, basicColor)
+            ())
     member this.jctor1(powerOfTenVelocity: int, location: int, direction: int, basicColor: BasicColor) : unit =
         ()
         this.powerOfTenVelocity <- powerOfTenVelocity

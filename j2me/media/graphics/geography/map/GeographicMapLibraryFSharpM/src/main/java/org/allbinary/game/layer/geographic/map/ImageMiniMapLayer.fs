@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.geographic.map.ImageMiniMapLayer")>]
 [<AllowNullLiteral>]
 type ImageMiniMapLayer =
     inherit MiniMapLayer
@@ -35,8 +36,9 @@ type ImageMiniMapLayer =
     
     new (geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase) as this =
         { inherit MiniMapLayer(geographicMapInterface, viewPosition) }
-        then
+        then JR.javaConstructor(this, typeof<ImageMiniMapLayer>, fun () ->
             this.jfields_ImageMiniMapLayer()
+            ())
     
     override this.init() : unit =
         let mutable aWidth : int = this.allBinaryTiledLayer.getWidth()

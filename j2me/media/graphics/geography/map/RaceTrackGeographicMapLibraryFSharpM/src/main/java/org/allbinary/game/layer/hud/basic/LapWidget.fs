@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.hud.basic.LapWidget")>]
 [<AllowNullLiteral>]
 type LapWidget =
     inherit BasicHud
@@ -37,9 +38,10 @@ type LapWidget =
     
     new (location: int, direction: int, basicColor: BasicColor) as this =
         { inherit BasicHud(location, direction, 2, basicColor) }
-        then
+        then JR.javaConstructor(this, typeof<LapWidget>, fun () ->
             this.jfields_LapWidget()
             this.jctor1(location, direction, basicColor)
+            ())
     member this.jctor1(location: int, direction: int, basicColor: BasicColor) : unit =
         ()
         this.updateMaxHeight <- 15

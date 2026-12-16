@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.hud.basic.PositionWidget")>]
 [<AllowNullLiteral>]
 type PositionWidget =
     inherit BasicHud
@@ -34,9 +35,10 @@ type PositionWidget =
     
     new (position: int, location: int, direction: int, basicColor: BasicColor) as this =
         { inherit BasicHud(location, direction, 2, basicColor) }
-        then
+        then JR.javaConstructor(this, typeof<PositionWidget>, fun () ->
             this.jfields_PositionWidget()
             this.jctor1(position, location, direction, basicColor)
+            ())
     member this.jctor1(position: int, location: int, direction: int, basicColor: BasicColor) : unit =
         ()
         this.updateMaxHeight <- 10

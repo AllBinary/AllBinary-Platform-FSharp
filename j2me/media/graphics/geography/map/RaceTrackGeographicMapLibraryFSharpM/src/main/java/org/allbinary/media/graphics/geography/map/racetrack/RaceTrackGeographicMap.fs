@@ -16,6 +16,7 @@ namespace rec AllBinary
  *   
  *)
 
+[<JavaTypeName("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap")>]
 [<AllowNullLiteral>]
 type RaceTrackGeographicMap =
     inherit BaseRaceTrackGeographicMap
@@ -30,8 +31,9 @@ type RaceTrackGeographicMap =
     
     new (raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory) as this =
         { inherit BaseRaceTrackGeographicMap(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstance(raceTrackInfo, raceTrackData), (new BasicGeographicMapFactory()).getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) }
-        then
+        then JR.javaConstructor(this, typeof<RaceTrackGeographicMap>, fun () ->
             this.jctor1(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory)
+            ())
     member this.jctor1(raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory) : unit =
         ()
         this.customMapGenerator <- customMapGeneratorBaseFactory.create(this)

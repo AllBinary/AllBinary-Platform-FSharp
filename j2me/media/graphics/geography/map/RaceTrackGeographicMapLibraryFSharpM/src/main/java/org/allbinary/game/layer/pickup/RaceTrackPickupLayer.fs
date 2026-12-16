@@ -16,6 +16,7 @@ namespace rec AllBinary
  *  
  *)
 
+[<JavaTypeName("org.allbinary.game.layer.pickup.RaceTrackPickupLayer")>]
 [<AllowNullLiteral>]
 type RaceTrackPickupLayer =
     inherit PickupLayer
@@ -34,8 +35,9 @@ type RaceTrackPickupLayer =
     
     new () as this =
         { inherit PickupLayer(RaceTrackPickupLayer.NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), (new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)), (new TileLayerPositionIntoViewPosition())) }
-        then
+        then JR.javaConstructor(this, typeof<RaceTrackPickupLayer>, fun () ->
             this.jfields_RaceTrackPickupLayer()
+            ())
     
     abstract setTiledLayer : tiledLayer: AllBinaryTiledLayer -> unit
     default this.setTiledLayer(tiledLayer: AllBinaryTiledLayer) : unit =

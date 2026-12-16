@@ -82,7 +82,7 @@ type ThreadPool =
     abstract runTaskWithPriority : task: PriorityRunnable -> unit
     default this.runTaskWithPriority(task: PriorityRunnable) : unit =
         let mutable jflow = 0
-        if true then
+        lock (this) (fun () ->
             if not (this.isAlive) then
                 this.init()
             if not (JR.same(task, null)) then
@@ -104,22 +104,22 @@ type ThreadPool =
                     else
                         let mutable index : int = this.taskQueue.indexOf(lowerPriorityRunnable)
                         this.taskQueue.addAt(index, task)
-                    ignore (JR.notify(this))
+                    ignore (JR.notify(this)))
     
     abstract runTask : task: Runnable -> unit
     default this.runTask(task: Runnable) : unit =
-        if true then
+        lock (this) (fun () ->
             if not (this.isAlive) then
                 this.init()
             if not (JR.same(task, null)) then
                 ignore (this.taskQueue.add(task))
-                ignore (JR.notify(this))
+                ignore (JR.notify(this)))
     
     abstract getTask : unit -> Runnable
     default this.getTask() : Runnable =
         let mutable jflow = 0
         let mutable jret : Runnable = Unchecked.defaultof<Runnable>
-        if true then
+        lock (this) (fun () ->
             while jflow = 0 && (this.taskQueue.size() = 0) do
                 if not (this.isAlive) then
                     jret <- this.NULL_RUNNABLE
@@ -131,28 +131,28 @@ type ThreadPool =
             if jflow = 0 then
                 let mutable runnable : Runnable = (box (this.taskQueue.removeAt(0)) :?> Runnable)
                 jret <- runnable
-                jflow <- 1
+                jflow <- 1)
         jret
     
     abstract clear : unit -> unit
     default this.clear() : unit =
-        if true then
+        lock (this) (fun () ->
             if this.isAlive then
-                this.taskQueue.clear()
+                this.taskQueue.clear())
     
     abstract close : unit -> unit
     default this.close() : unit =
-        if true then
+        lock (this) (fun () ->
             if this.isAlive then
                 this.isAlive <- false
-                this.taskQueue.clear()
+                this.taskQueue.clear())
     
     abstract join : unit -> unit
     default this.join() : unit =
-        if true then
+        lock (this) (fun () ->
             this.isAlive <- false
             this.taskQueue.clear()
-            ignore (JR.notifyAll(this))
+            ignore (JR.notifyAll(this)))
     
     abstract isBusy : unit -> bool
     default this.isBusy() : bool =
